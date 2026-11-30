@@ -198,6 +198,8 @@
   .pfoot { margin-top:auto; display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:8px; border-top:1px dashed var(--line); }
   .pfoot b { font-family:"JetBrains Mono",Consolas,monospace; color:var(--ok); font-size:18px; }
   @media (max-width:900px){ .presets{grid-template-columns:1fr;} }
+  .gprice a { color:var(--acc); text-decoration:none; font-weight:600; }
+  .gprice small { display:block; color:var(--muted); font-size:11px; margin-top:2px; max-width:220px; }
 </style>
 </head>
 <body>
@@ -248,9 +250,11 @@
     <div id="accMain" hidden><p class="hint" style="margin-bottom:12px">Platforma ve oynadığınız oyun tipine göre aksesuar seçin: kumanda, kulaklık, direksiyon, VR ve daha fazlası.</p><div class="picker" id="accPicker"></div><div id="accTable"></div></div></section>
   <section id="speaker" class="tab"><div class="sechead"><h2>🔊 Bluetooth Hoparlör Karşılaştırma</h2><p>Nerede kullanacağınızı seçin: o alana uygun hoparlörler otomatik karşılaştırılır. Güç, pil, suya dayanıklılık ve fiyatları yan yana görün.</p></div><div class="picker" id="speakerPicker"></div><div id="speakerTable"></div></section>
   <section id="games" class="tab">
-    <p style="color:var(--muted)">Toplanan PC'nin ya da seçilen konsolun hangi oyunları çalıştırdığını görün.</p>
+    <p style="color:var(--muted)">Toplanan PC'nin ya da seçilen konsolun hangi oyunları çalıştırdığını, oyunların türünü ve fiyatlarını görün. Steam Türkiye fiyatları USD'dir.</p>
     <div class="picker"><label style="cursor:default">Sistem:
-      <select id="sysSelect"><option value="pc">🖥️ Toplanan PC</option></select></label></div>
+      <select id="sysSelect"><option value="pc">🖥️ Toplanan PC</option></select></label>
+      <label style="cursor:default">Tür:
+      <select id="gameFilter"><option value="all">Tüm oyunlar</option><option value="fps">🎯 FPS / Nişancı</option><option value="other">Diğer türler</option></select></label></div>
     <div id="gamesTable"></div>
   </section>
   <p class="note"><span class="pill live">● Akakçe</span> işaretli fiyatlar Akakçe'de bulunan en ucuz satıcı fiyatıdır; <span class="pill est">Tahmini</span> işaretliler yaklaşık değerdir. Her ürünün yanındaki mağaza bağlantılarından güncel fiyatı kontrol edin. Yeni ürünler updates.json dosyasına eklenir ve "Güncellemeleri Kontrol Et" ile uygulamaya alınır.</p>
@@ -418,19 +422,23 @@ function gameLevel(g) {
 function renderGames() {
   const ready = sel.cpu && sel.gpu && sel.ram;
   document.getElementById("gameMini").innerHTML = ready
-    ? GAMES.map(g => { const [l, c] = gameLevel(g); return `<div class="row"><span>${g.name}</span><span style="color:${c}">${l}</span></div>`; }).join("")
+    ? GAMES.slice(0, 10).map(g => { const [l, c] = gameLevel(g); return `<div class="row"><span>${g.name}</span><span style="color:${c}">${l}</span></div>`; }).join("") + `<div class="watt">+${GAMES.length - 10} oyun daha: Oyun Gereksinimleri sekmesi</div>`
     : '<span style="color:var(--muted)">CPU, GPU ve RAM seçince görünür.</span>';
   const sys = document.getElementById("sysSelect").value;
+  const gf = document.getElementById("gameFilter").value;
+  const LIST = GAMES.filter(g => gf === "all" || (gf === "fps" ? /FPS|TPS/.test(g.type) : !/FPS|TPS/.test(g.type)));
+  const price = g => `<td class="gprice">${g.price ? (g.priceUrl ? `<a href="${g.priceUrl}" target="_blank" rel="noopener">${g.price}</a>` : g.price) : `<a href="https://store.steampowered.com/search/?term=${encodeURIComponent(g.name)}" target="_blank" rel="noopener">Steam'de bak</a>`}${g.priceNote ? `<small>${g.priceNote}</small>` : ""}</td>`;
+  const nm = g => `<td style="color:var(--text)"><b>${g.name}</b><br><span class="pill est">${g.type}</span></td>`;
   const t = q => `CPU ${q.cpu} · GPU ${q.gpu} · ${q.ram}GB`;
   if (sys === "pc") {
-    document.getElementById("gamesTable").innerHTML = `<div class="scroll"><table><tr><th>Oyun</th><th>Minimum</th><th>Önerilen</th><th>Ultra</th><th>Toplanan PC</th></tr>` +
-      GAMES.map(g => { const [l, c] = ready ? gameLevel(g) : ["Parça seçin", "var(--muted)"];
-        return `<tr><td style="color:var(--text)">${g.name}</td><td>${t(g.min)}</td><td>${t(g.rec)}</td><td>${t(g.ultra)}</td><td style="color:${c};font-weight:600">${l}</td></tr>`; }).join("") +
+    document.getElementById("gamesTable").innerHTML = `<div class="scroll"><table><tr><th>Oyun</th><th>Fiyat</th><th>Minimum</th><th>Önerilen</th><th>Ultra</th><th>Toplanan PC</th></tr>` +
+      LIST.map(g => { const [l, c] = ready ? gameLevel(g) : ["Parça seçin", "var(--muted)"];
+        return `<tr>${nm(g)}${price(g)}<td>${t(g.min)}</td><td>${t(g.rec)}</td><td>${t(g.ultra)}</td><td style="color:${c};font-weight:600">${l}</td></tr>`; }).join("") +
       `</table></div><p class="note">Puanlar göreli performans ölçeğidir (0-100). Sizin sistem: CPU ${PERF[sel.cpu] || "-"} · GPU ${PERF[sel.gpu] || "-"} · RAM ${ramGB() || "-"}GB</p>`;
   } else {
-    document.getElementById("gamesTable").innerHTML = `<div class="scroll"><table style="min-width:0"><tr><th>Oyun</th><th>${sys}</th></tr>` +
-      GAMES.map(g => { const v = CONSOLE_GAMES[g.name]?.[sys];
-        return `<tr><td style="color:var(--text)">${g.name}</td><td style="font-weight:600;color:${v ? "var(--ok)" : "var(--bad)"}">${v ? "✓ Çalışır — " + v : "✗ Bu platformda yok"}</td></tr>`; }).join("") +
+    document.getElementById("gamesTable").innerHTML = `<div class="scroll"><table style="min-width:0"><tr><th>Oyun</th><th>Fiyat</th><th>${sys}</th></tr>` +
+      LIST.map(g => { const v = CONSOLE_GAMES[g.name]?.[sys];
+        return `<tr>${nm(g)}${price(g)}<td style="font-weight:600;color:${v ? "var(--ok)" : "var(--bad)"}">${v ? "✓ Çalışır — " + v : "✗ Bu platformda yok"}</td></tr>`; }).join("") +
       `</table></div>`;
   }
 }
@@ -477,6 +485,7 @@ function initLists() {
   sysSel.innerHTML = '<option value="pc">🖥️ Toplanan PC</option>' + CONSOLES.map(c => `<option>${c.name}</option>`).join("");
   sysSel.value = [...sysSel.options].some(o => o.value === cur) ? cur : "pc";
   sysSel.onchange = renderGames;
+  document.getElementById("gameFilter").onchange = renderGames;
   compare(TABLETS, "tabletPicker", "tabletTable");
   compare(CONSOLES, "consolePicker", "consoleTable");
   compare(SPEAKERS, "speakerPicker", "speakerTable");

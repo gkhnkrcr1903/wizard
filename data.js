@@ -322,6 +322,73 @@ const PRESETS = [
     build: { cpu: "r7-7800x3d", motherboard: "x870e", ram: "d5-32-6400", gpu: "rtx5080", storage: "ssd4", cooler: "aio360", case: "o11", psu: "1000g", monitor: "m32-4k", os: "win11-pro" } },
 ];
 
+// ===== Genişletilmiş oyun listesi (FPS ağırlıklı) =====
+// type: oyun türü · price: fiyat metni · priceUrl: kaynak · priceNote: açıklama
+GAMES.push(
+  { name: "Call of Duty: Black Ops 7", type: "FPS", min: { cpu: 40, gpu: 35, ram: 8 }, rec: { cpu: 60, gpu: 55, ram: 16 }, ultra: { cpu: 80, gpu: 80, ram: 16 } },
+  { name: "Apex Legends", type: "FPS", min: { cpu: 25, gpu: 20, ram: 6 }, rec: { cpu: 45, gpu: 40, ram: 8 }, ultra: { cpu: 70, gpu: 60, ram: 16 } },
+  { name: "Overwatch 2", type: "FPS", min: { cpu: 20, gpu: 15, ram: 6 }, rec: { cpu: 40, gpu: 30, ram: 8 }, ultra: { cpu: 65, gpu: 50, ram: 16 } },
+  { name: "Rainbow Six Siege X", type: "FPS", min: { cpu: 25, gpu: 20, ram: 8 }, rec: { cpu: 45, gpu: 40, ram: 16 }, ultra: { cpu: 70, gpu: 60, ram: 16 } },
+  { name: "Fortnite", type: "TPS/Battle Royale", min: { cpu: 25, gpu: 15, ram: 8 }, rec: { cpu: 45, gpu: 40, ram: 16 }, ultra: { cpu: 70, gpu: 75, ram: 16 } },
+  { name: "PUBG: Battlegrounds", type: "FPS/Battle Royale", min: { cpu: 30, gpu: 25, ram: 8 }, rec: { cpu: 50, gpu: 45, ram: 16 }, ultra: { cpu: 70, gpu: 65, ram: 16 } },
+  { name: "Escape from Tarkov", type: "FPS", min: { cpu: 40, gpu: 30, ram: 16 }, rec: { cpu: 65, gpu: 50, ram: 32 }, ultra: { cpu: 88, gpu: 70, ram: 32 } },
+  { name: "Marvel Rivals", type: "TPS/Hero shooter", min: { cpu: 30, gpu: 25, ram: 16 }, rec: { cpu: 50, gpu: 45, ram: 16 }, ultra: { cpu: 70, gpu: 75, ram: 16 } },
+  { name: "The Finals", type: "FPS", min: { cpu: 30, gpu: 25, ram: 12 }, rec: { cpu: 50, gpu: 45, ram: 16 }, ultra: { cpu: 70, gpu: 68, ram: 16 } },
+  { name: "Delta Force", type: "FPS", min: { cpu: 30, gpu: 25, ram: 8 }, rec: { cpu: 50, gpu: 45, ram: 16 }, ultra: { cpu: 70, gpu: 65, ram: 16 } },
+  { name: "DOOM: The Dark Ages", type: "FPS", min: { cpu: 45, gpu: 40, ram: 16 }, rec: { cpu: 62, gpu: 60, ram: 32 }, ultra: { cpu: 80, gpu: 85, ram: 32 } },
+  { name: "ARC Raiders", type: "TPS/Extraction", min: { cpu: 35, gpu: 30, ram: 12 }, rec: { cpu: 55, gpu: 50, ram: 16 }, ultra: { cpu: 75, gpu: 72, ram: 16 } },
+  { name: "Helldivers 2", type: "TPS/Co-op", min: { cpu: 40, gpu: 30, ram: 8 }, rec: { cpu: 60, gpu: 50, ram: 16 }, ultra: { cpu: 80, gpu: 70, ram: 16 } },
+  { name: "Hunt: Showdown 1896", type: "FPS", min: { cpu: 40, gpu: 35, ram: 12 }, rec: { cpu: 60, gpu: 55, ram: 16 }, ultra: { cpu: 78, gpu: 75, ram: 32 } },
+);
+const GAME_TYPES = { "Cyberpunk 2077": "FPS/RPG", "GTA V Enhanced": "Aksiyon/Açık dünya", "Black Myth: Wukong": "Aksiyon/RPG", "Counter-Strike 2": "FPS",
+  "Elden Ring": "Aksiyon/RPG", "Microsoft Flight Simulator 2024": "Simülasyon", "Valorant": "FPS", "Battlefield 6": "FPS" };
+for (const g of GAMES) g.type ??= GAME_TYPES[g.name] || "Diğer";
+
+// Fiyatlar: Steam Türkiye fiyatları 2023'ten beri USD'dir. "Ücretsiz" = free-to-play.
+const F2P = { price: "Ücretsiz", priceNote: "Free-to-play (oyun içi satın alımlar var)" };
+const GAME_PRICES = {
+  "Valorant": F2P, "Counter-Strike 2": F2P, "Apex Legends": F2P, "Overwatch 2": F2P, "Fortnite": F2P, "Marvel Rivals": F2P,
+  "The Finals": F2P, "Delta Force": F2P, "PUBG: Battlegrounds": F2P, "Rainbow Six Siege X": { price: "Ücretsiz / $39,99", priceNote: "Ücretsiz mod + tam erişim paketi" },
+  "Battlefield 6": { price: "$69,99", priceNote: "Steam TR, standart sürüm (SteamDB)", priceUrl: "https://steamdb.com/tr/tools/steam-price-history/2807960-battlefield-6" },
+  "Call of Duty: Black Ops 7": { price: "$69,99 / 3.199 ₺", priceNote: "Steam $69,99 · PS/Xbox Store 3.199 ₺ (çıkış fiyatı)", priceUrl: "https://www.tamindir.com/haber/call-of-duty-black-ops-7-turkiye-fiyati_98916/" },
+  "ARC Raiders": { price: "$39,99", priceNote: "Steam TR standart (Deluxe $59,99)", priceUrl: "https://steamdb.com/tr/tools/steam-price-history/1808500-arc-raiders" },
+  "Cyberpunk 2077": { price: "$59,99", priceNote: "Steam liste fiyatı (ABD, SteamDB) · sık indirime girer", priceUrl: "https://steamdb.com/tr/tools/steam-price-history" },
+  "Elden Ring": { price: "$59,99", priceNote: "Steam liste fiyatı (ABD, SteamDB)", priceUrl: "https://steamdb.com/tr/tools/steam-price-history" },
+  "Helldivers 2": { price: "$39,99", priceNote: "Steam liste fiyatı (ABD, SteamDB)", priceUrl: "https://steamdb.com/tr/tools/steam-price-history" },
+  "DOOM: The Dark Ages": { price: "$49,99", priceNote: "Steam fiyatı (2025 indirim haberine göre liste fiyatı)", priceUrl: "https://www.webtekno.com/2025-steam-black-friday-indirimleri-fiyati-dusen-turkce-dil-destekli-oyunlar-h207619.html" },
+};
+for (const g of GAMES) Object.assign(g, GAME_PRICES[g.name] || {});
+
+// Konsol desteği: platform aileleri
+{
+  const FAM = {
+    ps5: ["PlayStation 5 Pro", "PlayStation 5 Slim", "PlayStation 5 (Standart, disk)"], ps4: ["PlayStation 4 Pro", "PlayStation 4 Slim"],
+    xs: ["Xbox Series X", "Xbox Series S"], xone: ["Xbox One X", "Xbox One S"], sw2: ["Nintendo Switch 2"], sw1: ["Nintendo Switch OLED", "Nintendo Switch Lite"],
+    deck: ["Steam Deck OLED"], ally: ["ROG Xbox Ally X"],
+  };
+  const TXT = { ps5: "1440p/4K 60fps+", ps4: "1080p 30-60fps", xs: "1440p/4K 60fps+ (Series S: 1080p)", xone: "1080p 30-60fps", sw2: "1080p 30-60fps", sw1: "720p 30fps", deck: "800p 30-60fps", ally: "1080p 60fps (PC sürümü)" };
+  const AV = {
+    "Call of Duty: Black Ops 7": ["ps5", "ps4", "xs", "xone", "ally"],
+    "Apex Legends": ["ps5", "ps4", "xs", "xone", "sw2", "sw1", "ally"],
+    "Overwatch 2": ["ps5", "ps4", "xs", "xone", "sw2", "sw1", "deck", "ally"],
+    "Rainbow Six Siege X": ["ps5", "ps4", "xs", "xone", "ally"],
+    "Fortnite": ["ps5", "ps4", "xs", "xone", "sw2", "sw1", "ally"],
+    "PUBG: Battlegrounds": ["ps5", "ps4", "xs", "xone", "ally"],
+    "Escape from Tarkov": ["ally"],
+    "Marvel Rivals": ["ps5", "xs", "deck", "ally"],
+    "The Finals": ["ps5", "xs", "deck", "ally"],
+    "Delta Force": ["ps5", "xs", "ally"],
+    "DOOM: The Dark Ages": ["ps5", "xs", "deck", "ally"],
+    "ARC Raiders": ["ps5", "xs", "deck", "ally"],
+    "Helldivers 2": ["ps5", "xs", "deck", "ally"],
+    "Hunt: Showdown 1896": ["ps5", "xs", "ally"],
+  };
+  const ALL = Object.values(FAM).flat();
+  for (const g in AV) { CONSOLE_GAMES[g] = {}; for (const c of ALL) CONSOLE_GAMES[g][c] = null;
+    for (const f of AV[g]) for (const c of FAM[f]) CONSOLE_GAMES[g][c] = TXT[f]; }
+  for (const g in CONSOLE_GAMES) for (const c of ALL) CONSOLE_GAMES[g][c] ??= null;
+}
+
 // ===== Bulunan güncel fiyatlar (Akakçe en ucuz satıcı, 30.11.2026 itibarıyla yapılan arama) =====
 // date boş ise sayfa tarihi belirsizdi. Fiyatlar günlük değişir; bağlantıdan kontrol edin.
 const PRICE_SNAPSHOTS = {
