@@ -148,17 +148,43 @@
   .gens { width:100%; display:flex; gap:6px; flex-wrap:wrap; margin-bottom:4px; }
   .gens .gen { padding:5px 12px; font-size:13px; }
   .gens .gen.on { border-color:var(--acc); color:var(--acc); box-shadow:var(--glow); }
+
+  /* ===== Görsel cilalama ===== */
+  .brand { display:flex; align-items:center; gap:12px; }
+  .brand small { color:var(--muted); font-size:12px; display:block; margin-top:2px; }
+  .logo { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; font-size:20px;
+    background:linear-gradient(135deg,var(--acc),var(--acc2)); box-shadow:var(--glow); }
+  nav { display:flex; gap:6px; flex-wrap:wrap; }
+  nav button { display:inline-flex; align-items:center; gap:6px; margin:0; }
+  nav .ic { font-size:15px; }
+  .sechead { margin-bottom:16px; }
+  .sechead h2 { margin:0 0 4px; font-size:22px; }
+  .sechead p { margin:0; color:var(--muted); font-size:14px; }
+  .tab.active { animation:fadein .35s ease; }
+  @keyframes fadein { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  .picker label { transition:.15s; display:inline-flex; align-items:center; gap:4px; }
+  .picker label:has(input:checked) { border-color:var(--acc); background:rgba(0,212,255,.08); }
+  .picker input { accent-color:var(--acc); }
+  .scroll table { border:1px solid var(--line); }
+  .scroll td:first-child, .scroll th:first-child { position:sticky; left:0; background:#0d1222; z-index:1; }
+  tr:nth-child(even) td { background:rgba(255,255,255,.015); }
+  .opt > div:first-child { display:flex; flex-direction:column; }
+  ::-webkit-scrollbar { height:8px; width:8px; }
+  ::-webkit-scrollbar-thumb { background:rgba(120,160,255,.25); border-radius:99px; }
+  ::-webkit-scrollbar-track { background:transparent; }
+  footer { text-align:center; color:var(--muted); font-size:12px; padding:24px 16px 32px; border-top:1px solid var(--line); margin-top:24px; }
+  @media (max-width:700px){ .brand small{display:none;} .logo{width:34px;height:34px;font-size:17px;} nav{flex-wrap:nowrap;} .sechead h2{font-size:18px;} }
 </style>
 </head>
 <body>
 <header>
-  <h1>🖥️ Bilgisayar Toplama Sihirbazı</h1>
+  <div class="brand"><div class="logo">⚡</div><div><h1>Bilgisayar Toplama Sihirbazı</h1><small>Uyumlu parça · güncel fiyat · akıllı karşılaştırma</small></div></div>
   <nav>
-    <button data-tab="pc" class="active">PC Topla</button>
-    <button data-tab="tablet">Tabletler</button>
-    <button data-tab="console">Oyun Konsolları</button>
-    <button data-tab="speaker">Bluetooth Hoparlörler</button>
-    <button data-tab="games">Oyun Gereksinimleri</button>
+    <button data-tab="pc" class="active"><span class="ic">🖥️</span>PC Topla</button>
+    <button data-tab="tablet"><span class="ic">📱</span>Tabletler</button>
+    <button data-tab="console"><span class="ic">🎮</span>Oyun Konsolları</button>
+    <button data-tab="speaker"><span class="ic">🔊</span>Bluetooth Hoparlörler</button>
+    <button data-tab="games"><span class="ic">🕹️</span>Oyun Gereksinimleri</button>
   </nav>
   <div class="upd"><small id="updInfo"></small><button class="btn" id="updBtn">⟳ Güncellemeleri Kontrol Et</button></div>
 </header>
@@ -188,9 +214,9 @@
       </aside>
     </div>
   </section>
-  <section id="tablet" class="tab"><div class="picker" id="tabletPicker"></div><div id="tabletTable"></div></section>
-  <section id="console" class="tab"><div class="picker" id="consolePicker"></div><div id="consoleTable"></div></section>
-  <section id="speaker" class="tab"><div class="picker" id="speakerPicker"></div><div id="speakerTable"></div></section>
+  <section id="tablet" class="tab"><div class="sechead"><h2>📱 Tablet Karşılaştırma</h2><p>Karşılaştırmak istediğiniz tabletleri işaretleyin. Nesil filtresiyle güncel ya da eski modelleri ayırın.</p></div><div class="picker" id="tabletPicker"></div><div id="tabletTable"></div></section>
+  <section id="console" class="tab"><div class="sechead"><h2>🎮 Oyun Konsolu Karşılaştırma</h2><p>Güncel ve eski nesil konsolları özellik ve fiyatlarıyla yan yana görün.</p></div><div class="picker" id="consolePicker"></div><div id="consoleTable"></div></section>
+  <section id="speaker" class="tab"><div class="sechead"><h2>🔊 Bluetooth Hoparlör Karşılaştırma</h2><p>Güç, pil, suya dayanıklılık ve fiyatları karşılaştırın.</p></div><div class="picker" id="speakerPicker"></div><div id="speakerTable"></div></section>
   <section id="games" class="tab">
     <p style="color:var(--muted)">Toplanan PC'nin ya da seçilen konsolun hangi oyunları çalıştırdığını görün.</p>
     <div class="picker"><label style="cursor:default">Sistem:
@@ -199,6 +225,7 @@
   </section>
   <p class="note"><span class="pill live">● Akakçe</span> işaretli fiyatlar Akakçe'de bulunan en ucuz satıcı fiyatıdır; <span class="pill est">Tahmini</span> işaretliler yaklaşık değerdir. Her ürünün yanındaki mağaza bağlantılarından güncel fiyatı kontrol edin. Yeni ürünler updates.json dosyasına eklenir ve "Güncellemeleri Kontrol Et" ile uygulamaya alınır.</p>
 </main>
+<footer>Bilgisayar Toplama Sihirbazı · Fiyatlar bilgilendirme amaçlıdır, satın almadan önce mağazadan kontrol edin.</footer>
 <script src="data.js"></script>
 <script>
 const fmt = n => n.toLocaleString("tr-TR") + " ₺";
@@ -432,9 +459,9 @@ showUpdInfo();
 initLists();
 
 document.querySelector("nav").onclick = e => {
-  const t = e.target.dataset.tab; if (!t) return;
+  const b = e.target.closest("button[data-tab]"); if (!b) return; const t = b.dataset.tab;
   document.querySelectorAll("nav button, .tab").forEach(el => el.classList.remove("active"));
-  e.target.classList.add("active"); document.getElementById(t).classList.add("active");
+  b.classList.add("active"); document.getElementById(t).classList.add("active");
 };
 render();
 </script>

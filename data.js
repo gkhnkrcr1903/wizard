@@ -189,6 +189,25 @@ SPEAKERS.push(
   set("Battlefield 6", { "PlayStation 5 (Standart, disk)": "1440p 60fps" });
 }
 
+// ===== Ek tabletler (fiyatlar tahmini) =====
+for (const t of TABLETS) t.Nesil ??= "Güncel";
+TABLETS.push(
+  { name: "Apple iPad 11\" (A16)", Nesil: "Güncel", Ekran: "11\" LCD 60Hz", İşlemci: "Apple A16", RAM: "6 GB", Depolama: "128 GB", Pil: "~10 saat", Kalem: "Pencil (USB-C)", Ağırlık: "477 g", Fiyat: 20000 },
+  { name: "Samsung Galaxy Tab S10+", Nesil: "Güncel", Ekran: "12.4\" AMOLED 120Hz", İşlemci: "Dimensity 9300+", RAM: "12 GB", Depolama: "256 GB", Pil: "10090 mAh", Kalem: "S Pen (dahil)", Ağırlık: "571 g", Fiyat: 38000 },
+  { name: "Samsung Galaxy Tab A9+", Nesil: "Güncel", Ekran: "11\" LCD 90Hz", İşlemci: "Snapdragon 695", RAM: "4 GB", Depolama: "64 GB", Pil: "7040 mAh", Kalem: "Yok", Ağırlık: "480 g", Fiyat: 8000 },
+  { name: "Xiaomi Pad 7", Nesil: "Güncel", Ekran: "11.2\" LCD 144Hz", İşlemci: "Snapdragon 7+ Gen 3", RAM: "8 GB", Depolama: "128 GB", Pil: "8850 mAh", Kalem: "Opsiyonel", Ağırlık: "500 g", Fiyat: 14000 },
+  { name: "Xiaomi Redmi Pad 2", Nesil: "Güncel", Ekran: "11\" LCD 90Hz", İşlemci: "Helio G100 Ultra", RAM: "6 GB", Depolama: "128 GB", Pil: "9000 mAh", Kalem: "Opsiyonel", Ağırlık: "510 g", Fiyat: 7500 },
+  { name: "OnePlus Pad 2", Nesil: "Güncel", Ekran: "12.1\" LCD 144Hz", İşlemci: "Snapdragon 8 Gen 3", RAM: "12 GB", Depolama: "256 GB", Pil: "9510 mAh", Kalem: "Opsiyonel", Ağırlık: "584 g", Fiyat: 22000 },
+  { name: "Huawei MatePad 11.5\" S", Nesil: "Güncel", Ekran: "11.5\" LCD 144Hz (PaperMatte)", İşlemci: "Kirin 9000WL", RAM: "8 GB", Depolama: "256 GB", Pil: "8800 mAh", Kalem: "M-Pencil", Ağırlık: "510 g", Fiyat: 17000 },
+  { name: "Lenovo Tab M11", Nesil: "Güncel", Ekran: "11\" LCD 90Hz", İşlemci: "Helio G88", RAM: "4 GB", Depolama: "128 GB", Pil: "7040 mAh", Kalem: "Tab Pen (dahil)", Ağırlık: "465 g", Fiyat: 7000 },
+  { name: "Apple iPad Pro 11\" (M4)", Nesil: "Önceki", Ekran: "11\" OLED 120Hz", İşlemci: "Apple M4", RAM: "8 GB", Depolama: "256 GB", Pil: "~10 saat", Kalem: "Pencil Pro", Ağırlık: "444 g", Fiyat: 42000 },
+  { name: "Samsung Galaxy Tab S9", Nesil: "Önceki", Ekran: "11\" AMOLED 120Hz", İşlemci: "Snapdragon 8 Gen 2", RAM: "8 GB", Depolama: "128 GB", Pil: "8400 mAh", Kalem: "S Pen (dahil)", Ağırlık: "498 g", Fiyat: 24000 },
+  { name: "Samsung Galaxy Tab S9 FE", Nesil: "Önceki", Ekran: "10.9\" LCD 90Hz", İşlemci: "Exynos 1380", RAM: "6 GB", Depolama: "128 GB", Pil: "8000 mAh", Kalem: "S Pen (dahil)", Ağırlık: "523 g", Fiyat: 14000 },
+  { name: "Apple iPad 10. nesil", Nesil: "Eski", Ekran: "10.9\" LCD 60Hz", İşlemci: "Apple A14", RAM: "4 GB", Depolama: "64 GB", Pil: "~10 saat", Kalem: "Pencil (1. nesil/USB-C)", Ağırlık: "477 g", Fiyat: 14000 },
+  { name: "Apple iPad 9. nesil", Nesil: "Eski", Ekran: "10.2\" LCD 60Hz", İşlemci: "Apple A13", RAM: "3 GB", Depolama: "64 GB", Pil: "~10 saat", Kalem: "Pencil (1. nesil)", Ağırlık: "487 g", Fiyat: 10000 },
+  { name: "Samsung Galaxy Tab S8", Nesil: "Eski", Ekran: "11\" LCD 120Hz", İşlemci: "Snapdragon 8 Gen 1", RAM: "8 GB", Depolama: "128 GB", Pil: "8000 mAh", Kalem: "S Pen (dahil)", Ağırlık: "503 g", Fiyat: 15000 },
+);
+
 // ===== Bulunan güncel fiyatlar (Akakçe en ucuz satıcı, 30.11.2026 itibarıyla yapılan arama) =====
 // date boş ise sayfa tarihi belirsizdi. Fiyatlar günlük değişir; bağlantıdan kontrol edin.
 const PRICE_SNAPSHOTS = {

@@ -11,7 +11,7 @@
   },
   "perf": { "r7-9800x3d": 95, "rtx5070ti": 78 },
   "tablets": [
-    { "name": "Apple iPad mini (A17 Pro)", "Ekran": "8.3\" LCD 60Hz", "İşlemci": "A17 Pro", "RAM": "8 GB", "Depolama": "128 GB", "Pil": "~10 saat", "Kalem": "Pencil Pro", "Ağırlık": "293 g", "Fiyat": 25000 }
+    { "name": "Apple iPad mini (A17 Pro)", "Nesil": "Güncel", "Ekran": "8.3\" LCD 60Hz", "İşlemci": "A17 Pro", "RAM": "8 GB", "Depolama": "128 GB", "Pil": "~10 saat", "Kalem": "Pencil Pro", "Ağırlık": "293 g", "Fiyat": 25000 }
   ],
   "consoles": [
     { "name": "ROG Xbox Ally X", "Nesil": "Güncel", "Çözünürlük": "1080p el", "GPU": "Ryzen Z2 Extreme", "Depolama": "1 TB SSD", "Disk Sürücü": "Yok", "Taşınabilir": "Evet", "Abonelik": "Game Pass", "Fiyat": 35000 }
