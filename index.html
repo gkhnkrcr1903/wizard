@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilgisayar Toplama Sihirbazı</title>
+<style>
+  :root { --bg:#0f1220; --card:#1a1f33; --line:#2b3250; --text:#e8ebf5; --muted:#9aa3c0; --acc:#5b8cff; --ok:#3ccf8e; --bad:#ff6b6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,Segoe UI,sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:20px 28px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:24px; flex-wrap:wrap; }
+  h1 { font-size:20px; margin:0; }
+  nav button { background:none; border:1px solid var(--line); color:var(--muted); padding:8px 16px; border-radius:8px; cursor:pointer; margin-right:6px; font-size:14px; }
+  nav button.active { background:var(--acc); color:#fff; border-color:var(--acc); }
+  main { padding:24px 28px; max-width:1300px; margin:auto; }
+  .tab { display:none; } .tab.active { display:block; }
+  .wizard { display:grid; grid-template-columns: 220px 1fr 320px; gap:20px; }
+  .steps div { padding:10px 12px; border-radius:8px; cursor:pointer; color:var(--muted); display:flex; justify-content:space-between; }
+  .steps div.cur { background:var(--card); color:var(--text); }
+  .steps div.done::after { content:"✓"; color:var(--ok); }
+  .options { display:flex; flex-direction:column; gap:10px; }
+  .opt { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; cursor:pointer; display:flex; justify-content:space-between; gap:12px; }
+  .opt:hover:not(.dis) { border-color:var(--acc); }
+  .opt.sel { border-color:var(--ok); }
+  .opt.dis { opacity:.4; cursor:not-allowed; }
+  .opt small { color:var(--muted); display:block; margin-top:4px; }
+  .opt .why { color:var(--bad); }
+  .price { font-weight:600; white-space:nowrap; }
+  .summary { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; position:sticky; top:16px; align-self:start; }
+  .summary .row { display:flex; justify-content:space-between; font-size:13px; padding:6px 0; border-bottom:1px dashed var(--line); gap:8px; }
+  .summary .row span:first-child { color:var(--muted); }
+  .total { font-size:22px; font-weight:700; margin-top:12px; display:flex; justify-content:space-between; }
+  .watt { font-size:13px; color:var(--muted); margin-top:8px; }
+  .navbtns { display:flex; justify-content:space-between; margin-top:16px; }
+  .btn { background:var(--acc); color:#fff; border:none; padding:9px 18px; border-radius:8px; cursor:pointer; }
+  .btn.ghost { background:none; border:1px solid var(--line); color:var(--text); }
+  .note { color:var(--muted); font-size:12px; margin-top:20px; }
+  .picker { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  .picker label { background:var(--card); border:1px solid var(--line); padding:8px 12px; border-radius:8px; cursor:pointer; font-size:14px; }
+  .picker input { margin-right:6px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border-radius:12px; overflow:hidden; }
+  th, td { padding:10px 14px; border-bottom:1px solid var(--line); text-align:left; font-size:14px; }
+  th { background:#222846; }
+  td:first-child { color:var(--muted); width:160px; }
+  .best { color:var(--ok); font-weight:600; }
+  select { background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 8px; margin-left:6px; font-size:14px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:12px; }
+  .scroll table { min-width:560px; }
+  @media (max-width:1024px){
+    .wizard{grid-template-columns:1fr 300px;}
+    .steps{grid-column:1/-1; display:flex; overflow-x:auto; gap:6px; padding-bottom:4px;}
+    .steps div{white-space:nowrap; gap:8px; background:var(--card); flex:0 0 auto;}
+    .steps div.cur{background:var(--acc);}
+  }
+  @media (max-width:700px){
+    header{padding:14px 16px; gap:10px;}
+    h1{font-size:17px;}
+    nav{display:flex; overflow-x:auto; width:100%; gap:6px;}
+    nav button{flex:0 0 auto; margin:0; padding:8px 12px;}
+    main{padding:16px;}
+    .wizard{grid-template-columns:1fr;}
+    .summary{position:static;}
+    .opt{padding:12px; font-size:14px;}
+    .opt .price{font-size:13px;}
+    .picker label{font-size:13px; padding:6px 10px;}
+    th,td{padding:8px 10px; font-size:13px;}
+    td:first-child{width:auto;}
+    h2{font-size:18px;}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>🖥️ Bilgisayar Toplama Sihirbazı</h1>
+  <nav>
+    <button data-tab="pc" class="active">PC Topla</button>
+    <button data-tab="tablet">Tabletler</button>
+    <button data-tab="console">Oyun Konsolları</button>
+    <button data-tab="games">Oyun Gereksinimleri</button>
+  </nav>
+</header>
+<main>
+  <section id="pc" class="tab active">
+    <div class="wizard">
+      <div class="steps" id="steps"></div>
+      <div>
+        <h2 id="stepTitle"></h2>
+        <div class="options" id="options"></div>
+        <div class="navbtns" style="position:sticky;bottom:0;background:var(--bg);padding:10px 0">
+          <button class="btn ghost" id="prev">← Geri</button>
+          <button class="btn" id="next">İleri →</button>
+        </div>
+      </div>
+      <aside class="summary">
+        <h3 style="margin-top:0">Sistem Özeti</h3>
+        <div id="sumRows"></div>
+        <div class="watt" id="watt"></div>
+        <div class="total"><span>Toplam</span><span id="total">0 ₺</span></div>
+        <h4 style="margin:16px 0 6px">Oyun Performansı</h4>
+        <div id="gameMini" style="font-size:13px"></div>
+        <button class="btn ghost" id="reset" style="width:100%;margin-top:12px">Sıfırla</button>
+      </aside>
+    </div>
+  </section>
+  <section id="tablet" class="tab"><div class="picker" id="tabletPicker"></div><div id="tabletTable"></div></section>
+  <section id="console" class="tab"><div class="picker" id="consolePicker"></div><div id="consoleTable"></div></section>
+  <section id="games" class="tab">
+    <p style="color:var(--muted)">Toplanan PC'nin ya da seçilen konsolun hangi oyunları çalıştırdığını görün.</p>
+    <div class="picker"><label style="cursor:default">Sistem:
+      <select id="sysSelect"><option value="pc">🖥️ Toplanan PC</option></select></label></div>
+    <div id="gamesTable"></div>
+  </section>
+  <p class="note">Fiyatlar temsilidir; güncel fiyatlar için data.js dosyasını düzenleyin.</p>
+</main>
+<script src="data.js"></script>
+<script>
+const fmt = n => n.toLocaleString("tr-TR") + " ₺";
+const sel = JSON.parse(localStorage.getItem("build") || "{}");
+let step = 0;
+const get = k => PARTS[k].find(p => p.id === sel[k]);
+
+function estWatt(extra = {}) {
+  const cpu = extra.cpu || get("cpu"), gpu = extra.gpu || get("gpu");
+  return Math.round(((cpu?.tdp || 0) + (gpu?.tdp || 0) + 100) * 1.3);
+}
+
+// Bir parça mevcut seçimlerle uyumlu mu? Uyumsuzsa sebebi döner.
+function incompatible(key, p) {
+  const cpu = get("cpu"), mb = get("motherboard"), gpu = get("gpu"), cooler = get("cooler"), cs = get("case");
+  switch (key) {
+    case "cpu":
+      if (mb && mb.socket !== p.socket) return `Anakart soketi ${mb.socket}`;
+      if (cooler && !cooler.sockets.includes(p.socket)) return `Soğutucu ${p.socket} desteklemiyor`;
+      if (cooler && cooler.maxTdp < p.tdp) return "Soğutucu yetersiz";
+      break;
+    case "motherboard":
+      if (cpu && cpu.socket !== p.socket) return `İşlemci soketi ${cpu.socket}`;
+      if (get("ram") && get("ram").ram !== p.ram) return `RAM ${get("ram").ram}`;
+      if (cs && !cs.forms.includes(p.form)) return `Kasa ${p.form} desteklemiyor`;
+      break;
+    case "ram":
+      if (mb && mb.ram !== p.ram) return `Anakart ${mb.ram} destekliyor`;
+      break;
+    case "gpu":
+      if (cs && p.length > cs.maxGpu) return `Kasaya sığmaz (${p.length}mm > ${cs.maxGpu}mm)`;
+      if (get("psu") && get("psu").watt < estWatt({ gpu: p })) return "PSU yetersiz";
+      break;
+    case "cooler":
+      if (cpu && !p.sockets.includes(cpu.socket)) return `${cpu.socket} desteklenmiyor`;
+      if (cpu && p.maxTdp < cpu.tdp) return `İşlemci için yetersiz (${cpu.tdp}W)`;
+      if (cs && p.height > cs.maxCooler) return "Kasaya sığmaz";
+      break;
+    case "case":
+      if (mb && !p.forms.includes(mb.form)) return `${mb.form} anakart sığmaz`;
+      if (gpu && gpu.length > p.maxGpu) return "Ekran kartı sığmaz";
+      if (cooler && cooler.height > p.maxCooler) return "Soğutucu sığmaz";
+      break;
+    case "psu":
+      if (p.watt < estWatt()) return `En az ${estWatt()}W gerekli`;
+      break;
+  }
+  return null;
+}
+
+function detail(key, p) {
+  const f = { cpu: () => `${p.socket} · ${p.tdp}W · Perf ${PERF[p.id]}`, motherboard: () => `${p.socket} · ${p.ram} · ${p.form}`, ram: () => p.ram,
+    gpu: () => `${p.tdp}W · ${p.length}mm · Perf ${PERF[p.id]}`, storage: () => "", cooler: () => `${p.maxTdp}W'a kadar · ${p.sockets.join(", ")}`,
+    case: () => `${p.forms.join("/")} · GPU ≤${p.maxGpu}mm`, psu: () => `${p.watt}W` };
+  return f[key]();
+}
+
+function render() {
+  localStorage.setItem("build", JSON.stringify(sel));
+  const s = STEPS[step];
+  document.getElementById("steps").innerHTML = STEPS.map((x, i) =>
+    `<div class="${i === step ? "cur" : ""} ${sel[x.key] ? "done" : ""}" data-i="${i}">${i + 1}. ${x.label}</div>`).join("");
+  document.getElementById("stepTitle").textContent = s.label + " Seçin";
+  document.getElementById("options").innerHTML = PARTS[s.key].map(p => {
+    const why = incompatible(s.key, p);
+    return `<div class="opt ${sel[s.key] === p.id ? "sel" : ""} ${why ? "dis" : ""}" data-id="${p.id}" ${why ? 'data-dis="1"' : ""}>
+      <div>${p.name}<small>${detail(s.key, p)}${why ? ` <span class="why">⚠ ${why}</span>` : ""}</small></div>
+      <div class="price">${fmt(p.price)}</div></div>`;
+  }).join("");
+  let total = 0;
+  document.getElementById("sumRows").innerHTML = STEPS.map(x => {
+    const p = get(x.key); if (p) total += p.price;
+    return `<div class="row"><span>${x.label}</span><span>${p ? p.name : "—"}</span></div>`;
+  }).join("");
+  document.getElementById("total").textContent = fmt(total);
+  document.getElementById("watt").textContent = `Tahmini güç ihtiyacı: ${estWatt()}W`;
+  renderGames();
+  document.getElementById("prev").disabled = step === 0;
+  document.getElementById("next").textContent = step === STEPS.length - 1 ? "Bitti ✓" : "İleri →";
+}
+
+document.getElementById("options").onclick = e => {
+  const o = e.target.closest(".opt"); if (!o || o.dataset.dis) return;
+  const k = STEPS[step].key;
+  sel[k] = sel[k] === o.dataset.id ? undefined : o.dataset.id;
+  if (sel[k] && step < STEPS.length - 1) step++;
+  render();
+};
+document.getElementById("steps").onclick = e => { const d = e.target.closest("[data-i]"); if (d) { step = +d.dataset.i; render(); } };
+document.getElementById("prev").onclick = () => { if (step > 0) step--; render(); };
+document.getElementById("next").onclick = () => {
+  if (step < STEPS.length - 1) { step++; render(); return; }
+  const missing = STEPS.filter(x => !sel[x.key]).map(x => x.label);
+  alert(missing.length ? "Eksik parçalar: " + missing.join(", ") : "Sisteminiz hazır! Toplam: " + document.getElementById("total").textContent);
+};
+document.getElementById("reset").onclick = () => { for (const k in sel) delete sel[k]; step = 0; render(); };
+
+function ramGB() { const r = get("ram"); return r ? parseInt(r.name.match(/(\d+)GB/)[1]) : 0; }
+function gameLevel(g) {
+  const c = PERF[sel.cpu] || 0, v = PERF[sel.gpu] || 0, r = ramGB();
+  const ok = q => c >= q.cpu && v >= q.gpu && r >= q.ram;
+  if (ok(g.ultra)) return ["Ultra", "var(--ok)"];
+  if (ok(g.rec)) return ["Önerilen (Yüksek)", "#8fd16a"];
+  if (ok(g.min)) return ["Minimum (Düşük)", "#f0b84a"];
+  return ["Çalışmaz", "var(--bad)"];
+}
+function renderGames() {
+  const ready = sel.cpu && sel.gpu && sel.ram;
+  document.getElementById("gameMini").innerHTML = ready
+    ? GAMES.map(g => { const [l, c] = gameLevel(g); return `<div class="row"><span>${g.name}</span><span style="color:${c}">${l}</span></div>`; }).join("")
+    : '<span style="color:var(--muted)">CPU, GPU ve RAM seçince görünür.</span>';
+  const sys = document.getElementById("sysSelect").value;
+  const t = q => `CPU ${q.cpu} · GPU ${q.gpu} · ${q.ram}GB`;
+  if (sys === "pc") {
+    document.getElementById("gamesTable").innerHTML = `<div class="scroll"><table><tr><th>Oyun</th><th>Minimum</th><th>Önerilen</th><th>Ultra</th><th>Toplanan PC</th></tr>` +
+      GAMES.map(g => { const [l, c] = ready ? gameLevel(g) : ["Parça seçin", "var(--muted)"];
+        return `<tr><td style="color:var(--text)">${g.name}</td><td>${t(g.min)}</td><td>${t(g.rec)}</td><td>${t(g.ultra)}</td><td style="color:${c};font-weight:600">${l}</td></tr>`; }).join("") +
+      `</table></div><p class="note">Puanlar göreli performans ölçeğidir (0-100). Sizin sistem: CPU ${PERF[sel.cpu] || "-"} · GPU ${PERF[sel.gpu] || "-"} · RAM ${ramGB() || "-"}GB</p>`;
+  } else {
+    document.getElementById("gamesTable").innerHTML = `<div class="scroll"><table style="min-width:0"><tr><th>Oyun</th><th>${sys}</th></tr>` +
+      GAMES.map(g => { const v = CONSOLE_GAMES[g.name]?.[sys];
+        return `<tr><td style="color:var(--text)">${g.name}</td><td style="font-weight:600;color:${v ? "var(--ok)" : "var(--bad)"}">${v ? "✓ Çalışır — " + v : "✗ Bu platformda yok"}</td></tr>`; }).join("") +
+      `</table></div>`;
+  }
+}
+
+// Karşılaştırma tabloları
+function compare(list, pickerId, tableId) {
+  const chosen = new Set(list.slice(0, 3).map(x => x.name));
+  const picker = document.getElementById(pickerId);
+  picker.innerHTML = list.map(x => `<label><input type="checkbox" value="${x.name}" ${chosen.has(x.name) ? "checked" : ""}>${x.name}</label>`).join("");
+  const draw = () => {
+    const items = list.filter(x => chosen.has(x.name));
+    if (!items.length) { document.getElementById(tableId).innerHTML = "<p>Karşılaştırmak için ürün seçin.</p>"; return; }
+    const keys = Object.keys(items[0]).filter(k => k !== "name");
+    const min = Math.min(...items.map(x => x.Fiyat));
+    document.getElementById(tableId).innerHTML = `<div class="scroll"><table><tr><th>Özellik</th>${items.map(x => `<th>${x.name}</th>`).join("")}</tr>` +
+      keys.map(k => `<tr><td>${k}</td>${items.map(x => k === "Fiyat"
+        ? `<td class="${x.Fiyat === min && items.length > 1 ? "best" : ""}">${fmt(x.Fiyat)}</td>` : `<td>${x[k]}</td>`).join("")}</tr>`).join("") + "</table></div>";
+  };
+  picker.onchange = e => { e.target.checked ? chosen.add(e.target.value) : chosen.delete(e.target.value); draw(); };
+  draw();
+}
+const sysSel = document.getElementById("sysSelect");
+sysSel.innerHTML = '<option value="pc">🖥️ Toplanan PC</option>' + CONSOLES.map(c => `<option>${c.name}</option>`).join("");
+sysSel.onchange = renderGames;
+compare(TABLETS, "tabletPicker", "tabletTable");
+compare(CONSOLES, "consolePicker", "consoleTable");
+
+document.querySelector("nav").onclick = e => {
+  const t = e.target.dataset.tab; if (!t) return;
+  document.querySelectorAll("nav button, .tab").forEach(el => el.classList.remove("active"));
+  e.target.classList.add("active"); document.getElementById(t).classList.add("active");
+};
+render();
+</script>
+</body>
+</html>

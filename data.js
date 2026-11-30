@@ -1,0 +1,118 @@
+// Fiyatlar temsilidir (TL). Gerçek fiyatlar için güncelleyin.
+const PARTS = {
+  cpu: [
+    { id: "r5-7600", name: "AMD Ryzen 5 7600", socket: "AM5", tdp: 65, price: 7500 },
+    { id: "r7-7800x3d", name: "AMD Ryzen 7 7800X3D", socket: "AM5", tdp: 120, price: 15500 },
+    { id: "r9-9950x", name: "AMD Ryzen 9 9950X", socket: "AM5", tdp: 170, price: 24000 },
+    { id: "r5-5600", name: "AMD Ryzen 5 5600", socket: "AM4", tdp: 65, price: 4200 },
+    { id: "i5-14400f", name: "Intel Core i5-14400F", socket: "LGA1700", tdp: 65, price: 6800 },
+    { id: "i7-14700k", name: "Intel Core i7-14700K", socket: "LGA1700", tdp: 125, price: 14500 },
+    { id: "u7-265k", name: "Intel Core Ultra 7 265K", socket: "LGA1851", tdp: 125, price: 15000 },
+  ],
+  motherboard: [
+    { id: "b650", name: "MSI B650 Tomahawk WiFi", socket: "AM5", ram: "DDR5", form: "ATX", price: 8500 },
+    { id: "b650m", name: "Gigabyte B650M DS3H", socket: "AM5", ram: "DDR5", form: "mATX", price: 5200 },
+    { id: "x870e", name: "ASUS ROG Strix X870E-E", socket: "AM5", ram: "DDR5", form: "ATX", price: 18000 },
+    { id: "b550", name: "ASUS TUF B550-Plus", socket: "AM4", ram: "DDR4", form: "ATX", price: 4500 },
+    { id: "b760", name: "MSI PRO B760M-A DDR4", socket: "LGA1700", ram: "DDR4", form: "mATX", price: 4300 },
+    { id: "z790", name: "ASUS Prime Z790-P", socket: "LGA1700", ram: "DDR5", form: "ATX", price: 8200 },
+    { id: "z890", name: "MSI Z890 Gaming Plus", socket: "LGA1851", ram: "DDR5", form: "ATX", price: 10500 },
+    { id: "b650itx", name: "ASUS ROG Strix B650E-I", socket: "AM5", ram: "DDR5", form: "ITX", price: 11000 },
+  ],
+  ram: [
+    { id: "d4-16", name: "Kingston Fury 16GB (2x8) DDR4 3200", ram: "DDR4", price: 1500 },
+    { id: "d4-32", name: "Corsair Vengeance 32GB (2x16) DDR4 3600", ram: "DDR4", price: 2800 },
+    { id: "d5-32", name: "G.Skill Flare X5 32GB (2x16) DDR5 6000", ram: "DDR5", price: 4200 },
+    { id: "d5-64", name: "Corsair Vengeance 64GB (2x32) DDR5 6000", ram: "DDR5", price: 8000 },
+  ],
+  gpu: [
+    { id: "rtx5060", name: "NVIDIA RTX 5060 8GB", tdp: 145, length: 240, price: 12500 },
+    { id: "rtx5070", name: "NVIDIA RTX 5070 12GB", tdp: 250, length: 300, price: 24000 },
+    { id: "rtx5080", name: "NVIDIA RTX 5080 16GB", tdp: 360, length: 340, price: 48000 },
+    { id: "rtx5090", name: "NVIDIA RTX 5090 32GB", tdp: 575, length: 360, price: 95000 },
+    { id: "rx9060xt", name: "AMD RX 9060 XT 16GB", tdp: 160, length: 250, price: 15000 },
+    { id: "rx9070xt", name: "AMD RX 9070 XT 16GB", tdp: 304, length: 320, price: 28000 },
+  ],
+  storage: [
+    { id: "ssd1", name: "Samsung 990 EVO Plus 1TB NVMe", price: 3200 },
+    { id: "ssd2", name: "WD Black SN850X 2TB NVMe", price: 6000 },
+    { id: "ssd4", name: "Samsung 990 Pro 4TB NVMe", price: 12500 },
+  ],
+  cooler: [
+    { id: "stock-air", name: "DeepCool AK400", sockets: ["AM4", "AM5", "LGA1700", "LGA1851"], maxTdp: 180, height: 155, price: 1300 },
+    { id: "nh-d15", name: "Noctua NH-D15 G2", sockets: ["AM4", "AM5", "LGA1700", "LGA1851"], maxTdp: 250, height: 168, price: 5500 },
+    { id: "aio240", name: "Arctic Liquid Freezer III 240", sockets: ["AM4", "AM5", "LGA1700", "LGA1851"], maxTdp: 250, height: 0, price: 3500 },
+    { id: "aio360", name: "NZXT Kraken 360", sockets: ["AM5", "LGA1700", "LGA1851"], maxTdp: 300, height: 0, price: 7000 },
+  ],
+  case: [
+    { id: "h5", name: "NZXT H5 Flow (ATX)", forms: ["ATX", "mATX", "ITX"], maxGpu: 365, maxCooler: 165, price: 3800 },
+    { id: "o11", name: "Lian Li O11 Dynamic EVO (ATX)", forms: ["ATX", "mATX", "ITX"], maxGpu: 420, maxCooler: 167, price: 6500 },
+    { id: "mini", name: "Cooler Master Q300L (mATX)", forms: ["mATX", "ITX"], maxGpu: 360, maxCooler: 157, price: 1800 },
+    { id: "itx", name: "Fractal Terra (ITX)", forms: ["ITX"], maxGpu: 322, maxCooler: 77, price: 7000 },
+  ],
+  psu: [
+    { id: "550", name: "Corsair CX550 550W Bronze", watt: 550, price: 2200 },
+    { id: "750", name: "Corsair RM750e 750W Gold", watt: 750, price: 3800 },
+    { id: "850", name: "Seasonic Focus GX-850 Gold", watt: 850, price: 4800 },
+    { id: "1000", name: "be quiet! Dark Power 13 1000W", watt: 1000, price: 9000 },
+    { id: "1200", name: "ASUS ROG Thor 1200W Platinum", watt: 1200, price: 14000 },
+  ],
+};
+
+const STEPS = [
+  { key: "cpu", label: "İşlemci" },
+  { key: "motherboard", label: "Anakart" },
+  { key: "ram", label: "RAM" },
+  { key: "gpu", label: "Ekran Kartı" },
+  { key: "storage", label: "Depolama" },
+  { key: "cooler", label: "Soğutucu" },
+  { key: "case", label: "Kasa" },
+  { key: "psu", label: "Güç Kaynağı" },
+];
+
+const TABLETS = [
+  { name: "Apple iPad Pro 13\" (M5)", Ekran: "13\" OLED 120Hz", İşlemci: "Apple M5", RAM: "12 GB", Depolama: "256 GB", Pil: "~10 saat", "Kalem": "Pencil Pro", Ağırlık: "579 g", Fiyat: 62000 },
+  { name: "Apple iPad Air 11\" (M3)", Ekran: "11\" LCD 60Hz", İşlemci: "Apple M3", RAM: "8 GB", Depolama: "128 GB", Pil: "~10 saat", "Kalem": "Pencil Pro", Ağırlık: "460 g", Fiyat: 30000 },
+  { name: "Samsung Galaxy Tab S10 Ultra", Ekran: "14.6\" AMOLED 120Hz", İşlemci: "Dimensity 9300+", RAM: "12 GB", Depolama: "256 GB", Pil: "11200 mAh", "Kalem": "S Pen (dahil)", Ağırlık: "718 g", Fiyat: 48000 },
+  { name: "Samsung Galaxy Tab S10 FE", Ekran: "10.9\" LCD 90Hz", İşlemci: "Exynos 1580", RAM: "8 GB", Depolama: "128 GB", Pil: "8000 mAh", "Kalem": "S Pen (dahil)", Ağırlık: "497 g", Fiyat: 19000 },
+  { name: "Xiaomi Pad 7 Pro", Ekran: "11.2\" LCD 144Hz", İşlemci: "Snapdragon 8s Gen 3", RAM: "8 GB", Depolama: "256 GB", Pil: "8850 mAh", "Kalem": "Opsiyonel", Ağırlık: "500 g", Fiyat: 18000 },
+  { name: "Lenovo Tab P12", Ekran: "12.7\" LCD 60Hz", İşlemci: "Dimensity 7050", RAM: "8 GB", Depolama: "128 GB", Pil: "10200 mAh", "Kalem": "Tab Pen Plus", Ağırlık: "615 g", Fiyat: 13000 },
+];
+
+const CONSOLES = [
+  { name: "PlayStation 5 Pro", Çözünürlük: "4K / 8K destek", GPU: "~16.7 TFLOPS", Depolama: "2 TB SSD", "Disk Sürücü": "Opsiyonel", "Taşınabilir": "Hayır", "Abonelik": "PS Plus", Fiyat: 38000 },
+  { name: "PlayStation 5 Slim", Çözünürlük: "4K", GPU: "10.3 TFLOPS", Depolama: "1 TB SSD", "Disk Sürücü": "Var", "Taşınabilir": "Hayır", "Abonelik": "PS Plus", Fiyat: 25000 },
+  { name: "Xbox Series X", Çözünürlük: "4K", GPU: "12 TFLOPS", Depolama: "1 TB SSD", "Disk Sürücü": "Var", "Taşınabilir": "Hayır", "Abonelik": "Game Pass", Fiyat: 27000 },
+  { name: "Xbox Series S", Çözünürlük: "1440p", GPU: "4 TFLOPS", Depolama: "512 GB SSD", "Disk Sürücü": "Yok", "Taşınabilir": "Hayır", "Abonelik": "Game Pass", Fiyat: 14000 },
+  { name: "Nintendo Switch 2", Çözünürlük: "1080p el / 4K TV", GPU: "NVIDIA özel", Depolama: "256 GB", "Disk Sürücü": "Kartuş", "Taşınabilir": "Evet", "Abonelik": "Switch Online", Fiyat: 20000 },
+  { name: "Steam Deck OLED", Çözünürlük: "800p el", GPU: "1.6 TFLOPS", Depolama: "512 GB SSD", "Disk Sürücü": "Yok", "Taşınabilir": "Evet", "Abonelik": "Yok (Steam)", Fiyat: 22000 },
+];
+
+// Performans puanları (göreli, 0-100) — oyun gereksinim karşılaştırması için
+const PERF = {
+  "r5-5600": 45, "i5-14400f": 60, "r5-7600": 62, "i7-14700k": 82, "u7-265k": 84, "r7-7800x3d": 90, "r9-9950x": 92,
+  "rtx5060": 45, "rx9060xt": 50, "rtx5070": 68, "rx9070xt": 75, "rtx5080": 88, "rtx5090": 100,
+};
+// Oyun sistem gereksinimleri: cpu/gpu = gereken puan, ram = GB
+const GAMES = [
+  { name: "Cyberpunk 2077", min: { cpu: 40, gpu: 30, ram: 12 }, rec: { cpu: 60, gpu: 60, ram: 16 }, ultra: { cpu: 80, gpu: 88, ram: 32 } },
+  { name: "GTA V Enhanced", min: { cpu: 30, gpu: 25, ram: 8 }, rec: { cpu: 45, gpu: 45, ram: 16 }, ultra: { cpu: 60, gpu: 68, ram: 16 } },
+  { name: "Black Myth: Wukong", min: { cpu: 40, gpu: 40, ram: 16 }, rec: { cpu: 60, gpu: 65, ram: 16 }, ultra: { cpu: 80, gpu: 95, ram: 32 } },
+  { name: "Counter-Strike 2", min: { cpu: 30, gpu: 20, ram: 8 }, rec: { cpu: 55, gpu: 40, ram: 16 }, ultra: { cpu: 85, gpu: 60, ram: 16 } },
+  { name: "Elden Ring", min: { cpu: 35, gpu: 30, ram: 12 }, rec: { cpu: 45, gpu: 45, ram: 16 }, ultra: { cpu: 60, gpu: 68, ram: 16 } },
+  { name: "Microsoft Flight Simulator 2024", min: { cpu: 45, gpu: 40, ram: 16 }, rec: { cpu: 65, gpu: 65, ram: 32 }, ultra: { cpu: 90, gpu: 95, ram: 64 } },
+  { name: "Valorant", min: { cpu: 20, gpu: 15, ram: 4 }, rec: { cpu: 35, gpu: 25, ram: 8 }, ultra: { cpu: 60, gpu: 45, ram: 16 } },
+  { name: "Battlefield 6", min: { cpu: 40, gpu: 35, ram: 16 }, rec: { cpu: 60, gpu: 60, ram: 16 }, ultra: { cpu: 82, gpu: 85, ram: 32 } },
+];
+
+// Konsollarda oyun desteği: null = mevcut değil, metin = çalışma şekli
+const CONSOLE_GAMES = {
+  "Cyberpunk 2077":        { "PlayStation 5 Pro": "4K (PSSR) 60fps", "PlayStation 5 Slim": "1440p 60fps", "Xbox Series X": "1440p 60fps", "Xbox Series S": "1080p 30fps", "Nintendo Switch 2": "1080p 30fps", "Steam Deck OLED": "800p 30fps (düşük)" },
+  "GTA V Enhanced":        { "PlayStation 5 Pro": "4K 60fps", "PlayStation 5 Slim": "4K 30 / 1440p 60fps", "Xbox Series X": "4K 30 / 1440p 60fps", "Xbox Series S": "1080p 60fps", "Nintendo Switch 2": null, "Steam Deck OLED": "800p 50-60fps" },
+  "Black Myth: Wukong":    { "PlayStation 5 Pro": "4K (upscale) 60fps", "PlayStation 5 Slim": "1440p 30-60fps", "Xbox Series X": "1440p 30-60fps", "Xbox Series S": "900p 30fps", "Nintendo Switch 2": null, "Steam Deck OLED": "800p 30fps (düşük)" },
+  "Counter-Strike 2":      { "PlayStation 5 Pro": null, "PlayStation 5 Slim": null, "Xbox Series X": null, "Xbox Series S": null, "Nintendo Switch 2": null, "Steam Deck OLED": "800p 60-90fps" },
+  "Elden Ring":            { "PlayStation 5 Pro": "4K 60fps", "PlayStation 5 Slim": "1440p 60fps", "Xbox Series X": "1440p 60fps", "Xbox Series S": "1080p 60fps", "Nintendo Switch 2": "1080p 30fps (Tarnished Edition)", "Steam Deck OLED": "800p 30-40fps" },
+  "Microsoft Flight Simulator 2024": { "PlayStation 5 Pro": "4K 30fps", "PlayStation 5 Slim": "1440p 30fps", "Xbox Series X": "4K 30fps", "Xbox Series S": "1080p 30fps", "Nintendo Switch 2": null, "Steam Deck OLED": "800p 20-30fps (düşük)" },
+  "Valorant":              { "PlayStation 5 Pro": "4K 120fps", "PlayStation 5 Slim": "4K 120fps", "Xbox Series X": "4K 120fps", "Xbox Series S": "1080p 120fps", "Nintendo Switch 2": null, "Steam Deck OLED": null },
+  "Battlefield 6":         { "PlayStation 5 Pro": "4K (PSSR) 60fps", "PlayStation 5 Slim": "1440p 60fps", "Xbox Series X": "1440p 60fps", "Xbox Series S": "1080p 30-60fps", "Nintendo Switch 2": null, "Steam Deck OLED": null },
+};
