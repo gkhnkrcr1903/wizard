@@ -268,12 +268,14 @@
       </aside>
     </div>
   </section>
-  <section id="tablet" class="tab"><div class="sechead"><h2>📱 Tablet Karşılaştırma</h2><p>Karşılaştırmak istediğiniz tabletleri işaretleyin. Nesil filtresiyle güncel ya da eski modelleri ayırın.</p></div><div class="picker" id="tabletPicker"></div><div id="tabletTable"></div></section>
+  <section id="tablet" class="tab"><div class="sechead"><h2>📱 Tablet Karşılaştırma</h2><p>Karşılaştırmak istediğiniz tabletleri işaretleyin. Nesil filtresiyle güncel ya da eski modelleri ayırın.</p></div>
+    <div class="advisor" id="tabletAdvisor"></div><h3 class="cmp-title">Karşılaştırma</h3><div class="picker" id="tabletPicker"></div><div id="tabletTable"></div></section>
   <section id="console" class="tab"><div class="sechead"><h2>🎮 Oyun Konsolu Karşılaştırma</h2><p>Güncel ve eski nesil konsolları özellik ve fiyatlarıyla yan yana görün.</p></div>
     <div class="subtabs"><button class="btn ghost sub on" data-sub="consoleMain">Konsollar</button><button class="btn ghost sub" data-sub="accMain">🎧 Aksesuarlar</button></div>
     <div id="consoleMain"><div class="picker" id="consolePicker"></div><div id="consoleTable"></div></div>
     <div id="accMain" hidden><p class="hint" style="margin-bottom:12px">Platforma ve oynadığınız oyun tipine göre aksesuar seçin: kumanda, kulaklık, direksiyon, VR ve daha fazlası.</p><div class="picker" id="accPicker"></div><div id="accTable"></div></div></section>
-  <section id="speaker" class="tab"><div class="sechead"><h2>🔊 Bluetooth Hoparlör Karşılaştırma</h2><p>Nerede kullanacağınızı seçin: o alana uygun hoparlörler otomatik karşılaştırılır. Güç, pil, suya dayanıklılık ve fiyatları yan yana görün.</p></div><div class="picker" id="speakerPicker"></div><div id="speakerTable"></div></section>
+  <section id="speaker" class="tab"><div class="sechead"><h2>🔊 Bluetooth Hoparlör Karşılaştırma</h2><p>Nerede kullanacağınızı seçin: o alana uygun hoparlörler otomatik karşılaştırılır. Güç, pil, suya dayanıklılık ve fiyatları yan yana görün.</p></div>
+    <div class="advisor" id="speakerAdvisor"></div><h3 class="cmp-title">Karşılaştırma</h3><div class="picker" id="speakerPicker"></div><div id="speakerTable"></div></section>
   <section id="tv" class="tab"><div class="sechead"><h2>📺 Televizyon Karşılaştırma</h2><p>55" ve üzeri televizyonlar: bütçe, orta ve üst segment. Panel, yenileme hızı, HDR, oyun özellikleri ve fiyatları yan yana görün. Oyun konsolu için 120/144 Hz ve HDMI 2.1 önemlidir.</p></div>
     <div class="advisor">
       <h3>🧭 TV Öneri Asistanı</h3>
@@ -577,6 +579,97 @@ document.getElementById("tvAdvice").onclick = e => {
   cb?.closest("label").style.removeProperty("display");
   scrollToEl(document.querySelector("#tv .cmp-title")); toast("✓ Karşılaştırmaya eklendi");
 };
+// ===== Genel öneri asistanı =====
+// cfg: { mount, title, hint, list, pickerId, questions:[{id,label,options:[[value,text]],def}], filter(item,a), score(item,a)->{sc,why}, meta(item), plus(item), minus(item) }
+function makeAdvisor(cfg) {
+  const root = document.getElementById(cfg.mount);
+  root.innerHTML = `<h3>${cfg.title}</h3><p class="hint">${cfg.hint}</p>
+    <div class="aq">${cfg.questions.map(q => `<label>${q.label}<select data-q="${q.id}">${q.options.map(([v, t]) => `<option value="${esc(v)}" ${v === q.def ? "selected" : ""}>${t}</option>`).join("")}</select></label>`).join("")}</div>
+    <div class="adv-out"></div>`;
+  const out = root.querySelector(".adv-out");
+  const run = () => {
+    const a = Object.fromEntries([...root.querySelectorAll("select")].map(x => [x.dataset.q, x.value]));
+    const pool = cfg.list().filter(x => cfg.filter(x, a));
+    if (!pool.length) { out.innerHTML = '<p class="hint">Bu seçimlere uyan ürün yok. Bütçeyi artırmayı ya da bir tercihi "Fark etmez" yapmayı deneyin.</p>'; return; }
+    const ranked = pool.map(x => { const r = { sc: 0, why: [] }; const add = (v, txt) => { r.sc += v; if (v > 0 && txt) r.why.push(txt); }; cfg.score(x, a, add); return { x, ...r }; })
+      .sort((p, q) => q.sc - p.sc || bestPrice(p.x) - bestPrice(q.x)).slice(0, 3);
+    const medal = ["🥇 En uygun", "🥈 Alternatif", "🥉 Üçüncü seçenek"];
+    out.innerHTML = `<div class="advice">${ranked.map((r, i) => `<div class="acard"><div class="arank">${medal[i]}</div><h4>${r.x.name}</h4>
+      <div class="ameta">${cfg.meta(r.x)}</div>
+      <ul>${(r.why.length ? r.why.slice(0, 5) : ["Bütçenize ve tercihlerinize uyuyor"]).map(w => `<li>✓ ${w}</li>`).join("")}</ul>
+      ${cfg.plus?.(r.x) ? `<p class="aplus"><b>Artı:</b> ${cfg.plus(r.x)}</p>` : ""}${cfg.minus?.(r.x) ? `<p class="aminus"><b>Eksi:</b> ${cfg.minus(r.x)}</p>` : ""}
+      <div class="pfoot"><b>${fmt(bestPrice(r.x))}</b><button class="btn ghost" data-cmp="${esc(r.x.name)}">Karşılaştırmaya ekle</button></div></div>`).join("")}</div>`;
+  };
+  root.onchange = run;
+  out.onclick = e => {
+    const b = e.target.closest("[data-cmp]"); if (!b) return;
+    const cb = [...document.querySelectorAll(`#${cfg.pickerId} input`)].find(i => i.value === b.dataset.cmp);
+    if (cb) { if (!cb.checked) cb.click(); cb.closest("label").style.removeProperty("display"); }
+    scrollToEl(root.parentElement.querySelector(".cmp-title")); toast("✓ Karşılaştırmaya eklendi");
+  };
+  run();
+}
+const num = (v, re = /([\d.,]+)/) => { const m = String(v || "").match(re); return m ? parseFloat(m[1].replace(",", ".")) : 0; };
+const BUDGET = (vals) => ({ id: "budget", label: "Bütçe", def: String(vals[2]), options: [...vals.map(v => [String(v), `${fmt(v)}'ye kadar`]), ["99999999", "Sınır yok"]] });
+
+function initAdvisors() {
+  // ---- Tablet ----
+  const chipTier = t => /Kirin/.test(t.İşlemci) ? 2 : /M\d/.test(t.İşlemci) ? 4 : /8 Gen|8s Gen|9300|9000/.test(t.İşlemci) ? 3 : /A1[5-7]|A17|7\+ Gen|1580|7050|Kirin/.test(t.İşlemci) ? 2 : 1;
+  makeAdvisor({
+    mount: "tabletAdvisor", pickerId: "tabletPicker", list: () => TABLETS,
+    title: "🧭 Tablet Öneri Asistanı", hint: "Kullanım amacınıza göre en uygun 3 tableti nedenleriyle önerelim.",
+    questions: [
+      BUDGET([10000, 20000, 35000]),
+      { id: "use", label: "En çok ne için?", def: "medya", options: [["medya", "Film / dizi / internet"], ["cizim", "Çizim / not alma"], ["oyun", "Oyun"], ["is", "Ders / iş / verimlilik"], ["cocuk", "Çocuk / temel kullanım"]] },
+      { id: "eco", label: "Ekosistem", def: "any", options: [["any", "Fark etmez"], ["apple", "Apple (iPhone/Mac kullanıyorum)"], ["android", "Android"]] },
+      { id: "size", label: "Boyut", def: "any", options: [["any", "Fark etmez"], ["kucuk", "Küçük (9\" altı, taşınabilir)"], ["orta", "Standart (10-12\")"], ["buyuk", "Büyük (12\" üzeri)"]] },
+    ],
+    filter: (t, a) => {
+      const inch = num(t.Ekran), apple = /Apple/.test(t.name);
+      return bestPrice(t) <= +a.budget && (a.eco === "any" || (a.eco === "apple") === apple)
+        && (a.size === "any" || (a.size === "kucuk" ? inch < 9.5 : a.size === "orta" ? inch >= 9.5 && inch <= 12 : inch > 12));
+    },
+    score: (t, a, add) => {
+      const tier = chipTier(t), hz = num(t.Ekran, /(\d+)Hz/), oled = /OLED|AMOLED/.test(t.Ekran), ram = num(t.RAM), pen = t.Kalem || "";
+      if (a.use === "cizim") { add(/dahil/.test(pen) ? 4 : /Yok/.test(pen) ? -3 : 2, /dahil/.test(pen) ? `Kalem kutudan çıkıyor (${pen})` : /Yok/.test(pen) ? "" : /Opsiyonel/.test(pen) ? "Kalem desteği (ayrı satılıyor)" : `Kalem desteği (${pen})`); add(hz >= 120 ? 2 : 0, `${hz} Hz ile gecikmesiz kalem hissi`); add(tier >= 3 ? 1 : 0, "Çizim uygulamaları için güçlü işlemci"); }
+      if (a.use === "medya") { add(oled ? 3 : 0, "OLED/AMOLED ekranla derin siyahlar"); add(num(t.Ekran) >= 11 ? 2 : 0, "Film için geniş ekran"); add(hz >= 90 ? 1 : 0, `${hz} Hz akıcı kaydırma`); }
+      if (a.use === "oyun") { add(tier * 2, tier >= 3 ? `Güçlü işlemci (${t.İşlemci})` : ""); add(hz >= 120 ? 3 : hz >= 90 ? 1 : 0, `${hz} Hz ekran`); add(ram >= 8 ? 1 : 0, `${ram} GB RAM`); }
+      if (a.use === "is") { add(tier >= 3 ? 3 : tier * 1, tier >= 3 ? "Çoklu görev için güçlü işlemci" : ""); add(ram >= 8 ? 2 : 0, `${ram} GB RAM ile rahat çoklu görev`); add(/Pencil|S Pen|Pen/.test(pen) ? 1 : 0, "Not almak için kalem desteği"); add(num(t.Ekran) >= 11 ? 1 : 0, "Bölünmüş ekran için yeterli alan"); }
+      if (a.use === "cocuk") { add(bestPrice(t) <= 15000 ? 3 : 0, "Uygun fiyat"); add(num(t.Ağırlık) < 500 ? 1 : 0, "Hafif"); add(num(t.Pil) >= 7000 || /10 saat/.test(t.Pil) ? 1 : 0, "Uzun pil"); }
+      add(t.Nesil === "Güncel" ? 1 : t.Nesil === "Eski" ? -1 : 0, t.Nesil === "Güncel" ? "Güncel model, uzun yazılım desteği" : "");
+    },
+    meta: t => `${t.Ekran} · ${t.İşlemci} · ${t.RAM}`,
+    plus: t => `Kalem: ${t.Kalem} · Pil: ${t.Pil}`,
+    minus: t => [t.Nesil && t.Nesil !== "Güncel" ? `${t.Nesil} nesil model` : "", /Huawei/.test(t.name) ? "Google Play Hizmetleri yok (bazı uygulamalar çalışmaz)" : ""].filter(Boolean).join(" · "),
+  });
+
+  // ---- Hoparlör ----
+  makeAdvisor({
+    mount: "speakerAdvisor", pickerId: "speakerPicker", list: () => SPEAKERS,
+    title: "🧭 Hoparlör Öneri Asistanı", hint: "Nerede ve nasıl kullanacağınızı seçin, size en uygun 3 hoparlörü önerelim.",
+    questions: [
+      BUDGET([3000, 5000, 8000]),
+      { id: "place", label: "Nerede kullanacaksınız?", def: "any", options: [["any", "Fark etmez"], ...[...new Set(SPEAKERS.flatMap(x => x.uses || []))].map(u => [u, u])] },
+      { id: "prio", label: "Sizin için en önemli", def: "ses", options: [["ses", "Güçlü ses / bas"], ["pil", "Uzun pil ömrü"], ["tasima", "Hafif ve taşınabilir"], ["dayan", "Suya/darbeye dayanıklılık"]] },
+      { id: "extra", label: "Ek özellik", def: "any", options: [["any", "Fark etmez"], ["powerbank", "Telefonu şarj edebilsin"], ["stereo", "İki hoparlörü eşleyebileyim"]] },
+    ],
+    filter: (x, a) => bestPrice(x) <= +a.budget && (a.place === "any" || (x.uses || []).includes(a.place)) && (a.extra !== "powerbank" || x.Powerbank === "Var"),
+    score: (x, a, add) => {
+      const w = num(x.Güç), h = num(x.Pil), kg = /kg/.test(x.Ağırlık) ? num(x.Ağırlık) * 1000 : num(x.Ağırlık), ip = x["Su Dayanıklılığı"] || "";
+      if (a.place !== "any") add(2, `${a.place} için uygun`);
+      if (a.prio === "ses") { add(w >= 60 ? 4 : w >= 30 ? 3 : w >= 20 ? 1 : 1, w ? `${w} W çıkış gücü` : ""); add(/bas|Bass|ULT|100 W/i.test(x["Öne Çıkan"] || "") ? 2 : 0, x["Öne Çıkan"]); }
+      if (a.prio === "pil") add(h >= 24 ? 4 : h >= 15 ? 3 : h >= 12 ? 1 : 0, `${x.Pil} pil ömrü`);
+      if (a.prio === "tasima") add(kg <= 600 ? 4 : kg <= 800 ? 2 : 0, `${x.Ağırlık} ile kolay taşınır`);
+      if (a.prio === "dayan") { add(/IP68/.test(ip) ? 4 : /IP67/.test(ip) ? 3 : /IPX7/.test(ip) ? 2 : 0, `${ip} suya/toza dayanıklılık`); add(/yüzer|darbe|düşme/i.test(x["Öne Çıkan"] || "") ? 2 : 0, x["Öne Çıkan"]); }
+      if (a.extra === "stereo") add(x["Stereo Eşleme"] && x["Stereo Eşleme"] !== "Yok" ? 2 : -2, `Eşleme: ${x["Stereo Eşleme"]}`);
+      if (a.extra === "powerbank") add(2, "Powerbank: telefonu şarj eder");
+      add(x.Nesil === "Güncel" ? 1 : 0, "Güncel model");
+    },
+    meta: x => `${x.Güç} · ${x.Pil} · ${x["Su Dayanıklılığı"]} · ${x.Ağırlık}`,
+    plus: x => x["Öne Çıkan"] || "",
+    minus: x => x.Nesil && x.Nesil !== "Güncel" ? `${x.Nesil} nesil model` : "",
+  });
+}
 function initLists() {
   const sysSel = document.getElementById("sysSelect"), cur = sysSel.value;
   sysSel.innerHTML = '<option value="pc">🖥️ Toplanan PC</option>' + CONSOLES.map(c => `<option value="${esc(c.name)}">${c.name}</option>`).join("");
@@ -589,6 +682,7 @@ function initLists() {
   compare(ACCESSORIES, "accPicker", "accTable", { groupKey: "grp", useLabel: "Oyun tipi" });
   compare(TVS, "tvPicker", "tvTable", { groupKey: "Segment", useLabel: "Ekran boyutu" });
   renderTvAdvice();
+  initAdvisors();
 }
 
 // ===== Güncelleme sistemi =====
