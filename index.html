@@ -145,6 +145,9 @@
   .optwrap .srcs { padding-left:4px; }
   button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, .opt:focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
   @media (max-width:700px){ .stephead{flex-direction:column;} .stephead h2{font-size:17px;} .optwrap .srcs{display:flex;} .optwrap:not(:has(.opt.sel)) .srcs{display:none;} }
+  .gens { width:100%; display:flex; gap:6px; flex-wrap:wrap; margin-bottom:4px; }
+  .gens .gen { padding:5px 12px; font-size:13px; }
+  .gens .gen.on { border-color:var(--acc); color:var(--acc); box-shadow:var(--glow); }
 </style>
 </head>
 <body>
@@ -260,7 +263,9 @@ function srcLinks(p) {
 function detail(key, p) {
   const f = { cpu: () => `${p.socket} · ${p.tdp}W · Perf ${PERF[p.id]}`, motherboard: () => `${p.socket} · ${p.ram} · ${p.form}`, ram: () => p.ram,
     gpu: () => `${p.tdp}W · ${p.length}mm · Perf ${PERF[p.id]}`, storage: () => "", cooler: () => `${p.maxTdp}W'a kadar · ${p.sockets.join(", ")}`,
-    case: () => `${p.forms.join("/")} · GPU ≤${p.maxGpu}mm`, psu: () => `${p.watt}W` };
+    case: () => `${p.forms.join("/")} · GPU ≤${p.maxGpu}mm`, psu: () => `${p.watt}W`,
+    monitor: () => { const g = get("gpu"); const warn = g && PERF[g.id] < p.minGpu ? ' <span class="why">⚠ Ekran kartı bu çözünürlük/Hz için zayıf kalabilir</span>' : ""; return `${p.size}" · ${p.res} · ${p.hz}Hz${warn}`; },
+    os: () => p.id === "win11-home" || p.id === "win11-pro" ? "TPM 2.0 gerekli · seçilen tüm işlemciler destekler" : p.id === "linux" ? "Ücretsiz · Steam/Proton ile çoğu oyun çalışır (bazı hile-korumalı oyunlar hariç)" : "Kurulumu kendiniz yaparsınız" };
   return f[key]();
 }
 
@@ -273,6 +278,8 @@ const HINTS = {
   cooler: "İşlemcinin ısısını karşılayabilen ve kasaya sığan soğutucular uygundur.",
   case: "Anakart boyutunu, ekran kartı uzunluğunu ve soğutucu yüksekliğini karşılamalı.",
   psu: "Sistemin tahmini tüketiminin üzerinde, kaliteli (80+ Gold) bir güç kaynağı seçin.",
+  monitor: "Ekran kartınızın gücüne uygun çözünürlük seçin: orta seviye kartlar için 1440p, üst seviye için 4K.",
+  os: "Oyunlar için en geniş uyumluluk Windows 11'dedir. Linux ücretsizdir ama Valorant gibi bazı oyunlar çalışmaz.",
 };
 function render() {
   localStorage.setItem("build", JSON.stringify(sel));
@@ -358,7 +365,9 @@ function renderGames() {
 function compare(list, pickerId, tableId) {
   const chosen = new Set(list.slice(0, 3).map(x => x.name));
   const picker = document.getElementById(pickerId);
-  picker.innerHTML = list.map(x => `<label><input type="checkbox" value="${x.name}" ${chosen.has(x.name) ? "checked" : ""}>${x.name}${x.isNew ? '<span class="badge">YENİ</span>' : ""}</label>`).join("");
+  const gens = [...new Set(list.map(x => x.Nesil).filter(Boolean))];
+  const tag = x => x.Nesil && x.Nesil !== "Güncel" ? ` <span class="pill est">${x.Nesil}</span>` : "";
+  picker.innerHTML = (gens.length > 1 ? `<div class="gens">${["Tümü", ...gens].map((g, i) => `<button class="btn ghost gen ${i ? "" : "on"}" data-gen="${g}">${g}</button>`).join("")}</div>` : "") + list.map(x => `<label data-gen="${x.Nesil || ""}"><input type="checkbox" value="${x.name}" ${chosen.has(x.name) ? "checked" : ""}>${x.name}${tag(x)}${x.isNew ? '<span class="badge">YENİ</span>' : ""}</label>`).join("");
   const draw = () => {
     const items = list.filter(x => chosen.has(x.name));
     if (!items.length) { document.getElementById(tableId).innerHTML = "<p>Karşılaştırmak için ürün seçin.</p>"; return; }
@@ -368,6 +377,9 @@ function compare(list, pickerId, tableId) {
       keys.map(k => `<tr><td>${k}</td>${items.map(x => k === "Fiyat"
         ? `<td class="${bestPrice(x) === min && items.length > 1 ? "best" : ""}">${fmt(bestPrice(x))}<br><small class="src">${priceSrc(x)}</small>${srcLinks(x)}</td>` : `<td>${x[k]}</td>`).join("")}</tr>`).join("") + "</table></div>";
   };
+  picker.onclick = e => { const g = e.target.closest(".gen"); if (!g) return;
+    picker.querySelectorAll(".gen").forEach(b => b.classList.toggle("on", b === g));
+    picker.querySelectorAll("label[data-gen]").forEach(l => l.style.display = g.dataset.gen === "Tümü" || l.dataset.gen === g.dataset.gen ? "" : "none"); };
   picker.onchange = e => { e.target.checked ? chosen.add(e.target.value) : chosen.delete(e.target.value); draw(); };
   draw();
 }

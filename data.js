@@ -59,6 +59,19 @@ const PARTS = {
   ],
 };
 
+PARTS.monitor = [
+  { id: "m24-1080", name: "AOC 24G2SP 24\" 1080p 165Hz IPS", res: "1080p", hz: 165, size: 24, minGpu: 30, price: 4500 },
+  { id: "m27-1440", name: "MSI MAG 274QRF 27\" 1440p 180Hz IPS", res: "1440p", hz: 180, size: 27, minGpu: 50, price: 8000 },
+  { id: "m27-oled", name: "LG UltraGear 27GS95QE 27\" 1440p 240Hz OLED", res: "1440p", hz: 240, size: 27, minGpu: 68, price: 22000 },
+  { id: "m32-4k", name: "Gigabyte M32U 32\" 4K 144Hz IPS", res: "4K", hz: 144, size: 32, minGpu: 75, price: 16000 },
+  { id: "m34-uw", name: "Samsung Odyssey G5 34\" UWQHD 165Hz", res: "3440x1440", hz: 165, size: 34, minGpu: 60, price: 11000 },
+];
+PARTS.os = [
+  { id: "none", name: "İşletim sistemi yok (FreeDOS)", type: "—", price: 0 },
+  { id: "win11-home", name: "Windows 11 Home (dijital lisans)", type: "Windows", price: 4500 },
+  { id: "win11-pro", name: "Windows 11 Pro (dijital lisans)", type: "Windows", price: 7500 },
+  { id: "linux", name: "Linux (Ubuntu / Fedora / Bazzite) – ücretsiz", type: "Linux", price: 0 },
+];
 const STEPS = [
   { key: "cpu", label: "İşlemci" },
   { key: "motherboard", label: "Anakart" },
@@ -68,6 +81,8 @@ const STEPS = [
   { key: "cooler", label: "Soğutucu" },
   { key: "case", label: "Kasa" },
   { key: "psu", label: "Güç Kaynağı" },
+  { key: "monitor", label: "Monitör" },
+  { key: "os", label: "İşletim Sistemi" },
 ];
 
 const TABLETS = [
@@ -137,6 +152,42 @@ const SPEAKERS = [
   { name: "Ultimate Ears BOOM 4", Güç: "—", Pil: "15 saat", "Su Dayanıklılığı": "IP67", Bluetooth: "5.x", "Stereo Eşleme": "PartyUp", Powerbank: "Yok", Ağırlık: "680 g", Fiyat: 6000 },
 ];
 
+
+// ===== Eski nesil ürünler (2. el / stok fiyatları tahminidir) =====
+for (const c of CONSOLES) c.Nesil ??= "Güncel";
+for (const sp of SPEAKERS) sp.Nesil ??= "Güncel";
+CONSOLES.push(
+  { name: "PlayStation 5 (Standart, disk)", Nesil: "Önceki", Çözünürlük: "4K", GPU: "10.3 TFLOPS", Depolama: "825 GB SSD", "Disk Sürücü": "Var", "Taşınabilir": "Hayır", "Abonelik": "PS Plus", Fiyat: 22000 },
+  { name: "PlayStation 4 Pro", Nesil: "Eski", Çözünürlük: "4K (checkerboard)", GPU: "4.2 TFLOPS", Depolama: "1 TB HDD", "Disk Sürücü": "Var", "Taşınabilir": "Hayır", "Abonelik": "PS Plus", Fiyat: 11000 },
+  { name: "PlayStation 4 Slim", Nesil: "Eski", Çözünürlük: "1080p", GPU: "1.84 TFLOPS", Depolama: "500 GB HDD", "Disk Sürücü": "Var", "Taşınabilir": "Hayır", "Abonelik": "PS Plus", Fiyat: 7500 },
+  { name: "Xbox One X", Nesil: "Eski", Çözünürlük: "4K", GPU: "6 TFLOPS", Depolama: "1 TB HDD", "Disk Sürücü": "Var", "Taşınabilir": "Hayır", "Abonelik": "Game Pass", Fiyat: 9500 },
+  { name: "Xbox One S", Nesil: "Eski", Çözünürlük: "1080p (4K video)", GPU: "1.4 TFLOPS", Depolama: "1 TB HDD", "Disk Sürücü": "Var", "Taşınabilir": "Hayır", "Abonelik": "Game Pass", Fiyat: 6000 },
+  { name: "Nintendo Switch OLED", Nesil: "Önceki", Çözünürlük: "720p el / 1080p TV", GPU: "NVIDIA Tegra X1", Depolama: "64 GB", "Disk Sürücü": "Kartuş", "Taşınabilir": "Evet", "Abonelik": "Switch Online", Fiyat: 13000 },
+  { name: "Nintendo Switch Lite", Nesil: "Önceki", Çözünürlük: "720p el", GPU: "NVIDIA Tegra X1", Depolama: "32 GB", "Disk Sürücü": "Kartuş", "Taşınabilir": "Evet (yalnız el)", "Abonelik": "Switch Online", Fiyat: 8000 },
+);
+SPEAKERS.push(
+  { name: "JBL Charge 4", Nesil: "Eski", Güç: "30 W", Pil: "20 saat", "Su Dayanıklılığı": "IPX7", Bluetooth: "4.2", "Stereo Eşleme": "JBL Connect+", Powerbank: "Var", Ağırlık: "965 g", Fiyat: 3800 },
+  { name: "JBL Flip 5", Nesil: "Eski", Güç: "20 W", Pil: "12 saat", "Su Dayanıklılığı": "IPX7", Bluetooth: "4.2", "Stereo Eşleme": "PartyBoost", Powerbank: "Yok", Ağırlık: "540 g", Fiyat: 2900 },
+  { name: "JBL Xtreme 3", Nesil: "Önceki", Güç: "100 W", Pil: "15 saat", "Su Dayanıklılığı": "IP67", Bluetooth: "5.1", "Stereo Eşleme": "PartyBoost", Powerbank: "Var", Ağırlık: "1.97 kg", Fiyat: 9500 },
+  { name: "Ultimate Ears BOOM 3", Nesil: "Eski", Güç: "—", Pil: "15 saat", "Su Dayanıklılığı": "IP67", Bluetooth: "4.2", "Stereo Eşleme": "PartyUp", Powerbank: "Yok", Ağırlık: "608 g", Fiyat: 4000 },
+  { name: "Sony SRS-XB33", Nesil: "Eski", Güç: "—", Pil: "24 saat", "Su Dayanıklılığı": "IP67", Bluetooth: "5.0", "Stereo Eşleme": "Party Connect", Powerbank: "Yok", Ağırlık: "1.1 kg", Fiyat: 3500 },
+  { name: "Bose SoundLink Flex (1. nesil)", Nesil: "Önceki", Güç: "—", Pil: "12 saat", "Su Dayanıklılığı": "IP67", Bluetooth: "4.2", "Stereo Eşleme": "Var", Powerbank: "Yok", Ağırlık: "600 g", Fiyat: 4500 },
+  { name: "Marshall Emberton II", Nesil: "Önceki", Güç: "20 W", Pil: "30+ saat", "Su Dayanıklılığı": "IP67", Bluetooth: "5.1", "Stereo Eşleme": "Stack Mode", Powerbank: "Yok", Ağırlık: "700 g", Fiyat: 5000 },
+  { name: "Anker Soundcore 2", Nesil: "Eski", Güç: "12 W", Pil: "24 saat", "Su Dayanıklılığı": "IPX7", Bluetooth: "5.0", "Stereo Eşleme": "Var", Powerbank: "Yok", Ağırlık: "414 g", Fiyat: 1500 },
+);
+// Eski konsollarda oyun desteği (null = platformda yok)
+{
+  const OLD = ["PlayStation 5 (Standart, disk)", "PlayStation 4 Pro", "PlayStation 4 Slim", "Xbox One X", "Xbox One S", "Nintendo Switch OLED", "Nintendo Switch Lite"];
+  for (const g in CONSOLE_GAMES) for (const c of OLD) CONSOLE_GAMES[g][c] ??= null;
+  const set = (g, o) => Object.assign(CONSOLE_GAMES[g], o);
+  set("Cyberpunk 2077", { "PlayStation 5 (Standart, disk)": "1440p 60fps", "PlayStation 4 Pro": "1080p 30fps (zayıf)", "PlayStation 4 Slim": "900p 30fps altı (zayıf)", "Xbox One X": "1080p+ 30fps", "Xbox One S": "720p 30fps altı (zayıf)" });
+  set("GTA V Enhanced", { "PlayStation 5 (Standart, disk)": "4K 30 / 1440p 60fps", "PlayStation 4 Pro": "1080p 30fps (PS4 sürümü)", "PlayStation 4 Slim": "1080p 30fps (PS4 sürümü)", "Xbox One X": "1080p+ 30fps (One sürümü)", "Xbox One S": "1080p 30fps (One sürümü)" });
+  set("Black Myth: Wukong", { "PlayStation 5 (Standart, disk)": "1440p 30-60fps" });
+  set("Elden Ring", { "PlayStation 5 (Standart, disk)": "1440p 60fps", "PlayStation 4 Pro": "1080p+ 30fps", "PlayStation 4 Slim": "1080p 30fps", "Xbox One X": "4K 30fps", "Xbox One S": "900p 30fps" });
+  set("Microsoft Flight Simulator 2024", { "PlayStation 5 (Standart, disk)": "1440p 30fps" });
+  set("Valorant", { "PlayStation 5 (Standart, disk)": "4K 120fps" });
+  set("Battlefield 6", { "PlayStation 5 (Standart, disk)": "1440p 60fps" });
+}
 
 // ===== Bulunan güncel fiyatlar (Akakçe en ucuz satıcı, 30.11.2026 itibarıyla yapılan arama) =====
 // date boş ise sayfa tarihi belirsizdi. Fiyatlar günlük değişir; bağlantıdan kontrol edin.
