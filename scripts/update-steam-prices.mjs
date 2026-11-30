@@ -22,6 +22,22 @@ const STEAM_IDS = {
   "The Finals": 2073850,
   "Delta Force": 2507950,
   "PUBG: Battlegrounds": 578080,
+  "Red Dead Redemption 2": 1174180,
+  "The Witcher 3: Wild Hunt": 292030,
+  "Baldur's Gate 3": 1086940,
+  "Hogwarts Legacy": 990080,
+  "Kingdom Come: Deliverance II": 1771300,
+  "Clair Obscur: Expedition 33": 1903340,
+  "Monster Hunter Wilds": 2246340,
+  "Ghost of Tsushima": 2215430,
+  "Assassin's Creed Shadows": 3159330,
+  "Split Fiction": 2001120,
+  "S.T.A.L.K.E.R. 2": 1643320,
+  "Ready or Not": 1144200,
+  "Forza Horizon 5": 1551360,
+  "Dota 2": 570,
+  "Cities: Skylines II": 949230,
+  "Euro Truck Simulator 2": 227300,
 };
 
 const FILE = new URL("../updates.json", import.meta.url);
@@ -35,7 +51,8 @@ async function fetchPrice(name, id) {
   const d = (await res.json())[id]?.data;
   if (!d) throw new Error(`${name}: veri yok`);
   const storeUrl = `https://store.steampowered.com/app/${id}/`;
-  if (d.is_free) return { price: "Ücretsiz", priceNote: `Steam · free-to-play · ${today}`, priceUrl: storeUrl };
+  const steamName = d.name;
+  if (d.is_free) return { price: "Ücretsiz", priceNote: `Steam · free-to-play · ${today}`, priceUrl: storeUrl, steamName };
   const p = d.price_overview;
   if (!p) return null; // fiyat yayınlanmamış: mevcut bilgiyi koru
   const sale = p.discount_percent > 0;
@@ -43,6 +60,7 @@ async function fetchPrice(name, id) {
     price: money(p.final),
     priceNote: sale ? `Steam TR · %${p.discount_percent} indirim (normal ${money(p.initial)}) · ${today}` : `Steam TR · ${today}`,
     priceUrl: storeUrl,
+    steamName,
   };
 }
 
@@ -54,7 +72,8 @@ for (const [name, id] of Object.entries(STEAM_IDS)) {
   try {
     const p = await fetchPrice(name, id);
     if (p) { gamePrices[name] = p; ok++; }
-    console.log(`${name}: ${p ? p.price : "fiyat yok (atlandı)"}`);
+    console.log(`${name}: ${p ? p.price : "fiyat yok (atlandı)"}${p?.steamName ? "  [Steam: " + p.steamName + "]" : ""}`);
+    if (p) delete p.steamName;
   } catch (e) { fail++; console.warn("UYARI", e.message); }
   await new Promise(r => setTimeout(r, 1500)); // Steam'i yormamak için
 }

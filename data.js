@@ -468,6 +468,93 @@ const TV_NOTES = {
 };
 for (const t of TVS) { const n = TV_NOTES[t.name]; if (n) { t["Artıları"] = n[0]; t["Eksileri"] = n[1]; t["Kimin İçin"] = n[2]; } }
 
+// ===== Oyun listesi genişletme: farklı türler =====
+const G = (name, type, min, rec, ultra) => ({ name, type, min: { cpu: min[0], gpu: min[1], ram: min[2] }, rec: { cpu: rec[0], gpu: rec[1], ram: rec[2] }, ultra: { cpu: ultra[0], gpu: ultra[1], ram: ultra[2] } });
+GAMES.push(
+  G("Red Dead Redemption 2", "Aksiyon/Açık dünya", [35, 30, 8], [55, 50, 12], [75, 75, 16]),
+  G("The Witcher 3: Wild Hunt", "RPG/Açık dünya", [25, 20, 6], [45, 40, 8], [65, 65, 16]),
+  G("Baldur's Gate 3", "RPG", [35, 30, 8], [55, 45, 16], [75, 65, 16]),
+  G("Hogwarts Legacy", "Aksiyon/RPG", [35, 30, 16], [55, 50, 16], [75, 75, 32]),
+  G("Kingdom Come: Deliverance II", "RPG", [40, 30, 16], [60, 50, 16], [78, 72, 32]),
+  G("Clair Obscur: Expedition 33", "RPG/Sıra tabanlı", [40, 35, 8], [60, 55, 16], [78, 75, 16]),
+  G("Monster Hunter Wilds", "Aksiyon/RPG", [45, 40, 16], [62, 60, 16], [82, 85, 32]),
+  G("Ghost of Tsushima", "Aksiyon/Macera", [35, 30, 8], [55, 50, 16], [72, 72, 16]),
+  G("Assassin's Creed Shadows", "Aksiyon/Açık dünya", [40, 35, 16], [60, 55, 16], [80, 80, 32]),
+  G("Split Fiction", "Macera/Co-op", [35, 30, 8], [55, 45, 16], [70, 65, 16]),
+  G("S.T.A.L.K.E.R. 2", "FPS/Hayatta kalma", [45, 40, 16], [65, 60, 16], [85, 85, 32]),
+  G("Ready or Not", "FPS/Taktik", [35, 30, 8], [55, 45, 16], [72, 65, 16]),
+  G("Forza Horizon 5", "Yarış", [25, 20, 8], [45, 40, 16], [65, 65, 16]),
+  G("EA Sports FC 26", "Spor/Futbol", [30, 25, 8], [50, 40, 12], [65, 55, 16]),
+  G("Dota 2", "MOBA", [15, 10, 4], [30, 25, 8], [50, 45, 16]),
+  G("League of Legends", "MOBA", [15, 8, 4], [25, 20, 8], [45, 35, 16]),
+  G("Cities: Skylines II", "Strateji/Şehir kurma", [45, 35, 16], [65, 60, 16], [88, 80, 32]),
+  G("Euro Truck Simulator 2", "Simülasyon", [20, 15, 4], [35, 30, 8], [55, 50, 16]),
+  G("Minecraft", "Sandbox/Hayatta kalma", [15, 10, 4], [30, 20, 8], [50, 50, 16]),
+);
+// Türleri netleştir
+Object.assign(GAME_TYPES, { "Cyberpunk 2077": "RPG/FPS", "Elden Ring": "Aksiyon/RPG", "Black Myth: Wukong": "Aksiyon/RPG" });
+for (const g of GAMES) if (GAME_TYPES[g.name]) g.type = GAME_TYPES[g.name];
+
+// Çıkış tarihleri (gg.aa.yyyy) ve not
+const GAME_RELEASE = {
+  "Cyberpunk 2077": "10.12.2020", "GTA V Enhanced": "04.03.2025 (orijinali 2013)", "Black Myth: Wukong": "20.08.2024",
+  "Counter-Strike 2": "27.09.2023", "Elden Ring": "25.02.2022", "Microsoft Flight Simulator 2024": "19.11.2024",
+  "Valorant": "02.06.2020", "Battlefield 6": "10.10.2025", "Call of Duty: Black Ops 7": "14.11.2025",
+  "Apex Legends": "04.02.2019", "Overwatch 2": "04.10.2022", "Rainbow Six Siege X": "10.06.2025 (orijinali 2015)",
+  "Fortnite": "2017", "PUBG: Battlegrounds": "21.12.2017", "Escape from Tarkov": "15.11.2025 (1.0 sürümü)",
+  "Marvel Rivals": "06.12.2024", "The Finals": "07.12.2023", "Delta Force": "05.12.2024", "DOOM: The Dark Ages": "15.05.2025",
+  "ARC Raiders": "30.10.2025", "Helldivers 2": "08.02.2024", "Hunt: Showdown 1896": "15.08.2024", "Call of Duty: Warzone": "10.03.2020",
+  "Red Dead Redemption 2": "26.10.2018 (PC: 05.11.2019)", "The Witcher 3: Wild Hunt": "19.05.2015", "Baldur's Gate 3": "03.08.2023",
+  "Hogwarts Legacy": "10.02.2023", "Kingdom Come: Deliverance II": "04.02.2025", "Clair Obscur: Expedition 33": "24.04.2025",
+  "Monster Hunter Wilds": "28.02.2025", "Ghost of Tsushima": "17.07.2020 (PC: 16.05.2024)", "Assassin's Creed Shadows": "20.03.2025",
+  "Split Fiction": "06.03.2025", "S.T.A.L.K.E.R. 2": "20.11.2024", "Ready or Not": "13.12.2023", "Forza Horizon 5": "09.11.2021",
+  "EA Sports FC 26": "26.09.2025", "Dota 2": "09.07.2013", "League of Legends": "27.10.2009", "Cities: Skylines II": "24.10.2023",
+  "Euro Truck Simulator 2": "19.10.2012", "Minecraft": "18.11.2011",
+};
+const releaseKey = r => { const m = String(r).match(/(\d{2})\.(\d{2})\.(\d{4})/); return m ? +(m[3] + m[2] + m[1]) : +(String(r).match(/\d{4}/)?.[0] || 0) * 10000; };
+for (const g of GAMES) { g.release ??= GAME_RELEASE[g.name] || ""; }
+
+Object.assign(GAME_PRICES, {
+  "Dota 2": F2P, "League of Legends": F2P,
+  "Minecraft": { price: "Ücretli (Microsoft Store)", priceNote: "Java & Bedrock sürümü, Steam'de yok" },
+  "EA Sports FC 26": { price: "Mağazada bakın", priceNote: "EA App / Steam / PS / Xbox" },
+});
+for (const g of GAMES) if (!g.price && GAME_PRICES[g.name]) Object.assign(g, GAME_PRICES[g.name]);
+
+// Yeni oyunların konsol desteği
+{
+  const FAM = {
+    ps5: ["PlayStation 5 Pro", "PlayStation 5 Slim", "PlayStation 5 (Standart, disk)"], ps4: ["PlayStation 4 Pro", "PlayStation 4 Slim"],
+    xs: ["Xbox Series X", "Xbox Series S"], xone: ["Xbox One X", "Xbox One S"], sw2: ["Nintendo Switch 2"], sw1: ["Nintendo Switch OLED", "Nintendo Switch Lite"],
+    deck: ["Steam Deck OLED"], ally: ["ROG Xbox Ally X"],
+  };
+  const TXT = { ps5: "1440p/4K 30-60fps", ps4: "1080p 30fps", xs: "1440p/4K 30-60fps (Series S: 1080p)", xone: "900p-1080p 30fps", sw2: "1080p 30-60fps", sw1: "720p 30fps", deck: "800p 30-60fps", ally: "1080p 30-60fps (PC sürümü)" };
+  const AV = {
+    "Red Dead Redemption 2": ["ps5", "ps4", "xs", "xone", "deck", "ally"],
+    "The Witcher 3: Wild Hunt": ["ps5", "ps4", "xs", "xone", "sw2", "sw1", "deck", "ally"],
+    "Baldur's Gate 3": ["ps5", "xs", "deck", "ally"],
+    "Hogwarts Legacy": ["ps5", "ps4", "xs", "xone", "sw2", "sw1", "deck", "ally"],
+    "Kingdom Come: Deliverance II": ["ps5", "xs", "deck", "ally"],
+    "Clair Obscur: Expedition 33": ["ps5", "xs", "deck", "ally"],
+    "Monster Hunter Wilds": ["ps5", "xs", "ally"],
+    "Ghost of Tsushima": ["ps5", "ps4", "deck", "ally"],
+    "Assassin's Creed Shadows": ["ps5", "xs", "ally"],
+    "Split Fiction": ["ps5", "xs", "sw2", "deck", "ally"],
+    "S.T.A.L.K.E.R. 2": ["xs", "ally"],
+    "Ready or Not": ["ps5", "xs", "deck", "ally"],
+    "Forza Horizon 5": ["ps5", "xs", "xone", "deck", "ally"],
+    "EA Sports FC 26": ["ps5", "ps4", "xs", "xone", "sw2", "sw1", "ally"],
+    "Dota 2": ["deck", "ally"],
+    "League of Legends": ["ally"],
+    "Cities: Skylines II": ["ally"],
+    "Euro Truck Simulator 2": ["deck", "ally"],
+    "Minecraft": ["ps5", "ps4", "xs", "xone", "sw2", "sw1", "deck", "ally"],
+  };
+  const ALL = Object.values(FAM).flat();
+  for (const g in AV) { CONSOLE_GAMES[g] = {}; for (const c of ALL) CONSOLE_GAMES[g][c] = null;
+    for (const f of AV[g]) for (const c of FAM[f]) CONSOLE_GAMES[g][c] = TXT[f]; }
+}
+
 // ===== Bulunan güncel fiyatlar (Akakçe en ucuz satıcı, 30.11.2026 itibarıyla yapılan arama) =====
 // date boş ise sayfa tarihi belirsizdi. Fiyatlar günlük değişir; bağlantıdan kontrol edin.
 const PRICE_SNAPSHOTS = {

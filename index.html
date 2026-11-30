@@ -224,6 +224,7 @@
   .guide ul { font-size:13.5px; line-height:1.7; color:var(--text); padding-left:18px; }
   .cmp-title { margin:8px 0 10px; }
   @media (max-width:900px){ .aq{grid-template-columns:1fr 1fr;} .advice{grid-template-columns:1fr;} }
+  small.rel { display:block; color:var(--muted); font-size:11.5px; margin-top:3px; }
 </style>
 </head>
 <body>
@@ -306,7 +307,9 @@
     <div class="picker"><label style="cursor:default">Sistem:
       <select id="sysSelect"><option value="pc">🖥️ Toplanan PC</option></select></label>
       <label style="cursor:default">Tür:
-      <select id="gameFilter"><option value="all">Tüm oyunlar</option><option value="fps">🎯 FPS / Nişancı</option><option value="other">Diğer türler</option></select></label></div>
+      <select id="gameFilter"></select></label>
+      <label style="cursor:default">Sırala:
+      <select id="gameSort"><option value="new">Çıkış tarihi (yeni → eski)</option><option value="old">Çıkış tarihi (eski → yeni)</option><option value="name">Ada göre (A-Z)</option></select></label></div>
     <div id="gamesTable"></div>
   </section>
   <p class="note"><span class="pill live">● Akakçe</span> işaretli fiyatlar Akakçe'de bulunan en ucuz satıcı fiyatıdır; <span class="pill est">Tahmini</span> işaretliler yaklaşık değerdir. Her ürünün yanındaki mağaza bağlantılarından güncel fiyatı kontrol edin. Yeni ürünler updates.json dosyasına eklenir ve "Güncellemeleri Kontrol Et" ile uygulamaya alınır.</p>
@@ -487,10 +490,12 @@ function renderGames() {
     ? GAMES.slice(0, 10).map(g => { const [l, c] = gameLevel(g); return `<div class="row"><span>${g.name}</span><span style="color:${c}">${l}</span></div>`; }).join("") + `<div class="watt">+${GAMES.length - 10} oyun daha: Oyun Gereksinimleri sekmesi</div>`
     : '<span style="color:var(--muted)">CPU, GPU ve RAM seçince görünür.</span>';
   const sys = document.getElementById("sysSelect").value;
-  const gf = document.getElementById("gameFilter").value;
-  const LIST = GAMES.filter(g => gf === "all" || (gf === "fps" ? /FPS|TPS/.test(g.type) : !/FPS|TPS/.test(g.type)));
+  const gf = document.getElementById("gameFilter").value, gs = document.getElementById("gameSort").value;
+  const main = g => /FPS|TPS/.test(g.type) ? "fps" : g.type.split("/")[0];
+  const LIST = GAMES.filter(g => gf === "all" || main(g) === gf)
+    .sort((a, b) => gs === "new" ? releaseKey(b.release) - releaseKey(a.release) : gs === "old" ? releaseKey(a.release) - releaseKey(b.release) : a.name.localeCompare(b.name, "tr"));
   const price = g => `<td class="gprice">${g.price ? (g.priceUrl ? `<a href="${g.priceUrl}" target="_blank" rel="noopener">${g.price}</a>` : g.price) : `<a href="https://store.steampowered.com/search/?term=${encodeURIComponent(g.name)}" target="_blank" rel="noopener">Steam'de bak</a>`}${g.priceNote ? `<small>${g.priceNote}</small>` : ""}</td>`;
-  const nm = g => `<td style="color:var(--text)"><b>${g.name}</b><br><span class="pill est">${g.type}</span></td>`;
+  const nm = g => `<td style="color:var(--text)"><b>${g.name}</b><br><span class="pill est">${g.type}</span>${g.release ? `<small class="rel">📅 ${g.release}</small>` : ""}</td>`;
   const t = q => `CPU ${q.cpu} · GPU ${q.gpu} · ${q.ram}GB`;
   if (sys === "pc") {
     document.getElementById("gamesTable").innerHTML = `<div class="scroll"><table><tr><th>Oyun</th><th>Fiyat</th><th>Minimum</th><th>Önerilen</th><th>Ultra</th><th>Toplanan PC</th></tr>` +
@@ -675,7 +680,13 @@ function initLists() {
   sysSel.innerHTML = '<option value="pc">🖥️ Toplanan PC</option>' + CONSOLES.map(c => `<option value="${esc(c.name)}">${c.name}</option>`).join("");
   sysSel.value = [...sysSel.options].some(o => o.value === cur) ? cur : "pc";
   sysSel.onchange = renderGames;
-  document.getElementById("gameFilter").onchange = renderGames;
+  const gfSel = document.getElementById("gameFilter"), gfCur = gfSel.value || "all";
+  const genres = [...new Set(GAMES.filter(g => !/FPS|TPS/.test(g.type)).map(g => g.type.split("/")[0]))].sort((a, b) => a.localeCompare(b, "tr"));
+  const cnt = k => GAMES.filter(g => k === "fps" ? /FPS|TPS/.test(g.type) : !/FPS|TPS/.test(g.type) && g.type.split("/")[0] === k).length;
+  gfSel.innerHTML = `<option value="all">Tüm oyunlar (${GAMES.length})</option><option value="fps">🎯 FPS / Nişancı (${cnt("fps")})</option>` + genres.map(x => `<option value="${esc(x)}">${x} (${cnt(x)})</option>`).join("");
+  gfSel.value = [...gfSel.options].some(o => o.value === gfCur) ? gfCur : "all";
+  gfSel.onchange = renderGames;
+  document.getElementById("gameSort").onchange = renderGames;
   compare(TABLETS, "tabletPicker", "tabletTable");
   compare(CONSOLES, "consolePicker", "consoleTable");
   compare(SPEAKERS, "speakerPicker", "speakerTable");
@@ -713,7 +724,7 @@ function applyUpdates(u) {
   for (const k in u.parts || {}) if (PARTS[k]) count(PART_LABEL[k] || k, mergeList(PARTS[k], u.parts[k], x => x.id));
   Object.assign(PERF, u.perf || {});
   for (const key in UPDATE_CATS) { const [list, id, label] = UPDATE_CATS[key]; count(label, mergeList(list(), u[key], x => x[id])); }
-  for (const g of GAMES) g.type ??= "Diğer";
+  for (const g of GAMES) { g.type ??= "Diğer"; g.release ??= GAME_RELEASE[g.name] || ""; }
   // Oyun fiyatları (Steam, her gün otomatik): gamePrices: { "<oyun adı>": { price, priceNote, priceUrl } }
   for (const g of GAMES) if (u.gamePrices?.[g.name]) Object.assign(g, u.gamePrices[g.name]);
   for (const g in u.consoleGames || {}) CONSOLE_GAMES[g] = { ...(CONSOLE_GAMES[g] || {}), ...u.consoleGames[g] };
