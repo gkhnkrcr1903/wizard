@@ -16,6 +16,7 @@
   "consoles": [
     { "name": "ROG Xbox Ally X", "Çözünürlük": "1080p el", "GPU": "Ryzen Z2 Extreme", "Depolama": "1 TB SSD", "Disk Sürücü": "Yok", "Taşınabilir": "Evet", "Abonelik": "Game Pass", "Fiyat": 35000 }
   ],
+  "speakers": [],
   "games": [],
   "consoleGames": {
     "Cyberpunk 2077": { "ROG Xbox Ally X": "1080p 40-60fps" },

@@ -126,3 +126,13 @@ const STORES = [
   { store: "Amazon TR", url: q => "https://www.amazon.com.tr/s?k=" + encodeURIComponent(q) },
   { store: "Trendyol", url: q => "https://www.trendyol.com/sr?q=" + encodeURIComponent(q) },
 ];
+
+const SPEAKERS = [
+  { name: "JBL Charge 5", Güç: "40 W", Pil: "20 saat", "Su Dayanıklılığı": "IP67", Bluetooth: "5.1", "Stereo Eşleme": "PartyBoost", Powerbank: "Var", Ağırlık: "960 g", Fiyat: 6000 },
+  { name: "JBL Flip 6", Güç: "30 W", Pil: "12 saat", "Su Dayanıklılığı": "IP67", Bluetooth: "5.1", "Stereo Eşleme": "PartyBoost", Powerbank: "Yok", Ağırlık: "550 g", Fiyat: 4200 },
+  { name: "Sony ULT Field 1", Güç: "—", Pil: "12 saat", "Su Dayanıklılığı": "IP67", Bluetooth: "5.3", "Stereo Eşleme": "Var", Powerbank: "Yok", Ağırlık: "650 g", Fiyat: 4500 },
+  { name: "Bose SoundLink Flex (2. nesil)", Güç: "—", Pil: "12 saat", "Su Dayanıklılığı": "IP67", Bluetooth: "5.3", "Stereo Eşleme": "Var", Powerbank: "Yok", Ağırlık: "600 g", Fiyat: 6500 },
+  { name: "Marshall Emberton III", Güç: "38 W", Pil: "32+ saat", "Su Dayanıklılığı": "IP67", Bluetooth: "5.3 (LE Audio)", "Stereo Eşleme": "Auracast", Powerbank: "Yok", Ağırlık: "680 g", Fiyat: 7500 },
+  { name: "Anker Soundcore Motion 300", Güç: "30 W", Pil: "13 saat", "Su Dayanıklılığı": "IPX7", Bluetooth: "5.3 (LDAC)", "Stereo Eşleme": "Var", Powerbank: "Yok", Ağırlık: "770 g", Fiyat: 3500 },
+  { name: "Ultimate Ears BOOM 4", Güç: "—", Pil: "15 saat", "Su Dayanıklılığı": "IP67", Bluetooth: "5.x", "Stereo Eşleme": "PartyUp", Powerbank: "Yok", Ağırlık: "680 g", Fiyat: 6000 },
+];

@@ -96,7 +96,7 @@
   .btn.ghost { background:rgba(255,255,255,.03); color:var(--text); }
   .steps div { border:1px solid transparent; transition:.2s; }
   .steps div.cur { border-color:var(--acc); box-shadow:var(--glow); background:var(--card); color:var(--text); }
-  th { background:rgba(0,212,255,.08); color:var(--acc); font-weight:600; text-transform:uppercase; font-size:12px; letter-spacing:.6px; }
+  th { background:rgba(0,212,255,.08); color:var(--acc); font-weight:600; font-size:13px; }
   tr:hover td { background:rgba(0,212,255,.04); }
   .navbtns { background:transparent !important; }
   .badge { display:inline-block; font-size:10px; font-weight:700; padding:2px 7px; border-radius:999px; margin-left:6px; vertical-align:middle;
@@ -126,6 +126,7 @@
     <button data-tab="pc" class="active">PC Topla</button>
     <button data-tab="tablet">Tabletler</button>
     <button data-tab="console">Oyun Konsolları</button>
+    <button data-tab="speaker">Bluetooth Hoparlörler</button>
     <button data-tab="games">Oyun Gereksinimleri</button>
   </nav>
   <div class="upd"><small id="updInfo"></small><button class="btn" id="updBtn">⟳ Güncellemeleri Kontrol Et</button></div>
@@ -156,6 +157,7 @@
   </section>
   <section id="tablet" class="tab"><div class="picker" id="tabletPicker"></div><div id="tabletTable"></div></section>
   <section id="console" class="tab"><div class="picker" id="consolePicker"></div><div id="consoleTable"></div></section>
+  <section id="speaker" class="tab"><div class="picker" id="speakerPicker"></div><div id="speakerTable"></div></section>
   <section id="games" class="tab">
     <p style="color:var(--muted)">Toplanan PC'nin ya da seçilen konsolun hangi oyunları çalıştırdığını görün.</p>
     <div class="picker"><label style="cursor:default">Sistem:
@@ -321,6 +323,7 @@ function initLists() {
   sysSel.onchange = renderGames;
   compare(TABLETS, "tabletPicker", "tabletTable");
   compare(CONSOLES, "consolePicker", "consoleTable");
+  compare(SPEAKERS, "speakerPicker", "speakerTable");
 }
 
 // ===== Güncelleme sistemi =====
@@ -339,6 +342,7 @@ function applyUpdates(u) {
   Object.assign(PERF, u.perf || {});
   n += mergeList(TABLETS, u.tablets, x => x.name);
   n += mergeList(CONSOLES, u.consoles, x => x.name);
+  n += mergeList(SPEAKERS, u.speakers, x => x.name);
   n += mergeList(GAMES, u.games, x => x.name);
   for (const g in u.consoleGames || {}) CONSOLE_GAMES[g] = { ...(CONSOLE_GAMES[g] || {}), ...u.consoleGames[g] };
   return n;
