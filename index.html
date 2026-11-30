@@ -535,6 +535,8 @@ function applyUpdates(u) {
   Object.assign(PERF, u.perf || {});
   for (const key in UPDATE_CATS) { const [list, id, label] = UPDATE_CATS[key]; count(label, mergeList(list(), u[key], x => x[id])); }
   for (const g of GAMES) g.type ??= "Diğer";
+  // Oyun fiyatları (Steam, her gün otomatik): gamePrices: { "<oyun adı>": { price, priceNote, priceUrl } }
+  for (const g of GAMES) if (u.gamePrices?.[g.name]) Object.assign(g, u.gamePrices[g.name]);
   for (const g in u.consoleGames || {}) CONSOLE_GAMES[g] = { ...(CONSOLE_GAMES[g] || {}), ...u.consoleGames[g] };
   // Mağaza fiyatları: prices: { "<parça id veya ürün adı>": [{ store, price, date, url }] }
   const ALL = [...Object.values(PARTS).flat(), TABLETS, CONSOLES, SPEAKERS, ACCESSORIES].flat();
