@@ -517,18 +517,38 @@ function mergeList(list, items, keyFn) {
   }
   return added;
 }
+// Güncellenebilen tüm kategoriler: updates.json'daki anahtar -> [liste, kimlik alanı, Türkçe ad]
+const UPDATE_CATS = {
+  tablets: [() => TABLETS, "name", "tablet"],
+  consoles: [() => CONSOLES, "name", "konsol"],
+  speakers: [() => SPEAKERS, "name", "hoparlör"],
+  accessories: [() => ACCESSORIES, "name", "aksesuar"],
+  games: [() => GAMES, "name", "oyun"],
+  presets: [() => PRESETS, "id", "hazır sistem"],
+};
+const PART_LABEL = Object.fromEntries(STEPS.map(x => [x.key, x.label.toLocaleLowerCase("tr")]));
 function applyUpdates(u) {
-  let n = 0;
-  for (const k in u.parts || {}) if (PARTS[k]) n += mergeList(PARTS[k], u.parts[k], x => x.id);
+  const added = {};
+  const count = (label, n) => { if (n) added[label] = (added[label] || 0) + n; };
+  // PC parçaları: parts.cpu, parts.gpu, parts.monitor, parts.os ... (sihirbazdaki her adım)
+  for (const k in u.parts || {}) if (PARTS[k]) count(PART_LABEL[k] || k, mergeList(PARTS[k], u.parts[k], x => x.id));
   Object.assign(PERF, u.perf || {});
-  n += mergeList(TABLETS, u.tablets, x => x.name);
-  n += mergeList(CONSOLES, u.consoles, x => x.name);
-  n += mergeList(SPEAKERS, u.speakers, x => x.name);
-  n += mergeList(ACCESSORIES, u.accessories, x => x.name);
-  n += mergeList(GAMES, u.games, x => x.name);
+  for (const key in UPDATE_CATS) { const [list, id, label] = UPDATE_CATS[key]; count(label, mergeList(list(), u[key], x => x[id])); }
+  for (const g of GAMES) g.type ??= "Diğer";
   for (const g in u.consoleGames || {}) CONSOLE_GAMES[g] = { ...(CONSOLE_GAMES[g] || {}), ...u.consoleGames[g] };
-  return n;
+  // Mağaza fiyatları: prices: { "<parça id veya ürün adı>": [{ store, price, date, url }] }
+  const ALL = [...Object.values(PARTS).flat(), TABLETS, CONSOLES, SPEAKERS, ACCESSORIES].flat();
+  for (const k in u.prices || {}) { const it = ALL.find(x => x.id === k || x.name === k); if (it) it.sources = u.prices[k]; }
+  // Satıştan kalkan ürünler: remove: ["<id veya ad>", ...]
+  for (const k of u.remove || []) {
+    for (const list of [...Object.values(PARTS), TABLETS, CONSOLES, SPEAKERS, ACCESSORIES, GAMES]) {
+      const i = list.findIndex(x => x.id === k || x.name === k); if (i >= 0) list.splice(i, 1);
+    }
+    for (const key in sel) if (sel[key] === k) delete sel[key];
+  }
+  return added;
 }
+function addedText(a) { const parts = Object.entries(a).map(([k, n]) => `${n} ${k}`); return parts.length ? parts.join(", ") + " eklendi" : ""; }
 function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 3500); }
 function showUpdInfo() { const u = JSON.parse(localStorage.getItem("updates") || "null"); document.getElementById("updInfo").textContent = u ? `Veri: ${u.date}` : ""; }
 document.getElementById("updBtn").onclick = async e => {
@@ -543,7 +563,7 @@ document.getElementById("updBtn").onclick = async e => {
     if (!u) throw 0;
     const old = JSON.parse(localStorage.getItem("updates") || "null");
     if (old && old.version >= u.version) toast("✓ Veriler zaten güncel (" + u.date + ")");
-    else { const n = applyUpdates(u); localStorage.setItem("updates", JSON.stringify(u)); initLists(); renderPresets(); render(); toast(n ? `✓ Güncellendi: ${n} yeni ürün eklendi` : "✓ Güncellendi: fiyat ve özellikler yenilendi"); }
+    else { const n = addedText(applyUpdates(u)); localStorage.setItem("updates", JSON.stringify(u)); initLists(); renderPresets(); render(); toast(n ? `✓ Güncellendi: ${n}` : "✓ Güncellendi: fiyat ve özellikler yenilendi"); }
   } catch { toast(navigator.onLine ? "⚠ Güncelleme sunucusuna ulaşılamadı. Biraz sonra tekrar deneyin." : "⚠ İnternet bağlantısı yok. Bağlanınca tekrar deneyin."); }
   b.classList.remove("loading"); b.textContent = "⟳ Güncellemeleri Kontrol Et"; showUpdInfo();
 };

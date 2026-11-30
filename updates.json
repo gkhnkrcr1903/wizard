@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "date": "2026-11-30",
   "parts": {
     "cpu": [
@@ -7,6 +7,9 @@
     ],
     "gpu": [
       { "id": "rtx5070ti", "name": "NVIDIA RTX 5070 Ti 16GB", "tdp": 300, "length": 320, "price": 33000 }
+    ],
+    "monitor": [
+      { "id": "m27-480", "name": "ASUS ROG Swift PG27AQDP 27\" 1440p 480Hz OLED", "res": "1440p", "hz": 480, "size": 27, "minGpu": 80, "price": 32000 }
     ]
   },
   "perf": { "r7-9800x3d": 95, "rtx5070ti": 78 },
@@ -16,8 +19,16 @@
   "consoles": [
     { "name": "ROG Xbox Ally X", "Nesil": "Güncel", "Çözünürlük": "1080p el", "GPU": "Ryzen Z2 Extreme", "Depolama": "1 TB SSD", "Disk Sürücü": "Yok", "Taşınabilir": "Evet", "Abonelik": "Game Pass", "Fiyat": 35000 }
   ],
-  "speakers": [],
-  "games": [],
+  "speakers": [
+    { "name": "JBL Flip 7", "Nesil": "Güncel", "Güç": "35 W", "Pil": "14 saat", "Su Dayanıklılığı": "IP68", "Bluetooth": "5.4 (Auracast)", "Stereo Eşleme": "Auracast", "Powerbank": "Yok", "Ağırlık": "560 g", "Kullanım Alanı": "Plaj/Havuz, Bisiklet/Yürüyüş, Oda/Masa", "Kimin İçin": "Flip 6'nın daha dayanıklı halefi", "Öne Çıkan": "IP68, düşmeye dayanıklı", "uses": ["Plaj/Havuz", "Bisiklet/Yürüyüş", "Oda/Masa"], "Fiyat": 5500 }
+  ],
+  "accessories": [
+    { "name": "PlayStation Pulse Explore", "grp": "PlayStation", "Tür": "Kulak içi kulaklık", "Platform": "PS5, PS Portal, PC, Mobil", "Oyun Tipi": "FPS, Çok oyunculu", "uses": ["FPS/Rekabetçi"], "Öne Çıkan": "Planar manyetik sürücüler, düşük gecikme", "Fiyat": 7500 }
+  ],
+  "games": [
+    { "name": "Call of Duty: Warzone", "type": "FPS/Battle Royale", "price": "Ücretsiz", "priceNote": "Free-to-play (oyun içi satın alımlar var)",
+      "min": { "cpu": 30, "gpu": 25, "ram": 8 }, "rec": { "cpu": 50, "gpu": 45, "ram": 16 }, "ultra": { "cpu": 75, "gpu": 70, "ram": 16 } }
+  ],
   "consoleGames": {
     "Cyberpunk 2077": { "ROG Xbox Ally X": "1080p 40-60fps" },
     "GTA V Enhanced": { "ROG Xbox Ally X": "1080p 60fps" },
@@ -26,6 +37,19 @@
     "Elden Ring": { "ROG Xbox Ally X": "1080p 50-60fps" },
     "Microsoft Flight Simulator 2024": { "ROG Xbox Ally X": "1080p 30fps" },
     "Valorant": { "ROG Xbox Ally X": "1080p 120fps" },
-    "Battlefield 6": { "ROG Xbox Ally X": "1080p 50-60fps" }
-  }
+    "Battlefield 6": { "ROG Xbox Ally X": "1080p 50-60fps" },
+    "Call of Duty: Warzone": { "PlayStation 5 Pro": "4K (upscale) 60-120fps", "PlayStation 5 Slim": "1440p 60-120fps", "PlayStation 5 (Standart, disk)": "1440p 60-120fps", "Xbox Series X": "1440p 60-120fps", "Xbox Series S": "1080p 60fps", "PlayStation 4 Pro": "1080p 60fps", "PlayStation 4 Slim": "1080p 60fps (düşük)", "Xbox One X": "1080p 60fps", "Xbox One S": "900p 60fps (düşük)", "ROG Xbox Ally X": "1080p 60fps (PC sürümü)" }
+  },
+  "prices": {
+    "r7-7800x3d": [{ "store": "Akakçe", "price": 15549, "date": "27.11.2026", "url": "https://www.akakce.com/islemci/en-ucuz-amd-ryzen-7-7800x3d-sekiz-cekirdek-4-2-ghz-fiyati,334009206.html" }],
+    "r5-7600": [{ "store": "Akakçe", "price": 7460, "date": "", "url": "https://www.akakce.com/islemci/en-ucuz-amd-ryzen-5-7600-alti-cekirdek-3-80-ghz-fiyati,247422653.html" }],
+    "rtx5070": [{ "store": "Akakçe (Inno3D Twin X2)", "price": 32555, "date": "", "url": "https://www.akakce.com/ekran-karti/en-ucuz-inno3d-rtx-5070-twin-x2-oc-n50702-12d7x-195064w-192-bit-gddr7-12-gb-fiyati,976012009.html" }],
+    "rtx5060": [{ "store": "Akakçe (Gigabyte Windforce)", "price": 19780, "date": "", "url": "https://www.akakce.com/ekran-karti/en-ucuz-gigabyte-rtx-5060-windforce-8g-gv-n5060wf2-8gd-128-bit-gddr7-8-gb-fiyati,1017819856.html" }],
+    "PlayStation 5 Pro": [{ "store": "Akakçe", "price": 91604, "date": "30.11.2026", "url": "https://www.akakce.com/ps5/en-ucuz-pro-2-tb-oyun-konsolu-fiyati,760463233.html" }],
+    "Nintendo Switch 2": [{ "store": "Akakçe", "price": 28499, "date": "29.11.2026", "url": "https://www.akakce.com/nintendo-switch/en-ucuz-2-oyun-konsolu-fiyati,766305169.html" }],
+    "Xbox Series X": [{ "store": "Akakçe", "price": 79999, "date": "29.11.2026", "url": "https://www.akakce.com/xbox-series/en-ucuz-x-siyah-1-tb-ssd-oyun-konsolu-fiyati,1016677811.html" }],
+    "Apple iPad Air 11\" (M3)": [{ "store": "Akakçe", "price": 30699, "date": "", "url": "https://www.akakce.com/tablet/en-ucuz-ipad-air-m3-wi-fi-128-gb-11-mc9x4tu-a-mavi-fiyati,967253054.html" }],
+    "JBL Charge 5": [{ "store": "Akakçe", "price": 6299, "date": "26.11.2026", "url": "https://www.akakce.com/bluetooth-hoparlor/en-ucuz-jbl-charge-5-fiyati,1134112198.html" }]
+  },
+  "remove": []
 }
