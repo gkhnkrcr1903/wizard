@@ -216,6 +216,7 @@
     <button data-tab="tablet"><span class="ic">📱</span>Tabletler</button>
     <button data-tab="console"><span class="ic">🎮</span>Oyun Konsolları</button>
     <button data-tab="speaker"><span class="ic">🔊</span>Bluetooth Hoparlörler</button>
+    <button data-tab="tv"><span class="ic">📺</span>Televizyonlar</button>
     <button data-tab="games"><span class="ic">🕹️</span>Oyun Gereksinimleri</button>
   </nav>
   <div class="upd"><small id="updInfo"></small><button class="btn" id="updBtn">⟳ Güncellemeleri Kontrol Et</button></div>
@@ -255,6 +256,7 @@
     <div id="consoleMain"><div class="picker" id="consolePicker"></div><div id="consoleTable"></div></div>
     <div id="accMain" hidden><p class="hint" style="margin-bottom:12px">Platforma ve oynadığınız oyun tipine göre aksesuar seçin: kumanda, kulaklık, direksiyon, VR ve daha fazlası.</p><div class="picker" id="accPicker"></div><div id="accTable"></div></div></section>
   <section id="speaker" class="tab"><div class="sechead"><h2>🔊 Bluetooth Hoparlör Karşılaştırma</h2><p>Nerede kullanacağınızı seçin: o alana uygun hoparlörler otomatik karşılaştırılır. Güç, pil, suya dayanıklılık ve fiyatları yan yana görün.</p></div><div class="picker" id="speakerPicker"></div><div id="speakerTable"></div></section>
+  <section id="tv" class="tab"><div class="sechead"><h2>📺 Televizyon Karşılaştırma</h2><p>55" ve üzeri televizyonlar: bütçe, orta ve üst segment. Panel, yenileme hızı, HDR, oyun özellikleri ve fiyatları yan yana görün. Oyun konsolu için 120/144 Hz ve HDMI 2.1 önemlidir.</p></div><div class="picker" id="tvPicker"></div><div id="tvTable"></div></section>
   <section id="games" class="tab">
     <p style="color:var(--muted)">Toplanan PC'nin ya da seçilen konsolun hangi oyunları çalıştırdığını, oyunların türünü ve fiyatlarını görün. Steam Türkiye fiyatları USD'dir.</p>
     <div class="picker"><label style="cursor:default">Sistem:
@@ -268,6 +270,7 @@
 <footer>Bilgisayar Toplama Sihirbazı · Fiyatlar bilgilendirme amaçlıdır, satın almadan önce mağazadan kontrol edin.</footer>
 <script src="data.js"></script>
 <script>
+const esc = v => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const fmt = n => n.toLocaleString("tr-TR") + " ₺";
 const sel = JSON.parse(localStorage.getItem("build") || "{}");
 let step = 0, lastStep = 0;
@@ -466,9 +469,9 @@ function compare(list, pickerId, tableId, opt = {}) {
   const gens = [...new Set(list.map(x => x[gk]).filter(Boolean))];
   const uses = [...new Set(list.flatMap(x => x.uses || []))];
   const tag = x => gk === "Nesil" && x.Nesil && x.Nesil !== "Güncel" ? ` <span class="pill est">${x.Nesil}</span>` : x.Tür && gk !== "Nesil" ? ` <span class="pill est">${x.Tür}</span>` : "";
-  picker.innerHTML = (gens.length > 1 ? `<div class="gens">${["Tümü", ...gens].map((g, i) => `<button class="btn ghost gen ${i ? "" : "on"}" data-gen="${g}">${g}</button>`).join("")}</div>` : "")
-    + (uses.length ? `<div class="gens uses"><span>${useLabel}:</span>${uses.map(u => `<button class="btn ghost use" data-use="${u}">${u}</button>`).join("")}</div>` : "")
-    + list.map(x => `<label data-gen="${x[gk] || ""}" data-uses="${(x.uses || []).join("|")}"><input type="checkbox" value="${x.name}" ${chosen.has(x.name) ? "checked" : ""}>${x.name}${tag(x)}${x.isNew ? '<span class="badge">YENİ</span>' : ""}</label>`).join("");
+  picker.innerHTML = (gens.length > 1 ? `<div class="gens">${["Tümü", ...gens].map((g, i) => `<button class="btn ghost gen ${i ? "" : "on"}" data-gen="${esc(g)}">${g}</button>`).join("")}</div>` : "")
+    + (uses.length ? `<div class="gens uses"><span>${useLabel}:</span>${uses.map(u => `<button class="btn ghost use" data-use="${esc(u)}">${u}</button>`).join("")}</div>` : "")
+    + list.map(x => `<label data-gen="${esc(x[gk] || "")}" data-uses="${esc((x.uses || []).join("|"))}"><input type="checkbox" value="${esc(x.name)}" ${chosen.has(x.name) ? "checked" : ""}>${x.name}${tag(x)}${x.isNew ? '<span class="badge">YENİ</span>' : ""}</label>`).join("");
   const draw = () => {
     const items = list.filter(x => chosen.has(x.name));
     if (!items.length) { document.getElementById(tableId).innerHTML = "<p>Karşılaştırmak için ürün seçin.</p>"; return; }
@@ -497,7 +500,7 @@ function compare(list, pickerId, tableId, opt = {}) {
 }
 function initLists() {
   const sysSel = document.getElementById("sysSelect"), cur = sysSel.value;
-  sysSel.innerHTML = '<option value="pc">🖥️ Toplanan PC</option>' + CONSOLES.map(c => `<option>${c.name}</option>`).join("");
+  sysSel.innerHTML = '<option value="pc">🖥️ Toplanan PC</option>' + CONSOLES.map(c => `<option value="${esc(c.name)}">${c.name}</option>`).join("");
   sysSel.value = [...sysSel.options].some(o => o.value === cur) ? cur : "pc";
   sysSel.onchange = renderGames;
   document.getElementById("gameFilter").onchange = renderGames;
@@ -505,6 +508,7 @@ function initLists() {
   compare(CONSOLES, "consolePicker", "consoleTable");
   compare(SPEAKERS, "speakerPicker", "speakerTable");
   compare(ACCESSORIES, "accPicker", "accTable", { groupKey: "grp", useLabel: "Oyun tipi" });
+  compare(TVS, "tvPicker", "tvTable", { groupKey: "Segment", useLabel: "Ekran boyutu" });
 }
 
 // ===== Güncelleme sistemi =====
@@ -523,6 +527,7 @@ const UPDATE_CATS = {
   consoles: [() => CONSOLES, "name", "konsol"],
   speakers: [() => SPEAKERS, "name", "hoparlör"],
   accessories: [() => ACCESSORIES, "name", "aksesuar"],
+  tvs: [() => TVS, "name", "televizyon"],
   games: [() => GAMES, "name", "oyun"],
   presets: [() => PRESETS, "id", "hazır sistem"],
 };
@@ -539,11 +544,11 @@ function applyUpdates(u) {
   for (const g of GAMES) if (u.gamePrices?.[g.name]) Object.assign(g, u.gamePrices[g.name]);
   for (const g in u.consoleGames || {}) CONSOLE_GAMES[g] = { ...(CONSOLE_GAMES[g] || {}), ...u.consoleGames[g] };
   // Mağaza fiyatları: prices: { "<parça id veya ürün adı>": [{ store, price, date, url }] }
-  const ALL = [...Object.values(PARTS).flat(), TABLETS, CONSOLES, SPEAKERS, ACCESSORIES].flat();
+  const ALL = [...Object.values(PARTS).flat(), TABLETS, CONSOLES, SPEAKERS, ACCESSORIES, TVS].flat();
   for (const k in u.prices || {}) { const it = ALL.find(x => x.id === k || x.name === k); if (it) it.sources = u.prices[k]; }
   // Satıştan kalkan ürünler: remove: ["<id veya ad>", ...]
   for (const k of u.remove || []) {
-    for (const list of [...Object.values(PARTS), TABLETS, CONSOLES, SPEAKERS, ACCESSORIES, GAMES]) {
+    for (const list of [...Object.values(PARTS), TABLETS, CONSOLES, SPEAKERS, ACCESSORIES, TVS, GAMES]) {
       const i = list.findIndex(x => x.id === k || x.name === k); if (i >= 0) list.splice(i, 1);
     }
     for (const key in sel) if (sel[key] === k) delete sel[key];

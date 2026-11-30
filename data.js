@@ -211,6 +211,12 @@ TABLETS.push(
 // ===== Hoparlör kullanım alanları =====
 // Kullanım: etiketler (filtrelenebilir) · "Kimin İçin" · "Öne Çıkan"
 const SPEAKER_USE = {
+  "Xiaomi TV A Pro 55\" (2025)": [{ store: "Akakçe", price: 24999, date: "", url: "https://www.akakce.com/televizyon/en-ucuz-xiaomi-a-pro-4k-ultra-hd-55-140-ekran-uydu-alicili-google-smart-qled-tv-fiyati,1264365179.html" }],
+  "Samsung Crystal UHD 55DU7000": [{ store: "Akakçe", price: 36100, date: "11.10.2026", url: "https://www.akakce.com/televizyon/en-ucuz-samsung-55du7000-4k-ultra-hd-55-140-ekran-uydu-alicili-smart-led-tv-fiyati,795183426.html" }],
+  "TCL 65C8K QD-Mini LED": [{ store: "Akakçe", price: 113386, date: "30.10.2026", url: "https://www.akakce.com/televizyon/en-ucuz-tcl-65c8k-4k-ultra-hd-65-165-ekran-uydu-alicili-google-smart-miniled-tv-fiyati,1153511705.html" }],
+  "TCL 65C7K QD-Mini LED": [{ store: "Akakçe", price: 142258, date: "06.11.2026", url: "https://www.akakce.com/televizyon/en-ucuz-tcl-65c7k-4k-ultra-hd-65-165-ekran-uydu-alicili-google-smart-miniled-tv-fiyati,1050078653.html" }],
+  "LG OLED65C5 (OLED evo)": [{ store: "Akakçe (OLED65C54LA)", price: 126216, date: "", url: "https://www.akakce.com/televizyon/en-ucuz-lg-oled65c54la-4k-ultra-hd-65-165-ekran-uydu-alicili-webos-smart-oled-evo-tv-fiyati,1062998434.html" }],
+  "Samsung 65S90D OLED": [{ store: "Akakçe", price: 127395, date: "27.08.2026", url: "https://www.akakce.com/televizyon/en-ucuz-samsung-65s90d-4k-ultra-hd-65-165-ekran-uydu-alicili-smart-oled-tv-fiyati,812014746.html" }],
   "JBL Charge 5": [["Plaj/Havuz", "Kamp/Doğa", "Ev partisi"], "Uzun pil + telefon şarjı isteyenler", "Powerbank özelliği, güçlü bas"],
   "JBL Flip 6": [["Plaj/Havuz", "Bisiklet/Yürüyüş", "Oda/Masa"], "Taşınabilir, dengeli ses arayanlar", "Matara boyutu, IP67"],
   "Sony ULT Field 1": [["Bisiklet/Yürüyüş", "Kamp/Doğa", "Plaj/Havuz"], "Bas seven, kompakt isteyenler", "ULT bas modu, darbe dayanımı"],
@@ -389,6 +395,28 @@ for (const g of GAMES) Object.assign(g, GAME_PRICES[g.name] || {});
   for (const g in CONSOLE_GAMES) for (const c of ALL) CONSOLE_GAMES[g][c] ??= null;
 }
 
+// ===== Televizyonlar (55" ve üzeri) =====
+// Segment: filtre grubu · uses: ekran boyutu filtresi · Fiyat: tahmini (kaynaklı fiyatlar PRICE_SNAPSHOTS'ta)
+const TV = (o) => ({ ...o, uses: [o.Boyut.startsWith("55") ? "55 inç" : o.Boyut.startsWith("65") ? "65 inç" : "75 inç ve üzeri"] });
+const TVS = [
+  TV({ name: "Xiaomi TV A Pro 55\" (2025)", Segment: "Bütçe", Boyut: "55\" (140 cm)", Panel: "QLED (LED arka aydınlatma)", Çözünürlük: "4K UHD", Yenileme: "60 Hz", HDR: "HDR10, HLG", "HDMI 2.1": "Yok", "Oyun Özellikleri": "ALLM", "İşletim Sistemi": "Google TV", Ses: "2x10 W, Dolby Audio", Fiyat: 25000 }),
+  TV({ name: "Samsung Crystal UHD 55DU7000", Segment: "Bütçe", Boyut: "55\" (140 cm)", Panel: "LED (Edge)", Çözünürlük: "4K UHD", Yenileme: "50/60 Hz", HDR: "HDR10+, HLG", "HDMI 2.1": "Yok", "Oyun Özellikleri": "ALLM, Auto Game Mode", "İşletim Sistemi": "Tizen", Ses: "20 W, OTS Lite", Fiyat: 36000 }),
+  TV({ name: "LG 55UT80 4K UHD", Segment: "Bütçe", Boyut: "55\" (139 cm)", Panel: "LED", Çözünürlük: "4K UHD", Yenileme: "60 Hz", HDR: "HDR10, HLG", "HDMI 2.1": "eARC", "Oyun Özellikleri": "ALLM, HGiG", "İşletim Sistemi": "webOS", Ses: "20 W", Fiyat: 30000 }),
+  TV({ name: "TCL 55P755 4K Google TV", Segment: "Bütçe", Boyut: "55\" (139 cm)", Panel: "LED", Çözünürlük: "4K UHD", Yenileme: "60 Hz (DLG 120 Hz)", HDR: "Dolby Vision, HDR10+, HLG", "HDMI 2.1": "eARC", "Oyun Özellikleri": "ALLM, Game Master", "İşletim Sistemi": "Google TV", Ses: "20 W, Dolby Atmos", Fiyat: 22000 }),
+  TV({ name: "TCL 65C655 QLED", Segment: "Bütçe", Boyut: "65\" (164 cm)", Panel: "QLED", Çözünürlük: "4K UHD", Yenileme: "60 Hz (DLG 120 Hz)", HDR: "Dolby Vision, HDR10+, HLG", "HDMI 2.1": "eARC", "Oyun Özellikleri": "ALLM, Game Master", "İşletim Sistemi": "Google TV", Ses: "20 W, Dolby Atmos", Fiyat: 33000 }),
+  TV({ name: "Xiaomi TV A Pro 65\" (2025)", Segment: "Bütçe", Boyut: "65\" (165 cm)", Panel: "QLED (LED arka aydınlatma)", Çözünürlük: "4K UHD", Yenileme: "60 Hz", HDR: "HDR10, HLG", "HDMI 2.1": "Yok", "Oyun Özellikleri": "ALLM", "İşletim Sistemi": "Google TV", Ses: "2x15 W, Dolby Audio", Fiyat: 35000 }),
+  TV({ name: "Samsung 65Q60D QLED", Segment: "Orta", Boyut: "65\" (163 cm)", Panel: "QLED", Çözünürlük: "4K UHD", Yenileme: "50/60 Hz", HDR: "HDR10+, HLG", "HDMI 2.1": "eARC", "Oyun Özellikleri": "ALLM, Motion Xcelerator", "İşletim Sistemi": "Tizen", Ses: "20 W, OTS Lite", Fiyat: 55000 }),
+  TV({ name: "Hisense 65U7N Mini-LED", Segment: "Orta", Boyut: "65\" (164 cm)", Panel: "Mini-LED (Full Array)", Çözünürlük: "4K UHD", Yenileme: "144 Hz", HDR: "Dolby Vision IQ, HDR10+", "HDMI 2.1": "2 port (4K 144 Hz)", "Oyun Özellikleri": "VRR, FreeSync Premium Pro, ALLM", "İşletim Sistemi": "VIDAA", Ses: "2.1 kanal 40 W, Dolby Atmos", Fiyat: 65000 }),
+  TV({ name: "TCL 65C8K QD-Mini LED", Segment: "Orta", Boyut: "65\" (164 cm)", Panel: "QD-Mini LED", Çözünürlük: "4K UHD", Yenileme: "144 Hz", HDR: "Dolby Vision IQ, HDR10+, HLG", "HDMI 2.1": "2 port (4K 144 Hz)", "Oyun Özellikleri": "VRR, FreeSync Premium Pro, ALLM", "İşletim Sistemi": "Google TV", Ses: "Bang & Olufsen 2.1, Dolby Atmos", Fiyat: 113000 }),
+  TV({ name: "TCL 65C7K QD-Mini LED", Segment: "Orta", Boyut: "65\" (164 cm)", Panel: "QD-Mini LED", Çözünürlük: "4K UHD", Yenileme: "144 Hz", HDR: "Dolby Vision IQ, HDR10+, HLG", "HDMI 2.1": "2 port (4K 144 Hz)", "Oyun Özellikleri": "VRR, FreeSync Premium Pro, ALLM", "İşletim Sistemi": "Google TV", Ses: "Onkyo 2.1, Dolby Atmos", Fiyat: 90000 }),
+  TV({ name: "LG OLED65C5 (OLED evo)", Segment: "Üst", Boyut: "65\" (164 cm)", Panel: "OLED evo", Çözünürlük: "4K UHD", Yenileme: "144 Hz", HDR: "Dolby Vision, HDR10, HLG", "HDMI 2.1": "4 port (4K 144 Hz)", "Oyun Özellikleri": "VRR, G-Sync, FreeSync Premium, ALLM", "İşletim Sistemi": "webOS", Ses: "40 W 2.2, Dolby Atmos", Fiyat: 126000 }),
+  TV({ name: "Samsung 65S90D OLED", Segment: "Üst", Boyut: "65\" (163 cm)", Panel: "QD-OLED", Çözünürlük: "4K UHD", Yenileme: "144 Hz", HDR: "HDR10+, HLG (Dolby Vision yok)", "HDMI 2.1": "4 port (4K 144 Hz)", "Oyun Özellikleri": "VRR, FreeSync Premium Pro, ALLM", "İşletim Sistemi": "Tizen", Ses: "40 W 2.1, Dolby Atmos, OTS Lite", Fiyat: 127000 }),
+  TV({ name: "Sony Bravia 8 II 65\"", Segment: "Üst", Boyut: "65\" (164 cm)", Panel: "QD-OLED", Çözünürlük: "4K UHD", Yenileme: "120 Hz", HDR: "Dolby Vision, HDR10, HLG", "HDMI 2.1": "2 port (4K 120 Hz)", "Oyun Özellikleri": "VRR, ALLM, PS5 Auto HDR Tone Mapping", "İşletim Sistemi": "Google TV", Ses: "Acoustic Surface Audio+, Dolby Atmos", Fiyat: 150000 }),
+  TV({ name: "Samsung 75QN90D Neo QLED", Segment: "Üst", Boyut: "75\" (189 cm)", Panel: "Neo QLED (Mini LED)", Çözünürlük: "4K UHD", Yenileme: "144 Hz", HDR: "HDR10+, HLG", "HDMI 2.1": "4 port (4K 144 Hz)", "Oyun Özellikleri": "VRR, FreeSync Premium Pro, ALLM", "İşletim Sistemi": "Tizen", Ses: "60 W 4.2.2, Dolby Atmos", Fiyat: 140000 }),
+  TV({ name: "TCL 85C855 QD-Mini LED", Segment: "Üst", Boyut: "85\" (215 cm)", Panel: "QD-Mini LED", Çözünürlük: "4K UHD", Yenileme: "144 Hz", HDR: "Dolby Vision IQ, HDR10+, HLG", "HDMI 2.1": "2 port (4K 144 Hz)", "Oyun Özellikleri": "VRR, FreeSync Premium Pro, ALLM", "İşletim Sistemi": "Google TV", Ses: "Onkyo 2.1, Dolby Atmos", Fiyat: 120000 }),
+  TV({ name: "LG OLED83C5 (OLED evo)", Segment: "Üst", Boyut: "83\" (210 cm)", Panel: "OLED evo", Çözünürlük: "4K UHD", Yenileme: "144 Hz", HDR: "Dolby Vision, HDR10, HLG", "HDMI 2.1": "4 port (4K 144 Hz)", "Oyun Özellikleri": "VRR, G-Sync, FreeSync Premium, ALLM", "İşletim Sistemi": "webOS", Ses: "40 W 2.2, Dolby Atmos", Fiyat: 280000 }),
+];
+
 // ===== Bulunan güncel fiyatlar (Akakçe en ucuz satıcı, 30.11.2026 itibarıyla yapılan arama) =====
 // date boş ise sayfa tarihi belirsizdi. Fiyatlar günlük değişir; bağlantıdan kontrol edin.
 const PRICE_SNAPSHOTS = {
@@ -402,5 +430,5 @@ const PRICE_SNAPSHOTS = {
   "Apple iPad Air 11\" (M3)": [{ store: "Akakçe", price: 30699, date: "", url: "https://www.akakce.com/tablet/en-ucuz-ipad-air-m3-wi-fi-128-gb-11-mc9x4tu-a-mavi-fiyati,967253054.html" }],
   "JBL Charge 5": [{ store: "Akakçe", price: 6299, date: "26.11.2026", url: "https://www.akakce.com/bluetooth-hoparlor/en-ucuz-jbl-charge-5-fiyati,1134112198.html" }],
 };
-for (const list of [...Object.values(PARTS), TABLETS, CONSOLES, SPEAKERS])
+for (const list of [...Object.values(PARTS), TABLETS, CONSOLES, SPEAKERS, TVS])
   for (const p of list) { const s = PRICE_SNAPSHOTS[p.id] || PRICE_SNAPSHOTS[p.name]; if (s) p.sources = s; }
