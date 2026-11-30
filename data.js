@@ -232,6 +232,29 @@ for (const sp of SPEAKERS) {
   sp["Kullanım Alanı"] = u[0].join(", "); sp["Kimin İçin"] = u[1]; sp["Öne Çıkan"] = u[2]; sp.uses = u[0];
 }
 
+// ===== Konsol aksesuarları (fiyatlar tahmini) =====
+// grp = platform (filtre), uses = uygun oyun tipleri (filtre)
+const ACCESSORIES = [
+  { name: "DualSense Kablosuz Kumanda", grp: "PlayStation", Tür: "Kumanda", Platform: "PS5 / PS5 Pro (PC uyumlu)", "Oyun Tipi": "Aksiyon, Macera, Spor, Yarış", uses: ["Aksiyon/Macera", "Spor", "Yarış"], "Öne Çıkan": "Haptik titreşim, adaptif tetikler", Fiyat: 3000 },
+  { name: "DualSense Edge", grp: "PlayStation", Tür: "Pro kumanda", Platform: "PS5 / PS5 Pro (PC uyumlu)", "Oyun Tipi": "Rekabetçi FPS, Dövüş", uses: ["FPS/Rekabetçi", "Dövüş"], "Öne Çıkan": "Arka pedallar, değiştirilebilir çubuklar", Fiyat: 8500 },
+  { name: "PlayStation Portal", grp: "PlayStation", Tür: "Uzaktan oynatıcı", Platform: "PS5 / PS5 Pro", "Oyun Tipi": "Tek oyunculu, Macera", uses: ["Aksiyon/Macera"], "Öne Çıkan": "PS5 oyunlarını evde başka odada oynatma", Fiyat: 9000 },
+  { name: "PlayStation VR2", grp: "PlayStation", Tür: "Sanal gerçeklik", Platform: "PS5 / PS5 Pro (PC adaptörle)", "Oyun Tipi": "VR, Simülasyon, Yarış", uses: ["VR", "Simülasyon", "Yarış"], "Öne Çıkan": "4K HDR OLED, göz takibi", Fiyat: 18000 },
+  { name: "Pulse Elite Kulaklık", grp: "PlayStation", Tür: "Kulaklık", Platform: "PS5, PC, Mobil", "Oyun Tipi": "FPS, Çok oyunculu", uses: ["FPS/Rekabetçi", "Aksiyon/Macera"], "Öne Çıkan": "Tempest 3D ses, mikrofon", Fiyat: 6000 },
+  { name: "Xbox Kablosuz Kumanda", grp: "Xbox", Tür: "Kumanda", Platform: "Xbox Series X|S, Xbox One, PC", "Oyun Tipi": "Aksiyon, Spor, Yarış, PC oyunları", uses: ["Aksiyon/Macera", "Spor", "Yarış"], "Öne Çıkan": "PC ile en uyumlu kumanda", Fiyat: 2500 },
+  { name: "Xbox Elite Series 2", grp: "Xbox", Tür: "Pro kumanda", Platform: "Xbox Series X|S, Xbox One, PC", "Oyun Tipi": "Rekabetçi FPS, Dövüş", uses: ["FPS/Rekabetçi", "Dövüş"], "Öne Çıkan": "Ayarlanabilir tetik, 4 arka pedal", Fiyat: 7500 },
+  { name: "Xbox Wireless Headset", grp: "Xbox", Tür: "Kulaklık", Platform: "Xbox, PC", "Oyun Tipi": "FPS, Çok oyunculu", uses: ["FPS/Rekabetçi"], "Öne Çıkan": "Dolby Atmos, otomatik mikrofon kapatma", Fiyat: 4000 },
+  { name: "Seagate Genişletme Kartı 1 TB", grp: "Xbox", Tür: "Depolama", Platform: "Xbox Series X|S", "Oyun Tipi": "Tüm oyunlar (büyük oyun arşivi)", uses: ["Tüm oyunlar"], "Öne Çıkan": "Dahili SSD hızında ek alan", Fiyat: 6000 },
+  { name: "Switch 2 Pro Controller", grp: "Nintendo", Tür: "Kumanda", Platform: "Switch 2 (Switch 1 sınırlı)", "Oyun Tipi": "Platform, Macera, Dövüş", uses: ["Platform/Aile", "Aksiyon/Macera", "Dövüş"], "Öne Çıkan": "Arka tuşlar, kulaklık girişi", Fiyat: 4800 },
+  { name: "Joy-Con 2 Çifti", grp: "Nintendo", Tür: "Kumanda", Platform: "Switch 2", "Oyun Tipi": "Parti, Aile, Hareket kontrollü", uses: ["Parti/Aile", "Platform/Aile"], "Öne Çıkan": "Fare modu, iki kişilik oyun", Fiyat: 5000 },
+  { name: "Mario Kart Direksiyon (Joy-Con Wheel)", grp: "Nintendo", Tür: "Direksiyon aparatı", Platform: "Switch / Switch 2", "Oyun Tipi": "Yarış, Parti", uses: ["Yarış", "Parti/Aile"], "Öne Çıkan": "Çocuklar için kolay sürüş", Fiyat: 600 },
+  { name: "microSD Express 256 GB", grp: "Nintendo", Tür: "Depolama", Platform: "Switch 2", "Oyun Tipi": "Tüm oyunlar (dijital arşiv)", uses: ["Tüm oyunlar"], "Öne Çıkan": "Switch 2 için zorunlu Express standardı", Fiyat: 2500 },
+  { name: "Logitech G923 Direksiyon Seti", grp: "Çoklu platform", Tür: "Direksiyon + pedal", Platform: "PS5/PS4 veya Xbox sürümü + PC", "Oyun Tipi": "Yarış simülasyonu", uses: ["Yarış", "Simülasyon"], "Öne Çıkan": "TrueForce geri bildirim", Fiyat: 14000 },
+  { name: "Hori Fighting Stick α", grp: "Çoklu platform", Tür: "Arcade stick", Platform: "PS5/PS4, PC", "Oyun Tipi": "Dövüş", uses: ["Dövüş"], "Öne Çıkan": "Turnuva tipi arcade düzen", Fiyat: 9000 },
+  { name: "Thrustmaster T.Flight HOTAS 4", grp: "Çoklu platform", Tür: "Uçuş seti", Platform: "PS5/PS4, PC (Xbox sürümü ayrı)", "Oyun Tipi": "Uçuş simülasyonu, Uzay", uses: ["Simülasyon"], "Öne Çıkan": "Ayrık gaz kolu", Fiyat: 4500 },
+  { name: "SteelSeries Arctis Nova 7", grp: "Çoklu platform", Tür: "Kulaklık", Platform: "PS5, Switch, PC, Mobil", "Oyun Tipi": "FPS, Çok oyunculu", uses: ["FPS/Rekabetçi"], "Öne Çıkan": "Aynı anda 2.4 GHz + Bluetooth", Fiyat: 6500 },
+  { name: "8BitDo Ultimate 2", grp: "Çoklu platform", Tür: "Kumanda", Platform: "Switch, PC, Steam Deck", "Oyun Tipi": "Platform, Retro, Aksiyon", uses: ["Platform/Aile", "Aksiyon/Macera"], "Öne Çıkan": "Hall-effect çubuk (drift yok), şarj standı", Fiyat: 2500 },
+];
+
 // ===== Bulunan güncel fiyatlar (Akakçe en ucuz satıcı, 30.11.2026 itibarıyla yapılan arama) =====
 // date boş ise sayfa tarihi belirsizdi. Fiyatlar günlük değişir; bağlantıdan kontrol edin.
 const PRICE_SNAPSHOTS = {

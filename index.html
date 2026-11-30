@@ -177,6 +177,9 @@
   .gens.uses { align-items:center; }
   .gens.uses span { color:var(--muted); font-size:13px; margin-right:4px; }
   .use.on { border-color:var(--ok) !important; color:var(--ok) !important; box-shadow:0 0 14px rgba(34,245,160,.3) !important; }
+  .subtabs { display:flex; gap:8px; margin-bottom:16px; }
+  .subtabs .sub { padding:8px 16px; }
+  .subtabs .sub.on { background:linear-gradient(90deg,var(--acc),var(--acc2)); color:#05070f; border-color:transparent; box-shadow:var(--glow); }
 </style>
 </head>
 <body>
@@ -218,7 +221,10 @@
     </div>
   </section>
   <section id="tablet" class="tab"><div class="sechead"><h2>📱 Tablet Karşılaştırma</h2><p>Karşılaştırmak istediğiniz tabletleri işaretleyin. Nesil filtresiyle güncel ya da eski modelleri ayırın.</p></div><div class="picker" id="tabletPicker"></div><div id="tabletTable"></div></section>
-  <section id="console" class="tab"><div class="sechead"><h2>🎮 Oyun Konsolu Karşılaştırma</h2><p>Güncel ve eski nesil konsolları özellik ve fiyatlarıyla yan yana görün.</p></div><div class="picker" id="consolePicker"></div><div id="consoleTable"></div></section>
+  <section id="console" class="tab"><div class="sechead"><h2>🎮 Oyun Konsolu Karşılaştırma</h2><p>Güncel ve eski nesil konsolları özellik ve fiyatlarıyla yan yana görün.</p></div>
+    <div class="subtabs"><button class="btn ghost sub on" data-sub="consoleMain">Konsollar</button><button class="btn ghost sub" data-sub="accMain">🎧 Aksesuarlar</button></div>
+    <div id="consoleMain"><div class="picker" id="consolePicker"></div><div id="consoleTable"></div></div>
+    <div id="accMain" hidden><p class="hint" style="margin-bottom:12px">Platforma ve oynadığınız oyun tipine göre aksesuar seçin: kumanda, kulaklık, direksiyon, VR ve daha fazlası.</p><div class="picker" id="accPicker"></div><div id="accTable"></div></div></section>
   <section id="speaker" class="tab"><div class="sechead"><h2>🔊 Bluetooth Hoparlör Karşılaştırma</h2><p>Nerede kullanacağınızı seçin: o alana uygun hoparlörler otomatik karşılaştırılır. Güç, pil, suya dayanıklılık ve fiyatları yan yana görün.</p></div><div class="picker" id="speakerPicker"></div><div id="speakerTable"></div></section>
   <section id="games" class="tab">
     <p style="color:var(--muted)">Toplanan PC'nin ya da seçilen konsolun hangi oyunları çalıştırdığını görün.</p>
@@ -392,19 +398,20 @@ function renderGames() {
 }
 
 // Karşılaştırma tabloları
-function compare(list, pickerId, tableId) {
+function compare(list, pickerId, tableId, opt = {}) {
+  const gk = opt.groupKey || "Nesil", useLabel = opt.useLabel || "Kullanım alanı";
   const chosen = new Set(list.slice(0, 3).map(x => x.name));
   const picker = document.getElementById(pickerId);
-  const gens = [...new Set(list.map(x => x.Nesil).filter(Boolean))];
+  const gens = [...new Set(list.map(x => x[gk]).filter(Boolean))];
   const uses = [...new Set(list.flatMap(x => x.uses || []))];
-  const tag = x => x.Nesil && x.Nesil !== "Güncel" ? ` <span class="pill est">${x.Nesil}</span>` : "";
+  const tag = x => gk === "Nesil" && x.Nesil && x.Nesil !== "Güncel" ? ` <span class="pill est">${x.Nesil}</span>` : x.Tür && gk !== "Nesil" ? ` <span class="pill est">${x.Tür}</span>` : "";
   picker.innerHTML = (gens.length > 1 ? `<div class="gens">${["Tümü", ...gens].map((g, i) => `<button class="btn ghost gen ${i ? "" : "on"}" data-gen="${g}">${g}</button>`).join("")}</div>` : "")
-    + (uses.length ? `<div class="gens uses"><span>Kullanım alanı:</span>${uses.map(u => `<button class="btn ghost use" data-use="${u}">${u}</button>`).join("")}</div>` : "")
-    + list.map(x => `<label data-gen="${x.Nesil || ""}" data-uses="${(x.uses || []).join("|")}"><input type="checkbox" value="${x.name}" ${chosen.has(x.name) ? "checked" : ""}>${x.name}${tag(x)}${x.isNew ? '<span class="badge">YENİ</span>' : ""}</label>`).join("");
+    + (uses.length ? `<div class="gens uses"><span>${useLabel}:</span>${uses.map(u => `<button class="btn ghost use" data-use="${u}">${u}</button>`).join("")}</div>` : "")
+    + list.map(x => `<label data-gen="${x[gk] || ""}" data-uses="${(x.uses || []).join("|")}"><input type="checkbox" value="${x.name}" ${chosen.has(x.name) ? "checked" : ""}>${x.name}${tag(x)}${x.isNew ? '<span class="badge">YENİ</span>' : ""}</label>`).join("");
   const draw = () => {
     const items = list.filter(x => chosen.has(x.name));
     if (!items.length) { document.getElementById(tableId).innerHTML = "<p>Karşılaştırmak için ürün seçin.</p>"; return; }
-    const HIDE = ["name", "uses", "isNew", "sources"];
+    const HIDE = ["name", "uses", "isNew", "sources", "grp"];
     const keys = [...new Set(items.flatMap(Object.keys))].filter(k => !HIDE.includes(k));
     const min = Math.min(...items.map(bestPrice));
     document.getElementById(tableId).innerHTML = `<div class="scroll"><table><tr><th>Özellik</th>${items.map(x => `<th>${x.name}</th>`).join("")}</tr>` +
@@ -435,6 +442,7 @@ function initLists() {
   compare(TABLETS, "tabletPicker", "tabletTable");
   compare(CONSOLES, "consolePicker", "consoleTable");
   compare(SPEAKERS, "speakerPicker", "speakerTable");
+  compare(ACCESSORIES, "accPicker", "accTable", { groupKey: "grp", useLabel: "Oyun tipi" });
 }
 
 // ===== Güncelleme sistemi =====
@@ -454,6 +462,7 @@ function applyUpdates(u) {
   n += mergeList(TABLETS, u.tablets, x => x.name);
   n += mergeList(CONSOLES, u.consoles, x => x.name);
   n += mergeList(SPEAKERS, u.speakers, x => x.name);
+  n += mergeList(ACCESSORIES, u.accessories, x => x.name);
   n += mergeList(GAMES, u.games, x => x.name);
   for (const g in u.consoleGames || {}) CONSOLE_GAMES[g] = { ...(CONSOLE_GAMES[g] || {}), ...u.consoleGames[g] };
   return n;
@@ -475,6 +484,9 @@ if (cachedUpd) applyUpdates(cachedUpd);
 showUpdInfo();
 initLists();
 
+document.querySelector(".subtabs").onclick = e => { const b = e.target.closest(".sub"); if (!b) return;
+  document.querySelectorAll(".sub").forEach(x => x.classList.toggle("on", x === b));
+  ["consoleMain", "accMain"].forEach(id => document.getElementById(id).hidden = id !== b.dataset.sub); };
 document.querySelector("nav").onclick = e => {
   const b = e.target.closest("button[data-tab]"); if (!b) return; const t = b.dataset.tab;
   document.querySelectorAll("nav button, .tab").forEach(el => el.classList.remove("active"));
