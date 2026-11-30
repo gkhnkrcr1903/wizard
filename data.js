@@ -208,6 +208,30 @@ TABLETS.push(
   { name: "Samsung Galaxy Tab S8", Nesil: "Eski", Ekran: "11\" LCD 120Hz", İşlemci: "Snapdragon 8 Gen 1", RAM: "8 GB", Depolama: "128 GB", Pil: "8000 mAh", Kalem: "S Pen (dahil)", Ağırlık: "503 g", Fiyat: 15000 },
 );
 
+// ===== Hoparlör kullanım alanları =====
+// Kullanım: etiketler (filtrelenebilir) · "Kimin İçin" · "Öne Çıkan"
+const SPEAKER_USE = {
+  "JBL Charge 5": [["Plaj/Havuz", "Kamp/Doğa", "Ev partisi"], "Uzun pil + telefon şarjı isteyenler", "Powerbank özelliği, güçlü bas"],
+  "JBL Flip 6": [["Plaj/Havuz", "Bisiklet/Yürüyüş", "Oda/Masa"], "Taşınabilir, dengeli ses arayanlar", "Matara boyutu, IP67"],
+  "Sony ULT Field 1": [["Bisiklet/Yürüyüş", "Kamp/Doğa", "Plaj/Havuz"], "Bas seven, kompakt isteyenler", "ULT bas modu, darbe dayanımı"],
+  "Bose SoundLink Flex (2. nesil)": [["Kamp/Doğa", "Bisiklet/Yürüyüş", "Oda/Masa"], "Net vokal ve sağlamlık isteyenler", "Askı halkası, suda yüzer"],
+  "Marshall Emberton III": [["Oda/Masa", "Seyahat", "Kamp/Doğa"], "Tasarım ve uzun pil önemseyenler", "30+ saat pil, 360° ses"],
+  "Anker Soundcore Motion 300": [["Oda/Masa", "Seyahat"], "Bütçeyle hi-fi ses arayanlar", "LDAC yüksek çözünürlüklü ses"],
+  "Ultimate Ears BOOM 4": [["Plaj/Havuz", "Kamp/Doğa", "Ev partisi"], "Sert koşullar ve 360° ses", "Suda yüzer, düşmeye dayanıklı"],
+  "JBL Charge 4": [["Plaj/Havuz", "Kamp/Doğa"], "Uygun fiyatlı uzun pil", "Powerbank, 20 saat pil"],
+  "JBL Flip 5": [["Bisiklet/Yürüyüş", "Oda/Masa"], "Bütçe dostu taşınabilir", "Hafif, IPX7"],
+  "JBL Xtreme 3": [["Ev partisi", "Plaj/Havuz", "Kamp/Doğa"], "Kalabalık ortamlar, yüksek ses", "100 W, omuz askısı"],
+  "Ultimate Ears BOOM 3": [["Plaj/Havuz", "Kamp/Doğa"], "Dayanıklı 360° ses isteyenler", "Suda yüzer"],
+  "Sony SRS-XB33": [["Ev partisi", "Plaj/Havuz"], "Bas ve ışık efekti sevenler", "Extra Bass, LED ışıklar"],
+  "Bose SoundLink Flex (1. nesil)": [["Kamp/Doğa", "Bisiklet/Yürüyüş"], "Sağlam ve net ses", "Suda yüzer, askı halkası"],
+  "Marshall Emberton II": [["Oda/Masa", "Seyahat"], "Retro tasarım sevenler", "30+ saat pil"],
+  "Anker Soundcore 2": [["Oda/Masa", "Seyahat", "Duş/Banyo"], "En düşük bütçe", "24 saat pil, hafif"],
+};
+for (const sp of SPEAKERS) {
+  const u = SPEAKER_USE[sp.name]; if (!u) continue;
+  sp["Kullanım Alanı"] = u[0].join(", "); sp["Kimin İçin"] = u[1]; sp["Öne Çıkan"] = u[2]; sp.uses = u[0];
+}
+
 // ===== Bulunan güncel fiyatlar (Akakçe en ucuz satıcı, 30.11.2026 itibarıyla yapılan arama) =====
 // date boş ise sayfa tarihi belirsizdi. Fiyatlar günlük değişir; bağlantıdan kontrol edin.
 const PRICE_SNAPSHOTS = {
