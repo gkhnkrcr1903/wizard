@@ -136,3 +136,20 @@ const SPEAKERS = [
   { name: "Anker Soundcore Motion 300", Güç: "30 W", Pil: "13 saat", "Su Dayanıklılığı": "IPX7", Bluetooth: "5.3 (LDAC)", "Stereo Eşleme": "Var", Powerbank: "Yok", Ağırlık: "770 g", Fiyat: 3500 },
   { name: "Ultimate Ears BOOM 4", Güç: "—", Pil: "15 saat", "Su Dayanıklılığı": "IP67", Bluetooth: "5.x", "Stereo Eşleme": "PartyUp", Powerbank: "Yok", Ağırlık: "680 g", Fiyat: 6000 },
 ];
+
+
+// ===== Bulunan güncel fiyatlar (Akakçe en ucuz satıcı, 30.11.2026 itibarıyla yapılan arama) =====
+// date boş ise sayfa tarihi belirsizdi. Fiyatlar günlük değişir; bağlantıdan kontrol edin.
+const PRICE_SNAPSHOTS = {
+  "r7-7800x3d": [{ store: "Akakçe", price: 15549, date: "27.11.2026", url: "https://www.akakce.com/islemci/en-ucuz-amd-ryzen-7-7800x3d-sekiz-cekirdek-4-2-ghz-fiyati,334009206.html" }],
+  "r5-7600": [{ store: "Akakçe", price: 7460, date: "", url: "https://www.akakce.com/islemci/en-ucuz-amd-ryzen-5-7600-alti-cekirdek-3-80-ghz-fiyati,247422653.html" }],
+  "rtx5070": [{ store: "Akakçe (Inno3D Twin X2)", price: 32555, date: "", url: "https://www.akakce.com/ekran-karti/en-ucuz-inno3d-rtx-5070-twin-x2-oc-n50702-12d7x-195064w-192-bit-gddr7-12-gb-fiyati,976012009.html" }],
+  "rtx5060": [{ store: "Akakçe (Gigabyte Windforce)", price: 19780, date: "", url: "https://www.akakce.com/ekran-karti/en-ucuz-gigabyte-rtx-5060-windforce-8g-gv-n5060wf2-8gd-128-bit-gddr7-8-gb-fiyati,1017819856.html" }],
+  "PlayStation 5 Pro": [{ store: "Akakçe", price: 91604, date: "30.11.2026", url: "https://www.akakce.com/ps5/en-ucuz-pro-2-tb-oyun-konsolu-fiyati,760463233.html" }],
+  "Nintendo Switch 2": [{ store: "Akakçe", price: 28499, date: "29.11.2026", url: "https://www.akakce.com/nintendo-switch/en-ucuz-2-oyun-konsolu-fiyati,766305169.html" }],
+  "Xbox Series X": [{ store: "Akakçe", price: 79999, date: "29.11.2026", url: "https://www.akakce.com/xbox-series/en-ucuz-x-siyah-1-tb-ssd-oyun-konsolu-fiyati,1016677811.html" }],
+  "Apple iPad Air 11\" (M3)": [{ store: "Akakçe", price: 30699, date: "", url: "https://www.akakce.com/tablet/en-ucuz-ipad-air-m3-wi-fi-128-gb-11-mc9x4tu-a-mavi-fiyati,967253054.html" }],
+  "JBL Charge 5": [{ store: "Akakçe", price: 6299, date: "26.11.2026", url: "https://www.akakce.com/bluetooth-hoparlor/en-ucuz-jbl-charge-5-fiyati,1134112198.html" }],
+};
+for (const list of [...Object.values(PARTS), TABLETS, CONSOLES, SPEAKERS])
+  for (const p of list) { const s = PRICE_SNAPSHOTS[p.id] || PRICE_SNAPSHOTS[p.name]; if (s) p.sources = s; }

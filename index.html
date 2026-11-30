@@ -117,6 +117,34 @@
   .srcs a:hover { border-color:var(--acc); box-shadow:var(--glow); }
   .optwrap .srcs { display:none; }
   .optwrap:has(.opt.sel) .srcs, .optwrap:hover .srcs { display:flex; }
+
+  /* ===== Kullanıcı dostu düzenlemeler ===== */
+  body { font-size:15px; line-height:1.45; }
+  .progress { height:6px; background:rgba(255,255,255,.06); border-radius:99px; overflow:hidden; margin-bottom:14px; }
+  #bar { height:100%; width:0; background:linear-gradient(90deg,var(--acc),var(--ok)); transition:width .4s; box-shadow:var(--glow); }
+  .stephead { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px; }
+  .stephead h2 { margin:0 0 4px; font-size:20px; }
+  .hint { margin:0; color:var(--muted); font-size:13.5px; max-width:560px; }
+  .toggle { font-size:13px; color:var(--muted); white-space:nowrap; cursor:pointer; display:flex; gap:6px; align-items:center; }
+  .toggle input { accent-color:var(--acc); width:16px; height:16px; }
+  .opt { min-height:64px; align-items:center; }
+  .opt > div:first-child { font-weight:600; }
+  .opt small { font-weight:400; }
+  .pill { display:inline-block; font-size:11px; padding:2px 8px; border-radius:99px; font-family:"Segoe UI",system-ui,sans-serif; font-weight:600; margin-top:4px; }
+  .pill.live { background:rgba(34,245,160,.12); color:var(--ok); }
+  .pill.est { background:rgba(255,255,255,.06); color:var(--muted); }
+  .pill.bad { background:rgba(255,77,109,.12); color:var(--bad); }
+  .compat { margin-bottom:10px; }
+  .summary .row { cursor:pointer; align-items:flex-start; }
+  .summary .row span:last-child { text-align:right; }
+  .summary .row b { display:block; color:var(--acc); font-family:"JetBrains Mono",Consolas,monospace; font-size:12px; }
+  .summary .row.empty span:last-child { color:var(--muted); font-style:italic; }
+  .summary .row:hover span:first-child { color:var(--acc); }
+  .srcs span { margin-right:2px; }
+  .srcs a.real { border-color:rgba(34,245,160,.4); color:var(--ok); }
+  .optwrap .srcs { padding-left:4px; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, .opt:focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
+  @media (max-width:700px){ .stephead{flex-direction:column;} .stephead h2{font-size:17px;} .optwrap .srcs{display:flex;} .optwrap:not(:has(.opt.sel)) .srcs{display:none;} }
 </style>
 </head>
 <body>
@@ -137,7 +165,9 @@
     <div class="wizard">
       <div class="steps" id="steps"></div>
       <div>
-        <h2 id="stepTitle"></h2>
+        <div class="progress"><div id="bar"></div></div>
+        <div class="stephead"><div><h2 id="stepTitle"></h2><p id="stepHint" class="hint"></p></div>
+          <label class="toggle"><input type="checkbox" id="onlyOk"> Yalnızca uyumlular</label></div>
         <div class="options" id="options"></div>
         <div class="navbtns" style="position:sticky;bottom:0;background:var(--bg);padding:10px 0">
           <button class="btn ghost" id="prev">← Geri</button>
@@ -145,7 +175,7 @@
         </div>
       </div>
       <aside class="summary">
-        <h3 style="margin-top:0">Sistem Özeti</h3>
+        <h3 style="margin-top:0">Sistem Özeti</h3><div id="compat" class="compat"></div>
         <div id="sumRows"></div>
         <div class="watt" id="watt"></div>
         <div class="total"><span>Toplam</span><span id="total">0 ₺</span></div>
@@ -164,7 +194,7 @@
       <select id="sysSelect"><option value="pc">🖥️ Toplanan PC</option></select></label></div>
     <div id="gamesTable"></div>
   </section>
-  <p class="note">Fiyatlar temsilidir; her ürünün yanındaki mağaza bağlantılarından güncel fiyatı kontrol edin. Yeni ürünler updates.json dosyasına eklenir ve "Güncellemeleri Kontrol Et" ile uygulamaya alınır.</p>
+  <p class="note"><span class="pill live">● Akakçe</span> işaretli fiyatlar Akakçe'de bulunan en ucuz satıcı fiyatıdır; <span class="pill est">Tahmini</span> işaretliler yaklaşık değerdir. Her ürünün yanındaki mağaza bağlantılarından güncel fiyatı kontrol edin. Yeni ürünler updates.json dosyasına eklenir ve "Güncellemeleri Kontrol Et" ile uygulamaya alınır.</p>
 </main>
 <script src="data.js"></script>
 <script>
@@ -217,11 +247,15 @@ function incompatible(key, p) {
 }
 
 function bestPrice(p) { return p.sources?.length ? Math.min(...p.sources.map(s => s.price)) : (p.price ?? p.Fiyat); }
-function priceSrc(p) { if (!p.sources?.length) return "Temsili fiyat"; const b = p.sources.reduce((a, c) => c.price < a.price ? c : a); return b.store; }
+function priceSrc(p) {
+  if (!p.sources?.length) return '<span class="pill est">Tahmini</span>';
+  const b = p.sources.reduce((a, c) => c.price < a.price ? c : a);
+  return `<span class="pill live">● ${b.store.split(" (")[0]}${b.date ? " · " + b.date : ""}</span>`;
+}
 function srcLinks(p) {
-  const real = (p.sources || []).map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.store}: ${fmt(s.price)}</a>`);
+  const real = (p.sources || []).map(s => `<a class="real" href="${s.url}" target="_blank" rel="noopener">${s.store}: ${fmt(s.price)}${s.date ? " (" + s.date + ")" : ""}</a>`);
   const search = STORES.filter(st => !(p.sources || []).some(s => s.store === st.store)).map(st => `<a href="${st.url(p.name)}" target="_blank" rel="noopener">${st.store}</a>`);
-  return `<div class="srcs">💲 ${real.join("")}${search.join("")}</div>`;
+  return `<div class="srcs"><span>Fiyatı kontrol et:</span>${real.join("")}${search.join("")}</div>`;
 }
 function detail(key, p) {
   const f = { cpu: () => `${p.socket} · ${p.tdp}W · Perf ${PERF[p.id]}`, motherboard: () => `${p.socket} · ${p.ram} · ${p.form}`, ram: () => p.ram,
@@ -230,14 +264,33 @@ function detail(key, p) {
   return f[key]();
 }
 
+const HINTS = {
+  cpu: "Bilgisayarın beyni. Oyun için 6+ çekirdek yeterli; X3D modeller oyunda en hızlısı.",
+  motherboard: "İşlemcinizin soketine uygun anakartlar gösteriliyor.",
+  ram: "Oyun için 32 GB önerilir. Anakartın desteklediği tür (DDR4/DDR5) seçilebilir.",
+  gpu: "Oyun performansını en çok etkileyen parça. Bütçenin en büyük payını buraya ayırın.",
+  storage: "NVMe SSD hızlı açılış ve yükleme sağlar. Oyunlar için 1 TB ve üzeri önerilir.",
+  cooler: "İşlemcinin ısısını karşılayabilen ve kasaya sığan soğutucular uygundur.",
+  case: "Anakart boyutunu, ekran kartı uzunluğunu ve soğutucu yüksekliğini karşılamalı.",
+  psu: "Sistemin tahmini tüketiminin üzerinde, kaliteli (80+ Gold) bir güç kaynağı seçin.",
+};
 function render() {
   localStorage.setItem("build", JSON.stringify(sel));
   const s = STEPS[step];
   document.getElementById("steps").innerHTML = STEPS.map((x, i) =>
     `<div class="${i === step ? "cur" : ""} ${sel[x.key] ? "done" : ""}" data-i="${i}">${i + 1}. ${x.label}</div>`).join("");
-  document.getElementById("stepTitle").textContent = s.label + " Seçin";
+  document.getElementById("stepTitle").textContent = `${step + 1}/${STEPS.length} · ${s.label} Seçin`;
+  document.getElementById("stepHint").textContent = HINTS[s.key];
+  const doneCount = STEPS.filter(x => sel[x.key]).length;
+  document.getElementById("bar").style.width = (doneCount / STEPS.length * 100) + "%";
+  const issues = STEPS.filter(x => sel[x.key] && incompatible(x.key, get(x.key))).map(x => x.label);
+  document.getElementById("compat").innerHTML = !doneCount ? '<span class="pill est">Parça seçilmedi</span>'
+    : issues.length ? `<span class="pill bad">⚠ Uyumsuz: ${issues.join(", ")}</span>`
+    : `<span class="pill live">✓ ${doneCount}/${STEPS.length} parça · tümü uyumlu</span>`;
+  const onlyOk = document.getElementById("onlyOk").checked;
   document.getElementById("options").innerHTML = PARTS[s.key].map(p => {
     const why = incompatible(s.key, p);
+    if (why && onlyOk) return "";
     return `<div class="optwrap"><div class="opt ${sel[s.key] === p.id ? "sel" : ""} ${why ? "dis" : ""}" data-id="${p.id}" ${why ? 'data-dis="1"' : ""}>
       <div>${p.name}${p.isNew ? '<span class="badge">YENİ</span>' : ""}<small>${detail(s.key, p)}${why ? ` <span class="why">⚠ ${why}</span>` : ""}</small></div>
       <div class="price">${fmt(bestPrice(p))}<small class="src">${priceSrc(p)}</small></div></div>${srcLinks(p)}</div>`;
@@ -245,7 +298,7 @@ function render() {
   let total = 0;
   document.getElementById("sumRows").innerHTML = STEPS.map(x => {
     const p = get(x.key); if (p) total += bestPrice(p);
-    return `<div class="row"><span>${x.label}</span><span>${p ? p.name : "—"}</span></div>`;
+    return `<div class="row ${p ? "" : "empty"}" data-goto="${STEPS.indexOf(x)}"><span>${x.label}</span><span>${p ? `${p.name}<b>${fmt(bestPrice(p))}</b>` : "Seçilmedi"}</span></div>`;
   }).join("");
   document.getElementById("total").textContent = fmt(total);
   document.getElementById("watt").textContent = `Tahmini güç ihtiyacı: ${estWatt()}W`;
@@ -268,6 +321,8 @@ document.getElementById("next").onclick = () => {
   const missing = STEPS.filter(x => !sel[x.key]).map(x => x.label);
   alert(missing.length ? "Eksik parçalar: " + missing.join(", ") : "Sisteminiz hazır! Toplam: " + document.getElementById("total").textContent);
 };
+document.getElementById("onlyOk").onchange = render;
+document.getElementById("sumRows").onclick = e => { const r = e.target.closest("[data-goto]"); if (r) { step = +r.dataset.goto; render(); window.scrollTo({ top: 0, behavior: "smooth" }); } };
 document.getElementById("reset").onclick = () => { for (const k in sel) delete sel[k]; step = 0; render(); };
 
 function ramGB() { const r = get("ram"); return r ? parseInt(r.name.match(/(\d+)GB/)[1]) : 0; }
