@@ -116,3 +116,13 @@ const CONSOLE_GAMES = {
   "Valorant":              { "PlayStation 5 Pro": "4K 120fps", "PlayStation 5 Slim": "4K 120fps", "Xbox Series X": "4K 120fps", "Xbox Series S": "1080p 120fps", "Nintendo Switch 2": null, "Steam Deck OLED": null },
   "Battlefield 6":         { "PlayStation 5 Pro": "4K (PSSR) 60fps", "PlayStation 5 Slim": "1440p 60fps", "Xbox Series X": "1440p 60fps", "Xbox Series S": "1080p 30-60fps", "Nintendo Switch 2": null, "Steam Deck OLED": null },
 };
+
+// Fiyat kaynakları: ürün adıyla arama bağlantısı üretilir.
+// Bir ürüne sources: [{ store: "Hepsiburada", price: 12345, url: "..." }] eklenirse gerçek mağaza fiyatı gösterilir.
+const STORES = [
+  { store: "Akakçe", url: q => "https://www.akakce.com/arama/?q=" + encodeURIComponent(q) },
+  { store: "Cimri", url: q => "https://www.cimri.com/arama?q=" + encodeURIComponent(q) },
+  { store: "Hepsiburada", url: q => "https://www.hepsiburada.com/ara?q=" + encodeURIComponent(q) },
+  { store: "Amazon TR", url: q => "https://www.amazon.com.tr/s?k=" + encodeURIComponent(q) },
+  { store: "Trendyol", url: q => "https://www.trendyol.com/sr?q=" + encodeURIComponent(q) },
+];

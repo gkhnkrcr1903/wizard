@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "date": "2026-11-30",
+  "parts": {
+    "cpu": [
+      { "id": "r7-9800x3d", "name": "AMD Ryzen 7 9800X3D", "socket": "AM5", "tdp": 120, "price": 19500 }
+    ],
+    "gpu": [
+      { "id": "rtx5070ti", "name": "NVIDIA RTX 5070 Ti 16GB", "tdp": 300, "length": 320, "price": 33000 }
+    ]
+  },
+  "perf": { "r7-9800x3d": 95, "rtx5070ti": 78 },
+  "tablets": [
+    { "name": "Apple iPad mini (A17 Pro)", "Ekran": "8.3\" LCD 60Hz", "İşlemci": "A17 Pro", "RAM": "8 GB", "Depolama": "128 GB", "Pil": "~10 saat", "Kalem": "Pencil Pro", "Ağırlık": "293 g", "Fiyat": 25000 }
+  ],
+  "consoles": [
+    { "name": "ROG Xbox Ally X", "Çözünürlük": "1080p el", "GPU": "Ryzen Z2 Extreme", "Depolama": "1 TB SSD", "Disk Sürücü": "Yok", "Taşınabilir": "Evet", "Abonelik": "Game Pass", "Fiyat": 35000 }
+  ],
+  "games": [],
+  "consoleGames": {
+    "Cyberpunk 2077": { "ROG Xbox Ally X": "1080p 40-60fps" },
+    "GTA V Enhanced": { "ROG Xbox Ally X": "1080p 60fps" },
+    "Black Myth: Wukong": { "ROG Xbox Ally X": "900p 30-40fps" },
+    "Counter-Strike 2": { "ROG Xbox Ally X": "1080p 100fps+" },
+    "Elden Ring": { "ROG Xbox Ally X": "1080p 50-60fps" },
+    "Microsoft Flight Simulator 2024": { "ROG Xbox Ally X": "1080p 30fps" },
+    "Valorant": { "ROG Xbox Ally X": "1080p 120fps" },
+    "Battlefield 6": { "ROG Xbox Ally X": "1080p 50-60fps" }
+  }
+}
