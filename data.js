@@ -255,6 +255,73 @@ const ACCESSORIES = [
   { name: "8BitDo Ultimate 2", grp: "Çoklu platform", Tür: "Kumanda", Platform: "Switch, PC, Steam Deck", "Oyun Tipi": "Platform, Retro, Aksiyon", uses: ["Platform/Aile", "Aksiyon/Macera"], "Öne Çıkan": "Hall-effect çubuk (drift yok), şarj standı", Fiyat: 2500 },
 ];
 
+// ===== Genişletilmiş PC parçaları (fiyatlar tahmini) =====
+PARTS.cpu.push(
+  { id: "r5-9600x", name: "AMD Ryzen 5 9600X", socket: "AM5", tdp: 65, price: 8500 },
+  { id: "r7-9700x", name: "AMD Ryzen 7 9700X", socket: "AM5", tdp: 65, price: 12500 },
+  { id: "r7-5700x3d", name: "AMD Ryzen 7 5700X3D", socket: "AM4", tdp: 105, price: 8000 },
+  { id: "i5-14600k", name: "Intel Core i5-14600K", socket: "LGA1700", tdp: 125, price: 9500 },
+  { id: "i9-14900k", name: "Intel Core i9-14900K", socket: "LGA1700", tdp: 125, price: 21000 },
+  { id: "u5-245k", name: "Intel Core Ultra 5 245K", socket: "LGA1851", tdp: 125, price: 10000 },
+);
+PARTS.motherboard.push(
+  { id: "a620m", name: "ASRock A620M-HDV/M.2", socket: "AM5", ram: "DDR5", form: "mATX", price: 3500 },
+  { id: "b850", name: "MSI MAG B850 Tomahawk WiFi", socket: "AM5", ram: "DDR5", form: "ATX", price: 10000 },
+  { id: "x570", name: "MSI MAG X570S Tomahawk", socket: "AM4", ram: "DDR4", form: "ATX", price: 6500 },
+  { id: "b550m", name: "Gigabyte B550M Aorus Elite", socket: "AM4", ram: "DDR4", form: "mATX", price: 3800 },
+  { id: "b760d5", name: "Gigabyte B760 Gaming X DDR5", socket: "LGA1700", ram: "DDR5", form: "ATX", price: 5500 },
+  { id: "b860m", name: "ASUS TUF B860M-Plus WiFi", socket: "LGA1851", ram: "DDR5", form: "mATX", price: 7500 },
+);
+PARTS.ram.push(
+  { id: "d4-64", name: "Corsair Vengeance LPX 64GB (2x32) DDR4 3200", ram: "DDR4", price: 5000 },
+  { id: "d5-16", name: "Kingston Fury Beast 16GB (2x8) DDR5 5600", ram: "DDR5", price: 2400 },
+  { id: "d5-32-6400", name: "G.Skill Trident Z5 RGB 32GB (2x16) DDR5 6400", ram: "DDR5", price: 5200 },
+  { id: "d5-96", name: "Corsair Vengeance 96GB (2x48) DDR5 6000", ram: "DDR5", price: 13000 },
+);
+PARTS.gpu.push(
+  { id: "arc-b580", name: "Intel Arc B580 12GB", tdp: 190, length: 272, price: 11500 },
+  { id: "rx7600", name: "AMD RX 7600 8GB", tdp: 165, length: 204, price: 10000 },
+  { id: "rtx4060", name: "NVIDIA RTX 4060 8GB", tdp: 115, length: 240, price: 11000 },
+  { id: "rtx5060ti16", name: "NVIDIA RTX 5060 Ti 16GB", tdp: 180, length: 250, price: 19000 },
+  { id: "rx9070", name: "AMD RX 9070 16GB", tdp: 220, length: 300, price: 25000 },
+);
+PARTS.storage.push(
+  { id: "ssd05", name: "Kingston NV3 500GB NVMe", price: 1800 },
+  { id: "ssd1b", name: "Crucial P3 Plus 1TB NVMe", price: 2600 },
+  { id: "ssd2b", name: "Kingston KC3000 2TB NVMe", price: 5500 },
+  { id: "hdd4", name: "Seagate BarraCuda 4TB HDD (arşiv)", price: 3500 },
+);
+PARTS.cooler.push(
+  { id: "pure-rock", name: "be quiet! Pure Rock 2", sockets: ["AM4", "AM5", "LGA1700", "LGA1851"], maxTdp: 150, height: 155, price: 1600 },
+  { id: "peerless", name: "Thermalright Peerless Assassin 120 SE", sockets: ["AM4", "AM5", "LGA1700", "LGA1851"], maxTdp: 245, height: 155, price: 1800 },
+  { id: "aio280", name: "Arctic Liquid Freezer III 280", sockets: ["AM4", "AM5", "LGA1700", "LGA1851"], maxTdp: 280, height: 0, price: 4200 },
+  { id: "lowprofile", name: "Noctua NH-L9a (low profile)", sockets: ["AM4", "AM5"], maxTdp: 65, height: 37, price: 2200 },
+);
+PARTS.case.push(
+  { id: "4000d", name: "Corsair 4000D Airflow (ATX)", forms: ["ATX", "mATX", "ITX"], maxGpu: 360, maxCooler: 170, price: 4000 },
+  { id: "north", name: "Fractal Design North (ATX)", forms: ["ATX", "mATX", "ITX"], maxGpu: 355, maxCooler: 170, price: 6000 },
+  { id: "air903", name: "Montech AIR 903 MAX (ATX)", forms: ["ATX", "mATX", "ITX"], maxGpu: 400, maxCooler: 180, price: 3200 },
+  { id: "budget", name: "Cougar MX330-G Air (ATX)", forms: ["ATX", "mATX", "ITX"], maxGpu: 350, maxCooler: 160, price: 1500 },
+  { id: "jonsbo", name: "Jonsbo D31 Mesh (mATX)", forms: ["mATX", "ITX"], maxGpu: 400, maxCooler: 168, price: 2800 },
+);
+PARTS.psu.push(
+  { id: "650", name: "MSI MAG A650BN 650W Bronze", watt: 650, price: 2300 },
+  { id: "750b", name: "Thermaltake Toughpower GF A3 750W Gold", watt: 750, price: 3300 },
+  { id: "1000g", name: "Corsair RM1000x 1000W Gold", watt: 1000, price: 6500 },
+);
+Object.assign(PERF, { "r5-9600x": 68, "r7-9700x": 74, "r7-5700x3d": 66, "i5-14600k": 72, "i9-14900k": 88, "u5-245k": 74,
+  "arc-b580": 44, "rx7600": 38, "rtx4060": 40, "rtx5060ti16": 55, "rx9070": 72 });
+
+// ===== Hazır sistem önerileri (3 seviye) =====
+const PRESETS = [
+  { id: "giris", name: "Giriş Seviyesi", icon: "🥉", target: "1080p · Yüksek ayar · 60-144 FPS", desc: "Esports oyunları ve popüler oyunlar için uygun fiyatlı başlangıç.",
+    build: { cpu: "r5-5600", motherboard: "b550m", ram: "d4-32", gpu: "rtx5060", storage: "ssd1b", cooler: "pure-rock", case: "budget", psu: "650", monitor: "m24-1080", os: "win11-home" } },
+  { id: "orta", name: "Orta Seviye", icon: "🥈", target: "1440p · Yüksek/Ultra · 100+ FPS", desc: "Fiyat/performans dengesi en iyi sistem. Yeni oyunları rahat çalıştırır.",
+    build: { cpu: "r5-7600", motherboard: "b650", ram: "d5-32", gpu: "rx9070xt", storage: "ssd2", cooler: "peerless", case: "4000d", psu: "750", monitor: "m27-1440", os: "win11-home" } },
+  { id: "ust", name: "Üst Seviye", icon: "🥇", target: "4K · Ultra · Ray tracing", desc: "Her oyunu en yüksek ayarda çalıştıran, yayın ve içerik üretimine hazır sistem.",
+    build: { cpu: "r7-7800x3d", motherboard: "x870e", ram: "d5-32-6400", gpu: "rtx5080", storage: "ssd4", cooler: "aio360", case: "o11", psu: "1000g", monitor: "m32-4k", os: "win11-pro" } },
+];
+
 // ===== Bulunan güncel fiyatlar (Akakçe en ucuz satıcı, 30.11.2026 itibarıyla yapılan arama) =====
 // date boş ise sayfa tarihi belirsizdi. Fiyatlar günlük değişir; bağlantıdan kontrol edin.
 const PRICE_SNAPSHOTS = {

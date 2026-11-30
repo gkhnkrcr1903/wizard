@@ -180,6 +180,24 @@
   .subtabs { display:flex; gap:8px; margin-bottom:16px; }
   .subtabs .sub { padding:8px 16px; }
   .subtabs .sub.on { background:linear-gradient(90deg,var(--acc),var(--acc2)); color:#05070f; border-color:transparent; box-shadow:var(--glow); }
+  .presets-head h2 { margin:0 0 4px; font-size:20px; }
+  .presets-head p { margin:0 0 14px; color:var(--muted); font-size:14px; }
+  .presets { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .preset { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; display:flex; flex-direction:column; gap:8px; position:relative; overflow:hidden; backdrop-filter:blur(10px); transition:.2s; }
+  .preset:hover { transform:translateY(-2px); box-shadow:var(--glow); border-color:var(--acc); }
+  .preset::before { content:""; position:absolute; inset:0 0 auto 0; height:3px; }
+  .preset.giris::before { background:linear-gradient(90deg,#cd7f32,#f0b84a); }
+  .preset.orta::before { background:linear-gradient(90deg,#c0c7d6,#00d4ff); }
+  .preset.ust::before { background:linear-gradient(90deg,#ffd700,#8b5cf6); }
+  .ptop { display:flex; gap:12px; align-items:center; }
+  .picon { font-size:28px; }
+  .preset h3 { margin:0; font-size:18px; }
+  .preset small { color:var(--acc); font-size:12.5px; }
+  .preset p { margin:0; color:var(--muted); font-size:13.5px; }
+  .preset ul { margin:4px 0; padding-left:18px; font-size:13px; line-height:1.7; }
+  .pfoot { margin-top:auto; display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:8px; border-top:1px dashed var(--line); }
+  .pfoot b { font-family:"JetBrains Mono",Consolas,monospace; color:var(--ok); font-size:18px; }
+  @media (max-width:900px){ .presets{grid-template-columns:1fr;} }
 </style>
 </head>
 <body>
@@ -197,6 +215,9 @@
 <div class="toast" id="toast"></div>
 <main>
   <section id="pc" class="tab active">
+    <div class="presets-head"><h2>⚡ Hazır Oyuncu Sistemleri</h2><p>Bir seviye seçip tek tıkla yükleyin, sonra dilediğiniz parçayı sihirbazda değiştirin.</p></div>
+    <div class="presets" id="presets"></div>
+    <div class="presets-head" style="margin-top:22px"><h2>🛠️ Kendin Topla</h2></div>
     <div class="wizard">
       <div class="steps" id="steps"></div>
       <div>
@@ -316,6 +337,23 @@ const HINTS = {
   psu: "Sistemin tahmini tüketiminin üzerinde, kaliteli (80+ Gold) bir güç kaynağı seçin.",
   monitor: "Ekran kartınızın gücüne uygun çözünürlük seçin: orta seviye kartlar için 1440p, üst seviye için 4K.",
   os: "Oyunlar için en geniş uyumluluk Windows 11'dedir. Linux ücretsizdir ama Valorant gibi bazı oyunlar çalışmaz.",
+};
+function renderPresets() {
+  document.getElementById("presets").innerHTML = PRESETS.map(pr => {
+    const parts = STEPS.map(x => PARTS[x.key].find(p => p.id === pr.build[x.key])).filter(Boolean);
+    const total = parts.reduce((a, p) => a + bestPrice(p), 0);
+    const gpu = PARTS.gpu.find(g => g.id === pr.build.gpu), cpu = PARTS.cpu.find(c => c.id === pr.build.cpu);
+    return `<div class="preset ${pr.id}"><div class="ptop"><span class="picon">${pr.icon}</span><div><h3>${pr.name}</h3><small>${pr.target}</small></div></div>
+      <p>${pr.desc}</p><ul><li>${cpu.name}</li><li>${gpu.name}</li><li>${PARTS.ram.find(r => r.id === pr.build.ram).name.match(/\d+GB.*/)[0]} RAM</li><li>${PARTS.monitor.find(m => m.id === pr.build.monitor).name.split(" ").slice(-3).join(" ")} monitör</li></ul>
+      <div class="pfoot"><b>${fmt(total)}</b><button class="btn" data-preset="${pr.id}">Bu sistemi yükle</button></div></div>`;
+  }).join("");
+}
+document.getElementById("presets").onclick = e => {
+  const b = e.target.closest("[data-preset]"); if (!b) return;
+  const pr = PRESETS.find(x => x.id === b.dataset.preset);
+  for (const k in sel) delete sel[k]; Object.assign(sel, pr.build); step = STEPS.length - 1; render();
+  toast(`✓ ${pr.name} yüklendi. Parçaları sihirbazdan değiştirebilirsiniz.`);
+  document.querySelector(".wizard").scrollIntoView({ behavior: "smooth" });
 };
 function render() {
   localStorage.setItem("build", JSON.stringify(sel));
@@ -475,7 +513,7 @@ document.getElementById("updBtn").onclick = async e => {
     const r = await fetch("updates.json?t=" + Date.now()); if (!r.ok) throw 0;
     const u = await r.json(), old = JSON.parse(localStorage.getItem("updates") || "null");
     if (old && old.version >= u.version) toast("✓ Veriler zaten güncel (" + u.date + ")");
-    else { const n = applyUpdates(u); localStorage.setItem("updates", JSON.stringify(u)); initLists(); render(); toast(`✓ Güncellendi: ${n} yeni ürün eklendi`); }
+    else { const n = applyUpdates(u); localStorage.setItem("updates", JSON.stringify(u)); initLists(); renderPresets(); render(); toast(`✓ Güncellendi: ${n} yeni ürün eklendi`); }
   } catch { toast("⚠ Güncelleme alınamadı. Bağlantıyı kontrol edin."); }
   b.classList.remove("loading"); b.textContent = "⟳ Güncellemeleri Kontrol Et"; showUpdInfo();
 };
@@ -483,6 +521,7 @@ const cachedUpd = JSON.parse(localStorage.getItem("updates") || "null");
 if (cachedUpd) applyUpdates(cachedUpd);
 showUpdInfo();
 initLists();
+renderPresets();
 
 document.querySelector(".subtabs").onclick = e => { const b = e.target.closest(".sub"); if (!b) return;
   document.querySelectorAll(".sub").forEach(x => x.classList.toggle("on", x === b));
