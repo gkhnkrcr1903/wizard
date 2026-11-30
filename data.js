@@ -417,6 +417,57 @@ const TVS = [
   TV({ name: "LG OLED83C5 (OLED evo)", Segment: "Üst", Boyut: "83\" (210 cm)", Panel: "OLED evo", Çözünürlük: "4K UHD", Yenileme: "144 Hz", HDR: "Dolby Vision, HDR10, HLG", "HDMI 2.1": "4 port (4K 144 Hz)", "Oyun Özellikleri": "VRR, G-Sync, FreeSync Premium, ALLM", "İşletim Sistemi": "webOS", Ses: "40 W 2.2, Dolby Atmos", Fiyat: 280000 }),
 ];
 
+// ===== Ek televizyonlar (fiyatlar tahmini) =====
+TVS.push(
+  TV({ name: "Philips 55PUS8009 Ambilight", Segment: "Bütçe", Boyut: "55\" (139 cm)", Panel: "LED", Çözünürlük: "4K UHD", Yenileme: "60 Hz", HDR: "Dolby Vision, HDR10+, HLG", "HDMI 2.1": "eARC", "Oyun Özellikleri": "ALLM, Game Bar", "İşletim Sistemi": "Titan OS", Ses: "20 W, Dolby Atmos", Fiyat: 28000 }),
+  TV({ name: "Samsung Crystal UHD 65DU8000", Segment: "Bütçe", Boyut: "65\" (163 cm)", Panel: "LED", Çözünürlük: "4K UHD", Yenileme: "50/60 Hz", HDR: "HDR10+, HLG", "HDMI 2.1": "eARC", "Oyun Özellikleri": "ALLM, Auto Game Mode", "İşletim Sistemi": "Tizen", Ses: "20 W, OTS Lite", Fiyat: 45000 }),
+  TV({ name: "LG 65UT91 4K UHD", Segment: "Bütçe", Boyut: "65\" (164 cm)", Panel: "LED", Çözünürlük: "4K UHD", Yenileme: "60 Hz", HDR: "HDR10, HLG", "HDMI 2.1": "eARC", "Oyun Özellikleri": "ALLM, HGiG", "İşletim Sistemi": "webOS", Ses: "20 W", Fiyat: 42000 }),
+  TV({ name: "TCL 75P755 4K Google TV", Segment: "Bütçe", Boyut: "75\" (189 cm)", Panel: "LED", Çözünürlük: "4K UHD", Yenileme: "60 Hz (DLG 120 Hz)", HDR: "Dolby Vision, HDR10+, HLG", "HDMI 2.1": "eARC", "Oyun Özellikleri": "ALLM, Game Master", "İşletim Sistemi": "Google TV", Ses: "20 W, Dolby Atmos", Fiyat: 45000 }),
+  TV({ name: "Xiaomi TV A Pro 75\" (2025)", Segment: "Bütçe", Boyut: "75\" (190 cm)", Panel: "QLED (LED arka aydınlatma)", Çözünürlük: "4K UHD", Yenileme: "60 Hz", HDR: "HDR10, HLG", "HDMI 2.1": "Yok", "Oyun Özellikleri": "ALLM", "İşletim Sistemi": "Google TV", Ses: "2x15 W, Dolby Audio", Fiyat: 50000 }),
+  TV({ name: "LG OLED55B4", Segment: "Orta", Boyut: "55\" (139 cm)", Panel: "OLED", Çözünürlük: "4K UHD", Yenileme: "120 Hz", HDR: "Dolby Vision, HDR10, HLG", "HDMI 2.1": "2 port (4K 120 Hz)", "Oyun Özellikleri": "VRR, G-Sync, FreeSync, ALLM", "İşletim Sistemi": "webOS", Ses: "20 W 2.0, Dolby Atmos", Fiyat: 60000 }),
+  TV({ name: "Samsung 65Q80D QLED", Segment: "Orta", Boyut: "65\" (163 cm)", Panel: "QLED (Full Array)", Çözünürlük: "4K UHD", Yenileme: "120 Hz", HDR: "HDR10+, HLG", "HDMI 2.1": "4 port (4K 120 Hz)", "Oyun Özellikleri": "VRR, FreeSync Premium Pro, ALLM", "İşletim Sistemi": "Tizen", Ses: "40 W 2.2, Dolby Atmos, OTS", Fiyat: 70000 }),
+  TV({ name: "Sony Bravia 7 65\"", Segment: "Orta", Boyut: "65\" (164 cm)", Panel: "Mini-LED (QLED)", Çözünürlük: "4K UHD", Yenileme: "120 Hz", HDR: "Dolby Vision, HDR10, HLG", "HDMI 2.1": "2 port (4K 120 Hz)", "Oyun Özellikleri": "VRR, ALLM, PS5 Auto HDR Tone Mapping", "İşletim Sistemi": "Google TV", Ses: "X-Balanced Speaker, Dolby Atmos", Fiyat: 95000 }),
+  TV({ name: "Philips 65OLED759 Ambilight", Segment: "Orta", Boyut: "65\" (164 cm)", Panel: "OLED", Çözünürlük: "4K UHD", Yenileme: "120 Hz", HDR: "Dolby Vision, HDR10+, HLG", "HDMI 2.1": "2 port (4K 120 Hz)", "Oyun Özellikleri": "VRR, FreeSync Premium, G-Sync, ALLM", "İşletim Sistemi": "Titan OS", Ses: "20 W, Dolby Atmos", Fiyat: 80000 }),
+  TV({ name: "Hisense 75U8N Mini-LED", Segment: "Orta", Boyut: "75\" (189 cm)", Panel: "Mini-LED (Full Array)", Çözünürlük: "4K UHD", Yenileme: "144 Hz", HDR: "Dolby Vision IQ, HDR10+", "HDMI 2.1": "2 port (4K 144 Hz)", "Oyun Özellikleri": "VRR, FreeSync Premium Pro, ALLM", "İşletim Sistemi": "VIDAA", Ses: "2.1.2 kanal 50 W, Dolby Atmos", Fiyat: 95000 }),
+  TV({ name: "LG OLED65G5 (OLED evo)", Segment: "Üst", Boyut: "65\" (164 cm)", Panel: "OLED evo (MLA+ / Tandem)", Çözünürlük: "4K UHD", Yenileme: "165 Hz", HDR: "Dolby Vision, HDR10, HLG", "HDMI 2.1": "4 port (4K 165 Hz)", "Oyun Özellikleri": "VRR, G-Sync, FreeSync Premium, ALLM", "İşletim Sistemi": "webOS", Ses: "60 W 4.2, Dolby Atmos", Fiyat: 170000 }),
+  TV({ name: "Samsung 65S95D OLED (Mat ekran)", Segment: "Üst", Boyut: "65\" (163 cm)", Panel: "QD-OLED (yansımasız mat)", Çözünürlük: "4K UHD", Yenileme: "144 Hz", HDR: "HDR10+, HLG (Dolby Vision yok)", "HDMI 2.1": "4 port (4K 144 Hz)", "Oyun Özellikleri": "VRR, FreeSync Premium Pro, ALLM", "İşletim Sistemi": "Tizen", Ses: "70 W 3.2.2, Dolby Atmos, OTS+", Fiyat: 165000 }),
+  TV({ name: "Sony Bravia 9 75\"", Segment: "Üst", Boyut: "75\" (189 cm)", Panel: "Mini-LED (QLED)", Çözünürlük: "4K UHD", Yenileme: "120 Hz", HDR: "Dolby Vision, HDR10, HLG", "HDMI 2.1": "2 port (4K 120 Hz)", "Oyun Özellikleri": "VRR, ALLM, PS5 Auto HDR Tone Mapping", "İşletim Sistemi": "Google TV", Ses: "Acoustic Multi-Audio+, Dolby Atmos", Fiyat: 210000 }),
+);
+
+// Her TV için kısa değerlendirme: [artıları, eksileri, kimin için]
+const TV_NOTES = {
+  "Xiaomi TV A Pro 55\" (2025)": ["Çok uygun fiyat, QLED renkler, Google TV", "60 Hz, HDMI 2.1 yok, sınırlı parlaklık", "Bütçesi kısıtlı, dizi/YouTube izleyen"],
+  "Samsung Crystal UHD 55DU7000": ["Güvenilir marka, akıcı Tizen arayüzü", "Kenar aydınlatma, 60 Hz, Dolby Vision yok", "Günlük TV kullanımı"],
+  "LG 55UT80 4K UHD": ["webOS, sihirli kumanda, uzun yazılım desteği", "Kontrast düşük, 60 Hz", "Akıllı TV özellikleri önemli olan"],
+  "TCL 55P755 4K Google TV": ["Fiyatına göre Dolby Vision + Atmos", "Temel LED panel, düşük parlaklık", "En ucuz Dolby Vision arayan"],
+  "TCL 65C655 QLED": ["65\" QLED için çok uygun", "Yerel karartma yok, 60 Hz", "Büyük ekran isteyen bütçe kullanıcısı"],
+  "Xiaomi TV A Pro 65\" (2025)": ["Büyük ekran/uygun fiyat", "60 Hz, HDMI 2.1 yok", "Salon için ekonomik büyük ekran"],
+  "Samsung 65Q60D QLED": ["Canlı QLED renkler, Samsung ekosistemi", "Edge LED, 60 Hz", "Orta bütçeli genel kullanım"],
+  "Hisense 65U7N Mini-LED": ["Mini-LED parlaklığı, 144 Hz, fiyat/performans", "VIDAA uygulama seçenekleri sınırlı", "Oyun + aydınlık oda"],
+  "TCL 65C8K QD-Mini LED": ["Çok yüksek parlaklık, 144 Hz, B&O ses", "Geniş açıdan bakışta renk kaybı", "HDR film ve oyun, aydınlık salon"],
+  "TCL 65C7K QD-Mini LED": ["Mini-LED + 144 Hz uygun fiyata", "Yansıma kontrolü orta", "Konsol oyuncusu, spor izleyen"],
+  "LG OLED65C5 (OLED evo)": ["Mükemmel siyahlar, 4x HDMI 2.1, en iyi oyun TV'lerinden", "Çok aydınlık odada OLED parlaklığı sınırlı", "Film + konsol/PC oyuncusu"],
+  "Samsung 65S90D OLED": ["QD-OLED canlı renkler, 144 Hz", "Dolby Vision yok", "Oyun ve film, karanlık/orta ışıklı oda"],
+  "Sony Bravia 8 II 65\"": ["Sınıfının en iyi görüntü işlemesi, doğal renkler", "Sadece 2 HDMI 2.1, 120 Hz", "Film tutkunu, PS5 sahibi"],
+  "Samsung 75QN90D Neo QLED": ["Çok parlak, yansıma kontrolü iyi, 144 Hz", "Dolby Vision yok, pahalı", "Aydınlık salon, spor ve oyun"],
+  "TCL 85C855 QD-Mini LED": ["85\" dev ekran için uygun fiyat, çok parlak", "Büyük boyut yer ister, işleme Sony/LG kadar iyi değil", "Ev sineması, büyük salon"],
+  "LG OLED83C5 (OLED evo)": ["83\" OLED sinema deneyimi", "Çok pahalı", "Bütçe sorunu olmayan ev sineması"],
+  "Philips 55PUS8009 Ambilight": ["Ambilight arka ışık, Dolby Vision", "60 Hz, Titan OS uygulama desteği yeni", "Atmosfer seven, film izleyen"],
+  "Samsung Crystal UHD 65DU8000": ["Büyük ekran, ince tasarım", "60 Hz, temel panel", "Bütçeli 65\" arayan"],
+  "LG 65UT91 4K UHD": ["webOS, büyük ekran", "Düşük kontrast, 60 Hz", "Genel TV/dizi"],
+  "TCL 75P755 4K Google TV": ["75\" için en uygunlardan, Dolby Vision", "Temel panel, düşük parlaklık", "Ucuz dev ekran"],
+  "Xiaomi TV A Pro 75\" (2025)": ["75\" QLED uygun fiyat", "60 Hz, HDMI 2.1 yok", "Salon için ekonomik dev ekran"],
+  "LG OLED55B4": ["En uygun fiyatlı OLED, 120 Hz, G-Sync", "Parlaklık C serisinden düşük, 2 HDMI 2.1", "OLED'e uygun fiyatla geçmek isteyen oyuncu"],
+  "Samsung 65Q80D QLED": ["Full array karartma, 4 HDMI 2.1, 120 Hz", "Dolby Vision yok, OLED kontrastı yok", "Oyun + aydınlık oda, orta bütçe"],
+  "Sony Bravia 7 65\"": ["Sony görüntü işleme, Mini-LED parlaklık", "Fiyatı rakiplerden yüksek, 2 HDMI 2.1", "Film + spor, PS5 sahibi"],
+  "Philips 65OLED759 Ambilight": ["OLED + Ambilight, uygun OLED fiyatı", "Titan OS yeni, parlaklık orta", "Film izleyen, atmosfer seven"],
+  "Hisense 75U8N Mini-LED": ["75\" Mini-LED, 144 Hz, çok parlak", "VIDAA uygulamaları sınırlı", "Büyük ekranda oyun ve spor"],
+  "LG OLED65G5 (OLED evo)": ["En parlak LG OLED, 165 Hz, galeri tasarımı", "Çok pahalı, ayak dahil değil", "En iyiyi isteyen film + oyun tutkunu"],
+  "Samsung 65S95D OLED (Mat ekran)": ["Yansımasız mat ekran, çok parlak QD-OLED", "Dolby Vision yok, pahalı", "Aydınlık odada OLED isteyen"],
+  "Sony Bravia 9 75\"": ["En parlak Sony, mükemmel işleme ve karartma", "Çok pahalı, 2 HDMI 2.1", "Büyük salonda üst seviye sinema"],
+};
+for (const t of TVS) { const n = TV_NOTES[t.name]; if (n) { t["Artıları"] = n[0]; t["Eksileri"] = n[1]; t["Kimin İçin"] = n[2]; } }
+
 // ===== Bulunan güncel fiyatlar (Akakçe en ucuz satıcı, 30.11.2026 itibarıyla yapılan arama) =====
 // date boş ise sayfa tarihi belirsizdi. Fiyatlar günlük değişir; bağlantıdan kontrol edin.
 const PRICE_SNAPSHOTS = {

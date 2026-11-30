@@ -206,6 +206,24 @@
     .preset { flex:0 0 85%; scroll-snap-align:center; }
     .preset ul { display:none; }
   }
+  .advisor { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; margin-bottom:16px; backdrop-filter:blur(10px); }
+  .advisor h3 { margin:0 0 4px; }
+  .aq { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:12px 0; }
+  .aq label { display:flex; flex-direction:column; gap:6px; font-size:13px; color:var(--muted); }
+  .aq select { margin:0; width:100%; padding:8px; }
+  .advice { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .acard { border:1px solid var(--line); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:6px; background:rgba(255,255,255,.02); }
+  .acard:first-child { border-color:var(--ok); box-shadow:0 0 18px rgba(34,245,160,.18); }
+  .arank { font-size:12px; color:var(--acc); font-weight:700; }
+  .acard h4 { margin:0; font-size:16px; }
+  .ameta { font-size:12px; color:var(--muted); }
+  .acard ul { margin:4px 0; padding:0; list-style:none; font-size:13px; line-height:1.6; color:var(--ok); }
+  .aplus, .aminus { margin:0; font-size:12.5px; } .aplus b { color:var(--ok); } .aminus b { color:var(--bad); }
+  .guide { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 16px; margin-bottom:16px; }
+  .guide summary { cursor:pointer; font-weight:600; }
+  .guide ul { font-size:13.5px; line-height:1.7; color:var(--text); padding-left:18px; }
+  .cmp-title { margin:8px 0 10px; }
+  @media (max-width:900px){ .aq{grid-template-columns:1fr 1fr;} .advice{grid-template-columns:1fr;} }
 </style>
 </head>
 <body>
@@ -256,7 +274,31 @@
     <div id="consoleMain"><div class="picker" id="consolePicker"></div><div id="consoleTable"></div></div>
     <div id="accMain" hidden><p class="hint" style="margin-bottom:12px">Platforma ve oynadığınız oyun tipine göre aksesuar seçin: kumanda, kulaklık, direksiyon, VR ve daha fazlası.</p><div class="picker" id="accPicker"></div><div id="accTable"></div></div></section>
   <section id="speaker" class="tab"><div class="sechead"><h2>🔊 Bluetooth Hoparlör Karşılaştırma</h2><p>Nerede kullanacağınızı seçin: o alana uygun hoparlörler otomatik karşılaştırılır. Güç, pil, suya dayanıklılık ve fiyatları yan yana görün.</p></div><div class="picker" id="speakerPicker"></div><div id="speakerTable"></div></section>
-  <section id="tv" class="tab"><div class="sechead"><h2>📺 Televizyon Karşılaştırma</h2><p>55" ve üzeri televizyonlar: bütçe, orta ve üst segment. Panel, yenileme hızı, HDR, oyun özellikleri ve fiyatları yan yana görün. Oyun konsolu için 120/144 Hz ve HDMI 2.1 önemlidir.</p></div><div class="picker" id="tvPicker"></div><div id="tvTable"></div></section>
+  <section id="tv" class="tab"><div class="sechead"><h2>📺 Televizyon Karşılaştırma</h2><p>55" ve üzeri televizyonlar: bütçe, orta ve üst segment. Panel, yenileme hızı, HDR, oyun özellikleri ve fiyatları yan yana görün. Oyun konsolu için 120/144 Hz ve HDMI 2.1 önemlidir.</p></div>
+    <div class="advisor">
+      <h3>🧭 TV Öneri Asistanı</h3>
+      <p class="hint">Birkaç soruyu yanıtlayın, size en uygun 3 televizyonu nedenleriyle önerelim.</p>
+      <div class="aq">
+        <label>Bütçe<select id="tvBudget"><option value="40000">40.000 ₺'ye kadar</option><option value="70000">70.000 ₺'ye kadar</option><option value="120000" selected>120.000 ₺'ye kadar</option><option value="999999">Sınır yok</option></select></label>
+        <label>Ekran boyutu<select id="tvSize"><option value="any">Fark etmez</option><option value="55 inç">55 inç</option><option value="65 inç">65 inç</option><option value="75 inç ve üzeri">75 inç ve üzeri</option></select></label>
+        <label>En çok ne için?<select id="tvUse"><option value="film">Film / dizi</option><option value="oyun">Konsol / PC oyunu</option><option value="spor">Spor / canlı yayın</option><option value="genel">Genel kullanım</option></select></label>
+        <label>Oda ışığı<select id="tvRoom"><option value="orta">Orta</option><option value="aydinlik">Aydınlık (gündüz, büyük pencere)</option><option value="karanlik">Karanlık (akşam, perdeli)</option></select></label>
+      </div>
+      <div id="tvAdvice"></div>
+    </div>
+    <details class="guide"><summary>📘 Televizyon alırken nelere bakmalı? (Rehber)</summary>
+      <ul>
+        <li><b>Panel:</b> <b>OLED/QD-OLED</b> mükemmel siyah ve kontrast sunar, karanlık odada film için en iyisidir. <b>Mini-LED</b> çok parlaktır, aydınlık odada ve HDR'de öne çıkar. <b>QLED</b> canlı renk verir. Standart <b>LED</b> en ekonomik olandır.</li>
+        <li><b>Yenileme hızı:</b> 120/144 Hz; oyun, spor ve hızlı sahnelerde akıcılık sağlar. 60 Hz panellerde PS5/Xbox'ın 120 fps modları kullanılamaz.</li>
+        <li><b>HDMI 2.1:</b> 4K 120 Hz oyun, VRR (takılmasız görüntü) ve ALLM (otomatik oyun modu) için gereklidir. Konsol ve soundbar bağlayacaksanız port sayısına bakın.</li>
+        <li><b>HDR:</b> Dolby Vision, Netflix/Disney+ içeriklerinde avantaj sağlar; Samsung modelleri yalnızca HDR10+ destekler.</li>
+        <li><b>Boyut ve mesafe:</b> 4K için oturma mesafesi yaklaşık ekran boyutu × 1,2'dir. 2,5 m için 75", 2 m için 65", 1,7 m için 55" iyi bir seçimdir.</li>
+        <li><b>İşletim sistemi:</b> Google TV en geniş uygulama desteğine sahiptir; webOS ve Tizen hızlı ve sadedir. VIDAA ve Titan OS'te bazı uygulamalar eksik olabilir.</li>
+        <li><b>Ses:</b> İnce TV'lerin sesi sınırlıdır; film için bir soundbar (Dolby Atmos) ciddi fark yaratır.</li>
+      </ul>
+    </details>
+    <h3 class="cmp-title">Karşılaştırma</h3>
+    <div class="picker" id="tvPicker"></div><div id="tvTable"></div></section>
   <section id="games" class="tab">
     <p style="color:var(--muted)">Toplanan PC'nin ya da seçilen konsolun hangi oyunları çalıştırdığını, oyunların türünü ve fiyatlarını görün. Steam Türkiye fiyatları USD'dir.</p>
     <div class="picker"><label style="cursor:default">Sistem:
@@ -498,6 +540,43 @@ function compare(list, pickerId, tableId, opt = {}) {
   picker.onchange = e => { e.target.checked ? chosen.add(e.target.value) : chosen.delete(e.target.value); draw(); };
   draw();
 }
+// ===== TV öneri asistanı =====
+function tvScore(t, use, room) {
+  const hz = parseInt(t.Yenileme) || 60, oled = /OLED/.test(t.Panel), mini = /Mini/.test(t.Panel), qled = /QLED/.test(t.Panel);
+  const h21 = /port/.test(t["HDMI 2.1"]), dv = /Dolby Vision/.test(t.HDR) && !/yok/.test(t.HDR), vrr = /VRR/.test(t["Oyun Özellikleri"]);
+  const why = []; let sc = 0;
+  const add = (v, txt) => { sc += v; if (v > 0 && txt) why.push(txt); };
+  if (use === "film") { add(oled ? 5 : mini ? 3 : qled ? 1 : 0, oled ? "OLED ile kusursuz siyah ve kontrast" : mini ? "Mini-LED ile güçlü HDR parlaklığı" : ""); add(dv ? 2 : 0, "Dolby Vision desteği (Netflix/Disney+)"); add(/Atmos/.test(t.Ses) ? 1 : 0, "Dolby Atmos ses"); }
+  if (use === "oyun") { add(hz >= 144 ? 4 : hz >= 120 ? 3 : 0, `${hz} Hz yenileme ile akıcı oyun`); add(h21 ? 3 : 0, `HDMI 2.1 (${t["HDMI 2.1"]})`); add(vrr ? 2 : 0, "VRR ile takılmasız görüntü"); add(oled ? 1 : 0, "OLED'in çok düşük tepki süresi"); }
+  if (use === "spor") { add(hz >= 120 ? 3 : 0, `${hz} Hz ile hızlı hareketlerde netlik`); add(mini ? 3 : qled ? 2 : oled ? 1 : 0, mini ? "Mini-LED parlaklığı gündüz maçları için ideal" : qled ? "QLED canlı renkler" : ""); }
+  if (use === "genel") { add(/Google TV|webOS|Tizen/.test(t["İşletim Sistemi"]) ? 2 : 0, `${t["İşletim Sistemi"]} ile geniş uygulama desteği`); add(qled || mini || oled ? 2 : 0, "Canlı ve kaliteli görüntü"); add(hz >= 120 ? 1 : 0, "120 Hz+ akıcılık"); }
+  if (room === "aydinlik") add(mini ? 3 : qled ? 2 : /mat/.test(t.Panel) ? 3 : oled ? -1 : 0, mini ? "Aydınlık odada yüksek parlaklık" : /mat/.test(t.Panel) ? "Mat ekranla yansıma yok" : qled ? "Aydınlık oda için yeterli parlaklık" : "");
+  if (room === "karanlik") add(oled ? 3 : mini ? 1 : 0, oled ? "Karanlık odada OLED siyahları" : "");
+  add(t.Segment === "Üst" ? 2 : t.Segment === "Orta" ? 1 : 0, t.Segment === "Üst" ? "Üst segment görüntü işleme ve yapı kalitesi" : "");
+  return { sc, why };
+}
+function renderTvAdvice() {
+  const budget = +document.getElementById("tvBudget").value, size = document.getElementById("tvSize").value;
+  const use = document.getElementById("tvUse").value, room = document.getElementById("tvRoom").value;
+  const pool = TVS.filter(t => bestPrice(t) <= budget && (size === "any" || (t.uses || []).includes(size)));
+  const box = document.getElementById("tvAdvice");
+  if (!pool.length) { box.innerHTML = '<p class="hint">Bu bütçe ve boyutta model yok. Bütçeyi artırmayı ya da boyutu "Fark etmez" yapmayı deneyin.</p>'; return; }
+  const ranked = pool.map(t => ({ t, ...tvScore(t, use, room) })).sort((a, b) => b.sc - a.sc || bestPrice(a.t) - bestPrice(b.t)).slice(0, 3);
+  const medal = ["🥇 En uygun", "🥈 Alternatif", "🥉 Üçüncü seçenek"];
+  box.innerHTML = `<div class="advice">${ranked.map((r, i) => `<div class="acard"><div class="arank">${medal[i]}</div><h4>${r.t.name}</h4>
+    <div class="ameta">${r.t.Panel} · ${r.t.Yenileme} · ${r.t.Boyut.split(" ")[0]}</div>
+    <ul>${(r.why.length ? r.why : ["Bütçenize ve boyut tercihinize uyuyor"]).map(w => `<li>✓ ${w}</li>`).join("")}</ul>
+    <p class="aplus"><b>Artı:</b> ${r.t["Artıları"] || "-"}</p><p class="aminus"><b>Eksi:</b> ${r.t["Eksileri"] || "-"}</p>
+    <div class="pfoot"><b>${fmt(bestPrice(r.t))}</b><button class="btn ghost" data-cmp="${esc(r.t.name)}">Karşılaştırmaya ekle</button></div></div>`).join("")}</div>`;
+}
+["tvBudget", "tvSize", "tvUse", "tvRoom"].forEach(id => document.getElementById(id).onchange = renderTvAdvice);
+document.getElementById("tvAdvice").onclick = e => {
+  const b = e.target.closest("[data-cmp]"); if (!b) return;
+  const cb = [...document.querySelectorAll("#tvPicker input")].find(i => i.value === b.dataset.cmp);
+  if (cb && !cb.checked) { cb.click(); }
+  cb?.closest("label").style.removeProperty("display");
+  scrollToEl(document.querySelector("#tv .cmp-title")); toast("✓ Karşılaştırmaya eklendi");
+};
 function initLists() {
   const sysSel = document.getElementById("sysSelect"), cur = sysSel.value;
   sysSel.innerHTML = '<option value="pc">🖥️ Toplanan PC</option>' + CONSOLES.map(c => `<option value="${esc(c.name)}">${c.name}</option>`).join("");
@@ -509,6 +588,7 @@ function initLists() {
   compare(SPEAKERS, "speakerPicker", "speakerTable");
   compare(ACCESSORIES, "accPicker", "accTable", { groupKey: "grp", useLabel: "Oyun tipi" });
   compare(TVS, "tvPicker", "tvTable", { groupKey: "Segment", useLabel: "Ekran boyutu" });
+  renderTvAdvice();
 }
 
 // ===== Güncelleme sistemi =====
