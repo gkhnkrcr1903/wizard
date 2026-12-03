@@ -1,6 +1,6 @@
 {
-  "version": 5,
-  "date": "2026-12-01",
+  "version": 6,
+  "date": "2026-12-03",
   "parts": {
     "cpu": [
       {
@@ -238,172 +238,172 @@
   "gamePrices": {
     "Battlefield 6": {
       "price": "$23,09",
-      "priceNote": "Steam TR · %67 indirim (normal $69,99) · 02.12.2026",
+      "priceNote": "Steam TR · %67 indirim (normal $69,99) · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/2807960/"
     },
     "ARC Raiders": {
       "price": "$19,99",
-      "priceNote": "Steam TR · %50 indirim (normal $39,99) · 02.12.2026",
+      "priceNote": "Steam TR · %50 indirim (normal $39,99) · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/1808500/"
     },
     "Cyberpunk 2077": {
       "price": "$13,49",
-      "priceNote": "Steam TR · %70 indirim (normal $44,99) · 02.12.2026",
+      "priceNote": "Steam TR · %70 indirim (normal $44,99) · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/1091500/"
     },
     "Elden Ring": {
       "price": "$39,99",
-      "priceNote": "Steam TR · 02.12.2026",
+      "priceNote": "Steam TR · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/1245620/"
     },
     "Helldivers 2": {
       "price": "$39,99",
-      "priceNote": "Steam TR · 02.12.2026",
+      "priceNote": "Steam TR · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/553850/"
     },
     "DOOM: The Dark Ages": {
       "price": "$34,99",
-      "priceNote": "Steam TR · 02.12.2026",
+      "priceNote": "Steam TR · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/3017860/"
     },
     "Black Myth: Wukong": {
       "price": "$59,99",
-      "priceNote": "Steam TR · 02.12.2026",
+      "priceNote": "Steam TR · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/2358720/"
     },
     "GTA V Enhanced": {
       "price": "$19,79",
-      "priceNote": "Steam TR · %56 indirim (normal $44,99) · 02.12.2026",
+      "priceNote": "Steam TR · %56 indirim (normal $44,99) · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/3240220/"
     },
     "Microsoft Flight Simulator 2024": {
-      "price": "$48,99",
-      "priceNote": "Steam TR · %30 indirim (normal $69,99) · 02.12.2026",
+      "price": "$69,99",
+      "priceNote": "Steam TR · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/2537590/"
     },
     "Hunt: Showdown 1896": {
       "price": "$14,99",
-      "priceNote": "Steam TR · 02.12.2026",
+      "priceNote": "Steam TR · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/594650/"
     },
     "Call of Duty: Black Ops 7": {
       "price": "$69,99",
-      "priceNote": "Steam TR · 02.12.2026",
+      "priceNote": "Steam TR · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/3606480/"
     },
     "Counter-Strike 2": {
       "price": "Ücretsiz",
-      "priceNote": "Steam · free-to-play · 02.12.2026",
+      "priceNote": "Steam · free-to-play · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/730/"
     },
     "Apex Legends": {
       "price": "Ücretsiz",
-      "priceNote": "Steam · free-to-play · 02.12.2026",
+      "priceNote": "Steam · free-to-play · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/1172470/"
     },
     "Overwatch 2": {
       "price": "Ücretsiz",
-      "priceNote": "Steam · free-to-play · 02.12.2026",
+      "priceNote": "Steam · free-to-play · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/2357570/"
     },
     "Marvel Rivals": {
       "price": "Ücretsiz",
-      "priceNote": "Steam · free-to-play · 02.12.2026",
+      "priceNote": "Steam · free-to-play · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/2767030/"
     },
     "The Finals": {
       "price": "Ücretsiz",
-      "priceNote": "Steam · free-to-play · 02.12.2026",
+      "priceNote": "Steam · free-to-play · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/2073850/"
     },
     "Delta Force": {
       "price": "Ücretsiz",
-      "priceNote": "Steam · free-to-play · 02.12.2026",
+      "priceNote": "Steam · free-to-play · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/2507950/"
     },
     "PUBG: Battlegrounds": {
       "price": "Ücretsiz",
-      "priceNote": "Steam · free-to-play · 02.12.2026",
+      "priceNote": "Steam · free-to-play · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/578080/"
     },
     "Red Dead Redemption 2": {
       "price": "$14,99",
-      "priceNote": "Steam TR · %75 indirim (normal $59,99) · 02.12.2026",
+      "priceNote": "Steam TR · %75 indirim (normal $59,99) · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/1174180/"
     },
     "The Witcher 3: Wild Hunt": {
       "price": "$13,99",
-      "priceNote": "Steam TR · %60 indirim (normal $34,99) · 02.12.2026",
+      "priceNote": "Steam TR · %60 indirim (normal $34,99) · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/292030/"
     },
     "Baldur's Gate 3": {
       "price": "$34,99",
-      "priceNote": "Steam TR · 02.12.2026",
+      "priceNote": "Steam TR · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/1086940/"
     },
     "Hogwarts Legacy": {
       "price": "$5,99",
-      "priceNote": "Steam TR · %90 indirim (normal $59,99) · 02.12.2026",
+      "priceNote": "Steam TR · %90 indirim (normal $59,99) · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/990080/"
     },
     "Kingdom Come: Deliverance II": {
       "price": "$44,99",
-      "priceNote": "Steam TR · 02.12.2026",
+      "priceNote": "Steam TR · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/1771300/"
     },
     "Clair Obscur: Expedition 33": {
       "price": "$34,99",
-      "priceNote": "Steam TR · 02.12.2026",
+      "priceNote": "Steam TR · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/1903340/"
     },
     "Monster Hunter Wilds": {
       "price": "$29,99",
-      "priceNote": "Steam TR · 02.12.2026",
+      "priceNote": "Steam TR · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/2246340/"
     },
     "Ghost of Tsushima": {
       "price": "$59,99",
-      "priceNote": "Steam TR · 02.12.2026",
+      "priceNote": "Steam TR · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/2215430/"
     },
     "Assassin's Creed Shadows": {
       "price": "$55,99",
-      "priceNote": "Steam TR · 02.12.2026",
+      "priceNote": "Steam TR · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/3159330/"
     },
     "Split Fiction": {
       "price": "$29,99",
-      "priceNote": "Steam TR · %40 indirim (normal $49,99) · 02.12.2026",
+      "priceNote": "Steam TR · %40 indirim (normal $49,99) · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/2001120/"
     },
     "S.T.A.L.K.E.R. 2": {
       "price": "$40,59",
-      "priceNote": "Steam TR · %30 indirim (normal $57,99) · 02.12.2026",
+      "priceNote": "Steam TR · %30 indirim (normal $57,99) · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/1643320/"
     },
     "Ready or Not": {
       "price": "$28,99",
-      "priceNote": "Steam TR · 02.12.2026",
+      "priceNote": "Steam TR · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/1144200/"
     },
     "Forza Horizon 5": {
       "price": "$13,11",
-      "priceNote": "Steam TR · %60 indirim (normal $32,78) · 02.12.2026",
+      "priceNote": "Steam TR · %60 indirim (normal $32,78) · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/1551360/"
     },
     "Dota 2": {
       "price": "Ücretsiz",
-      "priceNote": "Steam · free-to-play · 02.12.2026",
+      "priceNote": "Steam · free-to-play · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/570/"
     },
     "Cities: Skylines II": {
       "price": "$34,99",
-      "priceNote": "Steam TR · 02.12.2026",
+      "priceNote": "Steam TR · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/949230/"
     },
     "Euro Truck Simulator 2": {
       "price": "$10,59",
-      "priceNote": "Steam TR · 02.12.2026",
+      "priceNote": "Steam TR · 03.12.2026",
       "priceUrl": "https://store.steampowered.com/app/227300/"
     }
   }
